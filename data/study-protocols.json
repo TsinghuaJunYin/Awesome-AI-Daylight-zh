@@ -1,0 +1,3443 @@
+[
+  {
+    "id": "vertical-illuminance-anfis-2026-protocol",
+    "paper_id": "vertical-illuminance-anfis-2026",
+    "resource_type": "研究协议",
+    "task": "辐射与太阳几何到竖直照度",
+    "input": "DNI, DHI, and incidence cosine",
+    "output": "global vertical illuminance",
+    "scale": "1 stations; 4 facade_orientations; 6 independent_test_years",
+    "unit": "stations; facade_orientations; independent_test_years",
+    "quantities": [
+      {
+        "unit": "stations",
+        "value": 1
+      },
+      {
+        "unit": "facade_orientations",
+        "value": 4
+      },
+      {
+        "unit": "independent_test_years",
+        "value": 6
+      }
+    ],
+    "origin": "同一观测地点的四朝向立面",
+    "annotation": "",
+    "train_validation_test_split": "Train: 2024; independent tests: 2019–2023 and2025",
+    "generalization_split": "Cross-year, same station",
+    "leakage_control": "",
+    "metrics": "year-wise vertical-illuminance error",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.118361",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "aperture-aware-glod-2026-protocol",
+    "paper_id": "aperture-aware-glod-2026",
+    "resource_type": "研究协议",
+    "task": "面向窗遮挡的几何层级与标签误差",
+    "input": "Geometry detail and apertures",
+    "output": "Total Annual Illumination，工作面及六方向",
+    "scale": "2 rooms",
+    "unit": "rooms",
+    "quantities": [
+      {
+        "unit": "rooms",
+        "value": 2
+      }
+    ],
+    "origin": "单侧、多侧开窗的两个房间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "TAI; workplane and head-direction error",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115367",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "homeoffice-obstruction-tree-2026-protocol",
+    "paper_id": "homeoffice-obstruction-tree-2026",
+    "resource_type": "研究协议",
+    "task": "外部遮挡条件下的多指标设计分类",
+    "input": "Home-office design and obstruction",
+    "output": "多视觉舒适指标分类",
+    "scale": "11040 parametric scenarios",
+    "unit": "parametric scenarios",
+    "quantities": [
+      {
+        "unit": "parametric scenarios",
+        "value": 11040
+      }
+    ],
+    "origin": "受邻楼遮挡的家庭办公空间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylight/glare outcomes; obstruction groups; rule stability",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "首次上线: 2026-09-20 · 发表／会期: 2026-12",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115291",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115291",
+    "reported_results": "",
+    "protocol_notes": "11,040个参数化场景构成规则学习范围。比较可固定城市、材料和求解器，按外部遮挡分组，联合检查低遮挡眩光、高遮挡采光不足及规则在新参数域的稳定性。",
+    "comparison_design": "11,040个参数化场景构成规则学习范围。比较可固定城市、材料和求解器，按外部遮挡分组，联合检查低遮挡眩光、高遮挡采光不足及规则在新参数域的稳定性。"
+  },
+  {
+    "id": "multimodal-dimming-control-2026-protocol",
+    "paper_id": "multimodal-dimming-control-2026",
+    "resource_type": "研究协议",
+    "task": "日光响应的电光全场代理与实时调光",
+    "input": "Luminaire configuration and current total illuminance",
+    "output": "电光贡献照度场、灯具功率与总照度目标偏差",
+    "scale": "24 annual_numerical_cases",
+    "unit": "annual_numerical_cases",
+    "quantities": [
+      {
+        "unit": "annual_numerical_cases",
+        "value": 24
+      }
+    ],
+    "origin": "室内日光/电光集成照明及分区照度目标",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "lighting energy; illuminance compliance",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115203",
+    "reported_results": "33.8% lighting savings versus half power; 86.89% comfortable-illuminance proportion under shading",
+    "protocol_notes": "Field-validated simulation; 24 annual numerical cases; surrogate predicts electric-light contribution"
+  },
+  {
+    "id": "solarlab-control-metrics-2026-protocol",
+    "paper_id": "solarlab-control-metrics-2026",
+    "resource_type": "研究协议",
+    "task": "工作面照度估计与调光决策评价",
+    "input": "Ceiling sensor observations",
+    "output": "工作面照度与500lux调光决策",
+    "scale": "8 observation months; 5 sampling interval minutes; 7 model families; 2 ceiling sensors",
+    "unit": "observation months; sampling interval minutes; model families; ceiling sensors",
+    "quantities": [
+      {
+        "unit": "observation months",
+        "value": 8
+      },
+      {
+        "unit": "sampling interval minutes",
+        "value": 5
+      },
+      {
+        "unit": "model families",
+        "value": 7
+      },
+      {
+        "unit": "ceiling sensors",
+        "value": 2
+      }
+    ],
+    "origin": "SolarLab及课堂T220验证",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Regression error; control-range error; threshold decisions; sensor location",
+    "baseline_protocol": "Seven models and two sensor positions",
+    "budget": "",
+    "version_date": "发表／会期: 2026-09-30",
+    "official_url": "https://doi.org/10.1016/j.energy.2026.141903",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.energy.2026.141903",
+    "reported_results": "",
+    "protocol_notes": "SolarLab八个月、五分钟间隔的数据比较七类模型与两处顶棚传感器。可将全范围回归、300–1000 lux控制区间和500 lux阈值决策分别计分，联合报告误调光方向与传感位置。",
+    "comparison_design": "SolarLab八个月、五分钟间隔的数据比较七类模型与两处顶棚传感器。可将全范围回归、300–1000 lux控制区间和500 lux阈值决策分别计分，联合报告误调光方向与传感位置。"
+  },
+  {
+    "id": "whitebox-passive-blind-dt-2026-protocol",
+    "paper_id": "whitebox-passive-blind-dt-2026",
+    "resource_type": "研究协议",
+    "task": "白盒预测百叶控制基线",
+    "input": "White-box model, monitoring, and forecast",
+    "output": "窗净传热及指示性采光约束",
+    "scale": "14 implemented_periods; 256 max_configurations_per_room",
+    "unit": "implemented_periods; max_configurations_per_room",
+    "quantities": [
+      {
+        "unit": "implemented_periods",
+        "value": 14
+      },
+      {
+        "unit": "max_configurations_per_room",
+        "value": 256
+      }
+    ],
+    "origin": "无主动制冷的教学建筑",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "net window heat transfer; indicative daylight",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117799",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "urban-facade-room-gis-2026-protocol",
+    "paper_id": "urban-facade-room-gis-2026",
+    "resource_type": "研究协议",
+    "task": "城市原型采光映射",
+    "input": "Urban GIS and facade-room prototypes",
+    "output": "年度采光指标及城市空间分布",
+    "scale": "100 prototypes; 29000 mapped_facades_approx",
+    "unit": "prototypes; mapped_facades_approx",
+    "quantities": [
+      {
+        "unit": "prototypes",
+        "value": 100
+      },
+      {
+        "unit": "mapped_facades_approx",
+        "value": 29000
+      }
+    ],
+    "origin": "意大利卡塔尼亚中心区",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "annual daylight indicators",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114971",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "multiwindow-da-combine-2026-protocol",
+    "paper_id": "multiwindow-da-combine-2026",
+    "resource_type": "研究协议",
+    "task": "单窗年度DA到多窗场景的组合近似",
+    "input": "Single-window and morning/afternoon DA",
+    "output": "上午/下午DA分布与多窗DA",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "开放式单房间及不同平面几何",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Single/multi-window DA; hourly-reference agreement; geometry transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-08",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117687",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117687",
+    "reported_results": "R2 approximately0.90 simple symmetric space; 0.57 L-shaped space",
+    "protocol_notes": "单窗DA、上午/下午分量和多窗组合分别定义中间输出。比较可在相同逐时参考下检验组合近似与阈值操作，按对称房间、L形布局、气候和时间设置分组。",
+    "comparison_design": "单窗DA、上午/下午分量和多窗组合分别定义中间输出。比较可在相同逐时参考下检验组合近似与阈值操作，按对称房间、L形布局、气候和时间设置分组。"
+  },
+  {
+    "id": "reactive-pv-spatial-control-2026-protocol",
+    "paper_id": "reactive-pv-spatial-control-2026",
+    "resource_type": "研究协议",
+    "task": "高自由度PV遮阳与空间性能代理",
+    "input": "PV shading geometry and current conditions",
+    "output": "空间采光、眩光、视野及PV/能耗目标",
+    "scale": "255 shading configurations",
+    "unit": "shading configurations",
+    "quantities": [
+      {
+        "unit": "shading configurations",
+        "value": 255
+      }
+    ],
+    "origin": "动态光伏遮阳窗系统",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Spatial daylight; glare; view; PV generation; net energy; control",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-07-15",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114718",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114718",
+    "reported_results": "",
+    "protocol_notes": "255种平移/旋转构型用于空间采光与眩光预测。比较可固定单窗几何、PV计量和基线控制，分别报告代理精度、视野、发电、照明及全年净能源，并接续现场闭环评价。",
+    "comparison_design": "255种平移/旋转构型用于空间采光与眩光预测。比较可固定单窗几何、PV计量和基线控制，分别报告代理精度、视野、发电、照明及全年净能源，并接续现场闭环评价。"
+  },
+  {
+    "id": "multipoint-lstm-xgboost-2026-protocol",
+    "paper_id": "multipoint-lstm-xgboost-2026",
+    "resource_type": "研究协议",
+    "task": "多点室内照度估计",
+    "input": "Multi-point time series",
+    "output": "室内照度",
+    "scale": "3 measurement years; 340312 measurement records; 5 models",
+    "unit": "measurement years; measurement records; models",
+    "quantities": [
+      {
+        "unit": "measurement years",
+        "value": 3
+      },
+      {
+        "unit": "measurement records",
+        "value": 340312
+      },
+      {
+        "unit": "models",
+        "value": 5
+      }
+    ],
+    "origin": "日光响应调光建筑的窗侧、中央与走廊侧",
+    "annotation": "",
+    "train_validation_test_split": "Chronological split",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Location-specific error; chronological performance; weather/building transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-07",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117579",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117579",
+    "reported_results": "",
+    "protocol_notes": "三年340,312条测量记录按时间顺序划分，五模型分别在窗侧与走廊侧评价。比较可固定预测时域和位置，检查季节、天气、传感漂移及新建筑测试，并报告逐位置误差。",
+    "comparison_design": "三年340,312条测量记录按时间顺序划分，五模型分别在窗侧与走廊侧评价。比较可固定预测时域和位置，检查季节、天气、传感漂移及新建筑测试，并报告逐位置误差。"
+  },
+  {
+    "id": "mhf-partitioned-da-2026-protocol",
+    "paper_id": "mhf-partitioned-da-2026",
+    "resource_type": "研究协议",
+    "task": "有隔墙室内年度DA空间分布",
+    "input": "Partition geometry and encoded conditions",
+    "output": "Radiance模拟DA热图",
+    "scale": "3 physical-field channels; 3 semantic-mask channels",
+    "unit": "physical-field channels; semantic-mask channels",
+    "quantities": [
+      {
+        "unit": "physical-field channels",
+        "value": 3
+      },
+      {
+        "unit": "semantic-mask channels",
+        "value": 3
+      }
+    ],
+    "origin": "Radiance labels; procedural partitioned single-room geometry",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DA-field error; partition/obstruction regions; climate transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-07",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117541",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117541",
+    "reported_results": "",
+    "protocol_notes": "广州单气候与室外无遮挡构成现有任务域，三通道物理场和三通道语义mask分别编码。比较可固定布局划分，再逐项加入外部遮挡、遮阳和新气候，记录DA场与遮挡区域误差。",
+    "comparison_design": "广州单气候与室外无遮挡构成现有任务域，三通道物理场和三通道语义mask分别编码。比较可固定布局划分，再逐项加入外部遮挡、遮阳和新气候，记录DA场与遮挡区域误差。"
+  },
+  {
+    "id": "nyc-daylight-view-privacy-2026-protocol",
+    "paper_id": "nyc-daylight-view-privacy-2026",
+    "resource_type": "研究协议",
+    "task": "高密度住宅采光—窗景—隐私联合评价",
+    "input": "New York residential geometry",
+    "output": "RDS、Viewscore和PSAR",
+    "scale": "10420 rooms",
+    "unit": "rooms",
+    "quantities": [
+      {
+        "unit": "rooms",
+        "value": 10420
+      }
+    ],
+    "origin": "纽约高密度城市住宅",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "RDS; Viewscore; PSAR",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114680",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "reflected-glare-xgboost-2026-protocol",
+    "paper_id": "reflected-glare-xgboost-2026",
+    "resource_type": "研究协议",
+    "task": "反射日光眩光代理与几何归因",
+    "input": "Building and solar geometry",
+    "output": "Daylight Glare Probability",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "城市住宅及反射立面",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DGP RMSE; attribution; human glare feedback; end-to-end time",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-06-25",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114621",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114621",
+    "reported_results": "DGP RMSE0.0413; model evaluation0.87 ms",
+    "protocol_notes": "DGP预测RMSE为0.0413，SHAP描述模型对入射角和立体角等特征的归因。比较可分别记录模拟标签拟合、人员眩光反馈和完整计算成本；0.87毫秒对应模型求值。",
+    "comparison_design": "DGP预测RMSE为0.0413，SHAP描述模型对入射角和立体角等特征的归因。比较可分别记录模拟标签拟合、人员眩光反馈和完整计算成本；0.87毫秒对应模型求值。"
+  },
+  {
+    "id": "interlab-daytime-glare-2026-protocol",
+    "paper_id": "interlab-daytime-glare-2026",
+    "resource_type": "研究协议",
+    "task": "跨实验室日内眩光感知",
+    "input": "Matched daylight stimuli and subjective reports",
+    "output": "主观眩光等级与时段效应",
+    "scale": "3 countries; 2000 resampled_datasets_per_site",
+    "unit": "countries; resampled_datasets_per_site",
+    "quantities": [
+      {
+        "unit": "countries",
+        "value": 3
+      },
+      {
+        "unit": "resampled_datasets_per_site",
+        "value": 2000
+      }
+    ],
+    "origin": "三国办公室式受控日光实验",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Bayesian ordinal analysis",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117470",
+    "reported_results": "",
+    "protocol_notes": "2000 datasets per site are resamples; retain participant/session/site identities"
+  },
+  {
+    "id": "entryway-hdr-regression-2026-protocol",
+    "paper_id": "entryway-hdr-regression-2026",
+    "resource_type": "研究协议",
+    "task": "入口亮度分布代理与遮阳设计",
+    "input": "Entryway geometry, view, and time",
+    "output": "视场亮度函数与亮度分布",
+    "scale": "8 entryway design types; 288 HDR images",
+    "unit": "entryway design types; HDR images",
+    "quantities": [
+      {
+        "unit": "entryway design types",
+        "value": 8
+      },
+      {
+        "unit": "HDR images",
+        "value": 288
+      }
+    ],
+    "origin": "建筑入口及明暗过渡区",
+    "annotation": "Radial-basis interpolation expands original simulated HDR material",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Luminance RMSE; image/time/design holdout; augmentation sensitivity",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-05-15",
+    "official_url": "https://doi.org/10.1016/j.jobe.2026.116224",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2026.116224",
+    "reported_results": "Measured HDR versus Radiance RMSE21 cd/m²",
+    "protocol_notes": "八类入口设计生成288幅鱼眼HDR，年度增广采用径向基插值。比较可按原始图像、独立时间和设计留出；21 cd/m²属于实测HDR与Radiance的亮度RMSE，学习模型预测另行计分。",
+    "comparison_design": "八类入口设计生成288幅鱼眼HDR，年度增广采用径向基插值。比较可按原始图像、独立时间和设计留出；21 cd/m²属于实测HDR与Radiance的亮度RMSE，学习模型预测另行计分。"
+  },
+  {
+    "id": "modular-facade-gan-moo-2026-protocol",
+    "paper_id": "modular-facade-gan-moo-2026",
+    "resource_type": "研究协议",
+    "task": "模块化立面多性能场代理与优化",
+    "input": "Facade-aperture image",
+    "output": "DA、GA和TCP空间场",
+    "scale": "12 panel-grid rows; 18 panel-grid columns; 3 spatial layouts",
+    "unit": "panel-grid rows; panel-grid columns; spatial layouts",
+    "quantities": [
+      {
+        "unit": "panel-grid rows",
+        "value": 12
+      },
+      {
+        "unit": "panel-grid columns",
+        "value": 18
+      },
+      {
+        "unit": "spatial layouts",
+        "value": 3
+      }
+    ],
+    "origin": "新加坡教学建筑的开放办公空间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DA; glare autonomy; thermal comfort; evaluation/end-to-end cost",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-05-01",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114475",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114475",
+    "reported_results": "",
+    "protocol_notes": "12×18立面板网格与三种空间布局定义新加坡教学建筑案例。比较可固定搜索和高保真预算，分别计量单次代理求值、全流程时间、DA、眩光与热舒适，并复核所选方案。",
+    "comparison_design": "12×18立面板网格与三种空间布局定义新加坡教学建筑案例。比较可固定搜索和高保真预算，分别计量单次代理求值、全流程时间、DA、眩光与热舒适，并复核所选方案。"
+  },
+  {
+    "id": "office-task-illuminance-perception-2026-protocol",
+    "paper_id": "office-task-illuminance-perception-2026",
+    "resource_type": "研究协议",
+    "task": "任务与测量面相关的视觉感知实验",
+    "input": "Paper/VDT tasks and measured light",
+    "output": "主观视觉感知与水平/竖直照度",
+    "scale": "18 participants; 2 task_types",
+    "unit": "participants; task_types",
+    "quantities": [
+      {
+        "unit": "participants",
+        "value": 18
+      },
+      {
+        "unit": "task_types",
+        "value": 2
+      }
+    ],
+    "origin": "模拟办公室、纸面及VDT任务",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "horizontal and vertical illuminance; subjective ratings",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2026.116225",
+    "reported_results": "Paper: 750–1500 lux horizontal; VDT: 500–2000 lux vertical",
+    "protocol_notes": ""
+  },
+  {
+    "id": "window-image-control-sensing-2026-protocol",
+    "paper_id": "window-image-control-sensing-2026",
+    "resource_type": "研究协议",
+    "task": "窗区图像和时空特征预测室内工作面照度分布",
+    "input": "Window crop, coordinates, and time",
+    "output": "工作面三个方向照度Eh、Es、Ee",
+    "scale": "17344 samples; 11 field days",
+    "unit": "samples; field days",
+    "quantities": [
+      {
+        "unit": "samples",
+        "value": 17344
+      },
+      {
+        "unit": "field days",
+        "value": 11
+      }
+    ],
+    "origin": "广州南向办公测试房间",
+    "annotation": "",
+    "train_validation_test_split": "Day-wise holdout and independent new day",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daily/weather-group error; R2; threshold/control error",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-05",
+    "official_url": "https://doi.org/10.1016/j.jobe.2026.116166",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2026.116166",
+    "reported_results": "Five models have negative R2 on held-out cloudy days",
+    "protocol_notes": "17,344个样本来自11天现场采集，逐日留出与独立新一天分开。比较可按整日天气和房间分组，保留阴天留出中出现的负R²，联报阈值决策、图像条件与控制误差。",
+    "comparison_design": "17,344个样本来自11天现场采集，逐日留出与独立新一天分开。比较可按整日天气和房间分组，保留阴天留出中出现的负R²，联报阈值决策、图像条件与控制误差。"
+  },
+  {
+    "id": "kriging-markov-sparse-2026-protocol",
+    "paper_id": "kriging-markov-sparse-2026",
+    "resource_type": "研究协议",
+    "task": "稀疏传感室内照度空间估计及短时预测",
+    "input": "Sparse sensors and limited history",
+    "output": "未布传感位置与未来时步日光照度/lux",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "多用途办公空间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Spatial/time prediction error; sensor/history budget; fixed-controller outcomes",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-05",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114465",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114465",
+    "reported_results": "",
+    "protocol_notes": "空间未测位置与短时未来时刻构成两类预测目标。比较可明确传感器数量、布局、历史长度和步长，分别检验Kriging、Markov及其组合，再把预测接入固定控制器进行评价。",
+    "comparison_design": "空间未测位置与短时未来时刻构成两类预测目标。比较可明确传感器数量、布局、历史长度和步长，分别检验Kriging、Markov及其组合，再把预测接入固定控制器进行评价。"
+  },
+  {
+    "id": "spatial-spectral-open-sensing-2026-protocol",
+    "paper_id": "spatial-spectral-open-sensing-2026",
+    "resource_type": "研究协议",
+    "task": "空间—光谱同步测量与仪器校准",
+    "input": "Synchronized spectrometer and fisheye camera",
+    "output": "光谱功率分布及HDR亮度图",
+    "scale": "21 spectral_channels",
+    "unit": "spectral_channels",
+    "quantities": [
+      {
+        "unit": "spectral_channels",
+        "value": 21
+      }
+    ],
+    "origin": "建筑室内长期静态监测",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "spectral MAPE; luminance MAPE",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114364",
+    "reported_results": "SpectralMAPE9.3%; camera-luminanceMAPE4.1%",
+    "protocol_notes": ""
+  },
+  {
+    "id": "bim-gis-daylight-cloud-2026-protocol",
+    "paper_id": "bim-gis-daylight-cloud-2026",
+    "resource_type": "研究协议",
+    "task": "BIM–GIS房间采光与孔口代理",
+    "input": "BIM, GIS, room, and surrounding geometry",
+    "output": "DA、sDA、UDI与SBI",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "建筑室内及周边城市遮挡",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DA; sDA; UDI; SBI",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114376",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "stacking-shadow-correction-2026-protocol",
+    "paper_id": "stacking-shadow-correction-2026",
+    "resource_type": "研究协议",
+    "task": "遮挡条件下的瞬时室内日光照度",
+    "input": "Parametric scenes and obstruction correction",
+    "output": "模拟照度及后处理修正",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "建筑室内参数化照明场景",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Regional illuminance error; shadow ablation; calibration cost; transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-04",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117116",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117116",
+    "reported_results": "",
+    "protocol_notes": "基础stacking与BIC分区阴影修正分别评价，训练数据来源和部署传感需求各自列账。比较可固定基础预测器，改变遮挡比例与修正信息量，联合记录分区误差、校准成本和新场景表现。",
+    "comparison_design": "基础stacking与BIC分区阴影修正分别评价，训练数据来源和部署传感需求各自列账。比较可固定基础预测器，改变遮挡比例与修正信息量，联合记录分区误差、校准成本和新场景表现。"
+  },
+  {
+    "id": "dayann-workflow-2026-protocol",
+    "paper_id": "dayann-workflow-2026",
+    "resource_type": "研究协议",
+    "task": "参数化办公房间UDI/DF代理",
+    "input": "Room parameters and sensor position",
+    "output": "Climate Studio模拟UDI与DF",
+    "scale": "5 validation folds",
+    "unit": "validation folds",
+    "quantities": [
+      {
+        "unit": "validation folds",
+        "value": 5
+      }
+    ],
+    "origin": "单侧采光办公房间与288种模拟场景",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylight prediction; room-level validation; geometry/climate transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-03-13",
+    "official_url": "https://doi.org/10.3390/app16062757",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.3390/app16062757",
+    "reported_results": "",
+    "protocol_notes": "单侧窗办公室与有限几何范围定义设计任务，五折结果与房间级划分共同报告。比较可固定模拟与训练预算，分别改变几何类型、外部遮挡和气候，并记录传感点及房间单位。",
+    "comparison_design": "单侧窗办公室与有限几何范围定义设计任务，五折结果与房间级划分共同报告。比较可固定模拟与训练预算，分别改变几何类型、外部遮挡和气候，并记录传感点及房间单位。"
+  },
+  {
+    "id": "urban-nocturnal-melanopic-2026-protocol",
+    "paper_id": "urban-nocturnal-melanopic-2026",
+    "resource_type": "研究协议",
+    "task": "夜间城市光谱有效照度制图",
+    "input": "Nighttime spectra and urban variables",
+    "output": "melanopic equivalent daylight illuminance",
+    "scale": "14 sites; 652 spectral_points",
+    "unit": "sites; spectral_points",
+    "quantities": [
+      {
+        "unit": "sites",
+        "value": 14
+      },
+      {
+        "unit": "spectral_points",
+        "value": 652
+      }
+    ],
+    "origin": "南京商业、道路、绿地等城市夜间环境",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114276",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "glazing-spectral-prototypes-2026-protocol",
+    "paper_id": "glazing-spectral-prototypes-2026",
+    "resource_type": "研究协议",
+    "task": "光谱玻璃原型与多性能输入",
+    "input": "Glazing spectra and climate conditions",
+    "output": "光谱、sDA、作者定义sCDA及能耗",
+    "scale": "6269 IGDB_spectra; 25 representative_profiles",
+    "unit": "IGDB_spectra; representative_profiles",
+    "quantities": [
+      {
+        "unit": "IGDB_spectra",
+        "value": 6269
+      },
+      {
+        "unit": "representative_profiles",
+        "value": 25
+      }
+    ],
+    "origin": "四个ENERGY STAR气候区的玻璃系统评价",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "representative coverage; sDA; sCDA",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114239",
+    "reported_results": "Average prototype coverage70.1%",
+    "protocol_notes": "sCDA is article-defined; retain separate standard sDA"
+  },
+  {
+    "id": "personalized-shading-overrides-2026-protocol",
+    "paper_id": "personalized-shading-overrides-2026",
+    "resource_type": "研究协议",
+    "task": "人工干预反馈与个性化遮阳控制",
+    "input": "Blind overrides and illuminance/glare",
+    "output": "个人WPI/DGP范围与行为不匹配",
+    "scale": "4860 simulated profiles; 1 field occupants",
+    "unit": "simulated profiles; field occupants",
+    "quantities": [
+      {
+        "unit": "simulated profiles",
+        "value": 4860
+      },
+      {
+        "unit": "field occupants",
+        "value": 1
+      }
+    ],
+    "origin": "模拟住户画像及单住户现场试点",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Override mismatch; simulated acceptance; explicit preference; adaptation",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-02-01",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2025.116801",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2025.116801",
+    "reported_results": "Approximately70%mismatch reduction and68%→83%acceptance mainly simulated",
+    "protocol_notes": "4860种模拟画像与一名真实住户的初步测试分别列账。约70%行为不匹配下降和68%→83%接受率主要对应模拟；比较可联报主动覆盖、未操作区间和明确偏好反馈，并追踪跨人适应预算。",
+    "comparison_design": "4860种模拟画像与一名真实住户的初步测试分别列账。约70%行为不匹配下降和68%→83%接受率主要对应模拟；比较可联报主动覆盖、未操作区间和明确偏好反馈，并追踪跨人适应预算。"
+  },
+  {
+    "id": "scan-to-daylight-geometry-2026-protocol",
+    "paper_id": "scan-to-daylight-geometry-2026",
+    "resource_type": "研究协议",
+    "task": "点云到采光模拟几何",
+    "input": "Point clouds",
+    "output": "几何偏差、年度采光指标与DGP",
+    "scale": "4 rooms",
+    "unit": "rooms",
+    "quantities": [
+      {
+        "unit": "rooms",
+        "value": 4
+      }
+    ],
+    "origin": "四个复杂度不同的房间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "geometry distance; sDA; ASE; UDIa; DGP",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2025.114045",
+    "reported_results": "sDA/ASE deviation below6% can accompany localUDIa deviation near40%",
+    "protocol_notes": ""
+  },
+  {
+    "id": "cugerlight-physical-graph-2026-protocol",
+    "paper_id": "cugerlight-physical-graph-2026",
+    "resource_type": "研究协议",
+    "task": "空间—表面—玻璃图表示与采光代理",
+    "input": "Hierarchical geometry and propagation angles",
+    "output": "模拟采光性能",
+    "scale": "1764 parametric office buildings",
+    "unit": "parametric office buildings",
+    "quantities": [
+      {
+        "unit": "parametric office buildings",
+        "value": 1764
+      }
+    ],
+    "origin": "参数化办公建筑",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylight-field error; graph/feature ablation; geometry/climate transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-02",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2025.114141",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2025.114141",
+    "reported_results": "",
+    "protocol_notes": "1764个参数化办公建筑的Radiance模拟提供标签，空间—表面—玻璃图和二面角提供几何信息。比较可固定数据和网络容量，分别消融图关系、角度及材料特征，再检验新几何与新气候。",
+    "comparison_design": "1764个参数化办公建筑的Radiance模拟提供标签，空间—表面—玻璃图和二面角提供几何信息。比较可固定数据和网络容量，分别消融图关系、角度及材料特征，再检验新几何与新气候。"
+  },
+  {
+    "id": "nonintrusive-hdr-preference-2026-protocol",
+    "paper_id": "nonintrusive-hdr-preference-2026",
+    "resource_type": "研究协议",
+    "task": "非侵入亮度图与个人日光偏好",
+    "input": "Paired adjacent visual conditions",
+    "output": "相邻视觉条件的偏好类别",
+    "scale": "4 participants; 10 HDR cameras",
+    "unit": "participants; HDR cameras",
+    "quantities": [
+      {
+        "unit": "participants",
+        "value": 4
+      },
+      {
+        "unit": "HDR cameras",
+        "value": 10
+      }
+    ],
+    "origin": "真实开放办公室，四人四工位",
+    "annotation": "Adjacent-condition paired preference labels",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Paired preference; person/event/workstation split; office transfer",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-01-01",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2025.113761",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2025.113761",
+    "reported_results": "",
+    "protocol_notes": "四名参与者和十台HDR相机支持相邻视觉条件的配对偏好学习。比较可按人员、成对事件和工位划分，分别报告近窗与远窗表现，再增加新办公室的独立评价。",
+    "comparison_design": "四名参与者和十台HDR相机支持相邻视觉条件的配对偏好学习。比较可按人员、成对事件和工位划分，分别报告近窗与远窗表现，再增加新办公室的独立评价。"
+  },
+  {
+    "id": "ivc-stacking-shap-2026-protocol",
+    "paper_id": "ivc-stacking-shap-2026",
+    "resource_type": "研究协议",
+    "task": "采光分布与眩光联合代理评价",
+    "input": "Simulated daylight and glare indicators",
+    "output": "UDI、ASE、sGA、GA_window等模拟指标",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "参数化房间与不同朝向/城市模拟",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Simulated metric error; IQR retention; high-glare coverage; human validation",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "首次上线: 2025-10-12 · 发表／会期: 2026-01",
+    "official_url": "https://doi.org/10.1016/j.autcon.2025.106582",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.autcon.2025.106582",
+    "reported_results": "",
+    "protocol_notes": "集成学习拟合模拟采光与眩光标签，SHAP描述模型归因。比较可在固定标签和预算下记录IQR样本保留率、高眩光覆盖率及各指标误差，并将人员主观评价作为独立外部层。",
+    "comparison_design": "集成学习拟合模拟采光与眩光标签，SHAP描述模型归因。比较可在固定标签和预算下记录IQR样本保留率、高眩光覆盖率及各指标误差，并将人员主观评价作为独立外部层。"
+  },
+  {
+    "id": "dppt-multicity-office-2025-protocol",
+    "paper_id": "dppt-multicity-office-2025",
+    "resource_type": "研究协议",
+    "task": "跨地点早期办公设计的年度采光快速反馈",
+    "input": "Geometry, latitude, and clearness index",
+    "output": "sDA、ASE",
+    "scale": "100 training_cities; 367254 simulation_cases",
+    "unit": "training_cities; simulation_cases",
+    "quantities": [
+      {
+        "unit": "training_cities",
+        "value": 100
+      },
+      {
+        "unit": "simulation_cases",
+        "value": 367254
+      }
+    ],
+    "origin": "参数化办公空间；100城市训练与扩展地点应用",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "sDA; ASE",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2025.113496",
+    "reported_results": "",
+    "protocol_notes": ""
+  },
+  {
+    "id": "sparse-ceiling-transformer-diffusion-2025-protocol",
+    "paper_id": "sparse-ceiling-transformer-diffusion-2025",
+    "resource_type": "研究协议",
+    "task": "稀疏天花照度输入到高分辨工作面照度与眼高眩光",
+    "input": "Sparse ceiling illuminance",
+    "output": "工作面lux及Daylight Glare Index（DGI）",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "无遮挡与动态卷帘房间",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DGI>22 event error; illuminance MAE",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2024.112163",
+    "reported_results": "DGI>22 overall event error5.55% without blinds; 23.13% dynamic blinds",
+    "protocol_notes": "IlluminanceMAE restricted tosource range below3000 lux; event error distinct from missed-event rate"
+  },
+  {
+    "id": "mtl-light-df-chain-2026-protocol",
+    "paper_id": "mtl-light-df-chain-2026",
+    "resource_type": "研究协议",
+    "task": "DF多指标链式预测",
+    "input": "房间／BIM几何与光学条件",
+    "output": "DF预测目标",
+    "scale": "384 factorial_cases; 4 output_tasks; 5 training_folds",
+    "unit": "factorial_cases; output_tasks; training_folds",
+    "quantities": [
+      {
+        "unit": "factorial_cases",
+        "value": 384
+      },
+      {
+        "unit": "output_tasks",
+        "value": 4
+      },
+      {
+        "unit": "training_folds",
+        "value": 5
+      }
+    ],
+    "origin": "受控侧窗办公单元",
+    "annotation": "",
+    "train_validation_test_split": "80/20 train/test; five-fold selection within training",
+    "generalization_split": "",
+    "leakage_control": "Out-of-fold preceding-task predictions; test labels reserved for final evaluation",
+    "metrics": "R2; MSE; RMSE; MAE; MAPE; range-normalized RMSE",
+    "baseline_protocol": "Single-task LightGBM, XGBoost, NeuralNetTorch and parallel multi-output comparison",
+    "budget": "",
+    "version_date": "",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://www.mdpi.com/2075-5309/16/10/2025",
+    "reported_results": "",
+    "protocol_notes": "Fixed optics; CIE overcast sky; DFdepth first continuous segment at paper threshold3.3%; workplane0.75 m; grid0.1 m"
+  },
+  {
+    "id": "segformer-obstruction-df-2026-protocol",
+    "paper_id": "segformer-obstruction-df-2026",
+    "resource_type": "研究协议",
+    "task": "遮挡条件化的空间DF及阈值区域预测",
+    "input": "房间／BIM几何与光学条件",
+    "output": "DF预测目标",
+    "scale": "20687 generated_rooms; 500 synthetic_reserved; 499 synthetic_scored; 18 project_buildings; 102 project_model_rooms; 90 low_DF_subset_rooms",
+    "unit": "generated_rooms; synthetic_reserved; synthetic_scored; project_buildings; project_model_rooms; low_DF_subset_rooms",
+    "quantities": [
+      {
+        "unit": "generated_rooms",
+        "value": 20687
+      },
+      {
+        "unit": "synthetic_reserved",
+        "value": 500
+      },
+      {
+        "unit": "synthetic_scored",
+        "value": 499
+      },
+      {
+        "unit": "project_buildings",
+        "value": 18
+      },
+      {
+        "unit": "project_model_rooms",
+        "value": 102
+      },
+      {
+        "unit": "low_DF_subset_rooms",
+        "value": 90
+      }
+    ],
+    "origin": "合成房间与斯堪的纳维亚建筑模型",
+    "annotation": "",
+    "train_validation_test_split": "Synthetic holdout reserved before training; source reports500 reserved and499 scored; project validation102 rooms/18 buildings",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DF MAE; threshold-area MAE and bias; quantized IoU; low-DF Compliance IoU",
+    "baseline_protocol": "Default-material versus custom-material variants",
+    "budget": "",
+    "version_date": "arXiv2610.33737 v1,2026-10-24",
+    "official_url": "",
+    "license_and_access": "",
+    "paper_url": "https://arxiv.org/abs/2610.33737",
+    "reported_results": "Low-DF subset n90: MAE0.105%DF; Compliance IoU0.883",
+    "protocol_notes": "Project geometry references are Radiance simulations; evaluation uses0.5 m wall exclusion; low-DF subset distinct from102 room total"
+  },
+  {
+    "id": "coordinate-conditioned-hdr-dgp-2026-protocol",
+    "paper_id": "coordinate-conditioned-hdr-dgp-2026",
+    "resource_type": "研究协议",
+    "task": "固定HDR与位置坐标到空间DGP",
+    "input": "HDR图与位置坐标",
+    "output": "朝窗视向的DGP",
+    "scale": "1000 HDR_images; 12 predefined_locations; 4 locations_per_image; 4000 image_coordinate_samples",
+    "unit": "HDR_images; predefined_locations; locations_per_image; image_coordinate_samples",
+    "quantities": [
+      {
+        "unit": "HDR_images",
+        "value": 1000
+      },
+      {
+        "unit": "predefined_locations",
+        "value": 12
+      },
+      {
+        "unit": "locations_per_image",
+        "value": 4
+      },
+      {
+        "unit": "image_coordinate_samples",
+        "value": 4000
+      }
+    ],
+    "origin": "Classroom HDR; eye-level Evalglare reference; DSLR camera comparison",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DGP R²; MSE; location error; end-to-end latency",
+    "baseline_protocol": "Two-stage camera/reference-DGP validation",
+    "budget": "",
+    "version_date": "Solar Energy318(2026)115035; issue2026-11-01",
+    "official_url": "https://doi.org/10.1016/j.solener.2026.115035",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.solener.2026.115035",
+    "reported_results": {
+      "test_R2": 0.92
+    },
+    "protocol_notes": "1000幅HDR，每幅关联十二位置中抽取的四处，形成4000图像—坐标样本。相机先对照DSLR，预测再对照DGP参考；测试R²为0.92。图像数量、位置数量与学习样本分列。"
+  },
+  {
+    "id": "modular-svr-daylight-control-2026-protocol",
+    "paper_id": "modular-svr-daylight-control-2026",
+    "resource_type": "研究协议",
+    "task": "外部感知驱动的分布式日光调光",
+    "input": "外部观测、几何及太阳位置",
+    "output": "SVR工作面照度与分区调光",
+    "scale": "230 collection_days; 2 workplane_positions; 6 luminaires; 42 office_area_m2",
+    "unit": "collection_days; workplane_positions; luminaires; office_area_m2",
+    "quantities": [
+      {
+        "unit": "collection_days",
+        "value": 230
+      },
+      {
+        "unit": "workplane_positions",
+        "value": 2
+      },
+      {
+        "unit": "luminaires",
+        "value": 6
+      },
+      {
+        "unit": "office_area_m2",
+        "value": 42
+      }
+    ],
+    "origin": "Public-building office; workplane lux-meter training/evaluation",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "illuminance prediction; artificial-lighting demand; installation/cost scenarios",
+    "baseline_protocol": "On/off reference; SVR open-loop; photosensor closed-loop",
+    "budget": "",
+    "version_date": "Firstonline2026-04-27; TOSN22(4)article32",
+    "official_url": "https://doi.org/10.1145/3798095",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1145/3798095",
+    "reported_results": {
+      "open_loop_demand_percent_of_on_off": 66.4,
+      "closed_loop_demand_percent_of_on_off": 56.4
+    },
+    "protocol_notes": "230天采集、两工作面位置、六灯具。相对开关基线，预测开环与闭环方案的人工照明需求分别为66.4%和56.4%；实施能耗比较与示例十年费用假设分开。"
+  },
+  {
+    "id": "cm-mtan-residential-multiperformance-2026-protocol",
+    "paper_id": "cm-mtan-residential-multiperformance-2026",
+    "resource_type": "研究协议",
+    "task": "住宅多模态与多指标联合预测",
+    "input": "平面图、文字、数值与拓扑",
+    "output": "UDI、PMV、EUI和运行碳排",
+    "scale": "14 climate_cities; 5 climate_zones",
+    "unit": "climate_cities; climate_zones",
+    "quantities": [
+      {
+        "unit": "climate_cities",
+        "value": 14
+      },
+      {
+        "unit": "climate_zones",
+        "value": 5
+      }
+    ],
+    "origin": "RPLAN-derived geometry; about8000 multimodal performance-labelled samples",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "MAE; RMSE; R²; MAPE; CV-RMSE by target",
+    "baseline_protocol": "Multi-task baselines; modality/task-attention component ablations",
+    "budget": "",
+    "version_date": "Building and Environment298(2026)114603; issue2026-06-25",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114603",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114603",
+    "reported_results": "",
+    "protocol_notes": "论文描述约8000个同步标注样本；几何来自RPLAN，气候覆盖十四座中国城市与五大气候区。以多任务基线、组件消融和注意力可视化组织比较。"
+  },
+  {
+    "id": "classroom-daylight-leave-climate-out-2026-protocol",
+    "paper_id": "classroom-daylight-leave-climate-out-2026",
+    "resource_type": "研究协议",
+    "task": "跨气候课堂采光与能耗代理",
+    "input": "课堂设计参数与气候",
+    "output": "采光与能源性能",
+    "scale": "4 climate_zones",
+    "unit": "climate_zones",
+    "quantities": [
+      {
+        "unit": "climate_zones",
+        "value": 4
+      }
+    ],
+    "origin": "Simulation of US classrooms across four climates",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "Leave one climate out; four climates",
+    "leakage_control": "",
+    "metrics": "target-wise prediction; leave-one-climate-out transfer",
+    "baseline_protocol": "ML alternatives under leave-one-climate-out cross-validation",
+    "budget": "",
+    "version_date": "Firstonline2026-08-28; print2026-12-01",
+    "official_url": "https://doi.org/10.1061/JAEIED.AEENG-2272",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1061/JAEIED.AEENG-2272",
+    "reported_results": "",
+    "protocol_notes": "原刊将四气候区作为泛化单元；RF在日光目标表现突出，SVM与ANN在能源目标表现突出。首次上线2026-08-28，印刷卷期2026-12-01，两种日期分别保存。"
+  },
+  {
+    "id": "multibranch-cnn-lstm-thermal-visual-2026-protocol",
+    "paper_id": "multibranch-cnn-lstm-thermal-visual-2026",
+    "resource_type": "研究协议",
+    "task": "分区温湿与照度的联合时空预测",
+    "input": "分区空间与历史环境特征",
+    "output": "温度、相对湿度和照度",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "Spatially heterogeneous indoor environmental prediction",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "temperature RMSE°C; humidity RMSE%RH; illuminance RMSE lx",
+    "baseline_protocol": "Spatial clustering; hierarchical multibranch CNN-LSTM; SHAP-NMI analysis",
+    "budget": "",
+    "version_date": "Building and Environment294(2026)114378; issue2026-04-15",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114378",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114378",
+    "reported_results": {
+      "temperature_RMSE_C": 0.23,
+      "humidity_RMSE_percent_RH": 0.72,
+      "illuminance_RMSE_lx": 15.13
+    },
+    "protocol_notes": "论文分别报告温度、相对湿度和照度RMSE为0.23°C、0.72%RH与15.13lx。三个物理目标保留各自单位；预测误差和后续控制收益按独立阶段评价。"
+  },
+  {
+    "id": "diffuse-illuminance-it2-uncertainty-2026-protocol",
+    "paper_id": "diffuse-illuminance-it2-uncertainty-2026",
+    "resource_type": "研究协议",
+    "task": "散射水平照度与逐样本预测区间",
+    "input": "DHI、太阳高度与天顶亮度",
+    "output": "散射水平照度及预测区间",
+    "scale": "1 measurement_stations; 1 sampling_interval_minutes; 1 training_years; 5 external_test_years; 95438 training_records",
+    "unit": "measurement_stations; sampling_interval_minutes; training_years; external_test_years; training_records",
+    "quantities": [
+      {
+        "unit": "measurement_stations",
+        "value": 1
+      },
+      {
+        "unit": "sampling_interval_minutes",
+        "value": 1
+      },
+      {
+        "unit": "training_years",
+        "value": 1
+      },
+      {
+        "unit": "external_test_years",
+        "value": 5
+      },
+      {
+        "unit": "training_records",
+        "value": 95438
+      }
+    ],
+    "origin": "Vaulx-en-Velin IDMP2019–2024",
+    "annotation": "",
+    "train_validation_test_split": "Train 2024; external tests 2019–2023",
+    "generalization_split": "Interannual, same station",
+    "leakage_control": "",
+    "metrics": "nRMSE; nMBE; nMAE; R²; coverage; interval semi-width klux",
+    "baseline_protocol": "Type1 ANFIS; quadratic regression; IT2 full/reduced inputs",
+    "budget": "",
+    "version_date": "Published2026-11-13; Journal of Daylighting13(2)751-769",
+    "official_url": "https://solarlits.com/article/jd-2026-00016",
+    "license_and_access": "ArticleCCBY4.0; measurement source access separately governed",
+    "paper_url": "https://solarlits.com/article/jd-2026-00016",
+    "reported_results": {
+      "nominal_coverage_percent": 95.45,
+      "external_coverage_percent_range": [
+        93.0,
+        96.24
+      ],
+      "mean_external_interval_semiwidth_klux_range": [
+        3.59,
+        4.14
+      ]
+    },
+    "protocol_notes": "2024年训练、2019–2023五年外部测试，同一站点一分钟数据。目标覆盖95.45%，五年实际覆盖93.00%–96.24%；表中U为区间半宽，测试均值3.59–4.14klux。"
+  },
+  {
+    "id": "multimodal-physiological-visual-comfort-2026-protocol",
+    "paper_id": "multimodal-physiological-visual-comfort-2026",
+    "resource_type": "研究协议",
+    "task": "环境、生理与感知融合的视觉舒适分类",
+    "input": "HDR、生理与感知特征",
+    "output": "三级视觉舒适状态",
+    "scale": "6 ensemble_classifiers; 3 comfort_classes",
+    "unit": "ensemble_classifiers; comfort_classes",
+    "quantities": [
+      {
+        "unit": "ensemble_classifiers",
+        "value": 6
+      },
+      {
+        "unit": "comfort_classes",
+        "value": 3
+      }
+    ],
+    "origin": "Naturally daylit university gymnasium; HRV, EDA, HDR and questionnaires",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "Leave one subject out",
+    "leakage_control": "",
+    "metrics": "classification accuracy; SHAP feature contributions",
+    "baseline_protocol": "Three tree and three boosting classifiers; leave-one-subject-out",
+    "budget": "",
+    "version_date": "OnlineFirst2026-10-08; Indoor and Built Environment",
+    "official_url": "https://doi.org/10.1177/1420326X261490703",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1177/1420326X261490703",
+    "reported_results": {
+      "LightGBM_accuracy_percent": 87.4
+    },
+    "protocol_notes": "按受试者留一交叉验证，目标为三级视觉舒适状态；LightGBM分类准确率87.4%。亮度结构、生理信号和感知变量按各自采集与预测用途组织。"
+  },
+  {
+    "id": "vision-occupant-shading-control-2026-protocol",
+    "paper_id": "vision-occupant-shading-control-2026",
+    "resource_type": "研究协议",
+    "task": "面部眩光识别驱动的百叶反馈",
+    "input": "人脸视频、外部照度与百叶状态",
+    "output": "眩光分类与百叶动作",
+    "scale": "3 people; 2 light_source_directions; 2 light_change_states; 3 repeats_per_case; 36 control_trials; 18 glare_removal_trials; 18 reopening_trials",
+    "unit": "people; light_source_directions; light_change_states; repeats_per_case; control_trials; glare_removal_trials; reopening_trials",
+    "quantities": [
+      {
+        "unit": "people",
+        "value": 3
+      },
+      {
+        "unit": "light_source_directions",
+        "value": 2
+      },
+      {
+        "unit": "light_change_states",
+        "value": 2
+      },
+      {
+        "unit": "repeats_per_case",
+        "value": 3
+      },
+      {
+        "unit": "control_trials",
+        "value": 36
+      },
+      {
+        "unit": "glare_removal_trials",
+        "value": 18
+      },
+      {
+        "unit": "reopening_trials",
+        "value": 18
+      }
+    ],
+    "origin": "Laboratory artificial-light reproduction of single-office glare",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "glare removal success; reopening success; reaction time; subject judgment",
+    "baseline_protocol": "VGG16 transfer classifier; rule-based blind controller",
+    "budget": "",
+    "version_date": "E3S75704003(2026); conference2026-08-19/21",
+    "official_url": "https://doi.org/10.1051/e3sconf/202675704003",
+    "license_and_access": "Published paperCCBY4.0",
+    "paper_url": "https://doi.org/10.1051/e3sconf/202675704003",
+    "reported_results": {
+      "glare_removal_successes": 14,
+      "glare_removal_trials": 18,
+      "reopening_successes": 16,
+      "reopening_trials": 18
+    },
+    "protocol_notes": "BuildSim Nordic会期2026-08；三人、两光源方向、开/关两情境、各三次，共36试验。消眩成功14/18，重新开帘16/18；人体判断、分类输出和控制终态分别记录。"
+  },
+  {
+    "id": "nizwa-daylight-pareto-dss-2026-protocol",
+    "paper_id": "nizwa-daylight-pareto-dss-2026",
+    "resource_type": "研究协议",
+    "task": "采光多目标设计与性能标注",
+    "input": "办公几何、材料与天气",
+    "output": "Pareto方案及多指标标注",
+    "scale": "12 design_variables; 30 preliminary_cases; 450 search_individuals; 89 Pareto_solutions",
+    "unit": "design_variables; preliminary_cases; search_individuals; Pareto_solutions",
+    "quantities": [
+      {
+        "unit": "design_variables",
+        "value": 12
+      },
+      {
+        "unit": "preliminary_cases",
+        "value": 30
+      },
+      {
+        "unit": "search_individuals",
+        "value": 450
+      },
+      {
+        "unit": "Pareto_solutions",
+        "value": 89
+      }
+    ],
+    "origin": "Nizwa SRC-TMYx;annualUDI/cDA/GA08:00–18:00 hourly;DGPJune21noonCIEClearSky;workplane0.85m",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "UDI; cDA; DGP; GA; Composite Performance Score",
+    "baseline_protocol": "Multi-objective simulation search; Pareto and CPS selection",
+    "budget": "30 preliminary scenarios;450 search individuals;89 Pareto solutions",
+    "version_date": "Firstpublished2026-12-03; FrontiersinBuiltEnvironment12:1991078",
+    "official_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full",
+    "license_and_access": "ArticleCCBY4.0",
+    "paper_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full",
+    "reported_results": {
+      "DGP_baseline": 0.526,
+      "DGP_selected": 0.359,
+      "UDI_baseline": 76.4,
+      "UDI_selected": 77.48,
+      "cDA_baseline": 78.2,
+      "cDA_selected": 74.1
+    },
+    "protocol_notes": "十二设计变量先用30方案预筛，再搜索450个体，提取89个Pareto方案。UDI、cDA及GA按年度08:00–18:00评价；DGP取6月21日正午CIE晴天。选案DGP为0.359、UDI77.48、cDA74.1，各自时间与原尺度分别保存。"
+  },
+  {
+    "id": "human-light-graph-temporal-2026-protocol",
+    "paper_id": "human-light-graph-temporal-2026",
+    "resource_type": "研究协议",
+    "task": "人员—灯具图与照度时序建模",
+    "input": "人员状态与灯具状态时序图",
+    "output": "光照传感响应",
+    "scale": "7 collection_days; 1 sampling_interval_seconds; 302400 time_steps; 6 human_nodes; 8 luminaire_nodes",
+    "unit": "collection_days; sampling_interval_seconds; time_steps; human_nodes; luminaire_nodes",
+    "quantities": [
+      {
+        "unit": "collection_days",
+        "value": 7
+      },
+      {
+        "unit": "sampling_interval_seconds",
+        "value": 1
+      },
+      {
+        "unit": "time_steps",
+        "value": 302400
+      },
+      {
+        "unit": "human_nodes",
+        "value": 6
+      },
+      {
+        "unit": "luminaire_nodes",
+        "value": 8
+      }
+    ],
+    "origin": "Single room8m×6m×3m; daily08:00–20:00",
+    "annotation": "",
+    "train_validation_test_split": "Chronological contiguous70/15/15",
+    "generalization_split": "",
+    "leakage_control": "各子集内构造序列窗口",
+    "metrics": "MAE;MSE;RMSE;R²;target sensor illuminance",
+    "baseline_protocol": "Graph-attention spatiotemporal model; component and baseline comparisons",
+    "budget": "",
+    "version_date": "Published2026-09-25; PLOSOne21(9)e0358774",
+    "official_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774",
+    "license_and_access": "ArticleCCBY4.0; data described in article and Supporting Information",
+    "paper_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774",
+    "reported_results": "",
+    "protocol_notes": "七天、每天08:00–20:00、一秒采样，约302400时步；按时间连续块70/15/15划分，序列窗口限制在各子集内。单时步包含十四节点，时步计数与独立房间/人员数分列。"
+  },
+  {
+    "id": "heritage-reflector-ranking-2026-protocol",
+    "paper_id": "heritage-reflector-ranking-2026",
+    "resource_type": "研究协议",
+    "task": "可逆反射器的年度采光与眩光筛选",
+    "input": "六点形状、固定房间/材料/传感网格",
+    "output": "sDA、平均照度与sDG",
+    "scale": "15625 shape_candidates; 7500 annual_simulations; 119 position_screen_candidates",
+    "unit": "shape_candidates; annual_simulations; position_screen_candidates",
+    "quantities": [
+      {
+        "unit": "shape_candidates",
+        "value": 15625
+      },
+      {
+        "unit": "annual_simulations",
+        "value": 7500
+      },
+      {
+        "unit": "position_screen_candidates",
+        "value": 119
+      }
+    ],
+    "origin": "ClimateStudio年度模拟",
+    "annotation": "原文sDA300/50%与年度sDG",
+    "train_validation_test_split": "留出评价；确认集含高排名及随机未模拟形状",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "RMSE;MAE;R²;Spearman;Recall@TopK;sDA;sDG",
+    "baseline_protocol": "在相同模拟预算下比较RMSE排序与TopK排序；独立保留未模拟形状作确认集，联合报告入选收益与年度sDG。",
+    "budget": "",
+    "version_date": "2026-09-09; 2026",
+    "official_url": "https://doi.org/10.1177/17442591261483172",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1177/17442591261483172",
+    "reported_results": {
+      "baseline_lux": 375,
+      "single_lux": 403.6,
+      "pair_lux": 412,
+      "baseline_sDA_percent": 43.1,
+      "single_sDA_percent": 47.3,
+      "pair_sDA_percent": 53.2,
+      "baseline_sDG_percent": 8.6,
+      "single_sDG_percent": 8.0,
+      "pair_sDG_percent": 8.8
+    },
+    "protocol_notes": "119个XY位置先预筛；单、双反射器分别评价。基准375lx、sDA43.1%；双反射器412lx、sDA53.2%，对应sDG8.8%，基准sDG8.6%。"
+  },
+  {
+    "id": "mobo-envelope-three-tier-2026-protocol",
+    "paper_id": "mobo-envelope-three-tier-2026",
+    "resource_type": "研究协议",
+    "task": "围护结构多目标搜索与采光复核",
+    "input": "围护几何、材料、气候与结构荷载",
+    "output": "热、结构、采光、成本目标与复核前沿",
+    "scale": "3 climate_cases; 5 random_seeds; 5 CV_folds; 789 verified_Pareto_designs; 200 initial_LHS_points",
+    "unit": "climate_cases; random_seeds; CV_folds; verified_Pareto_designs; initial_LHS_points",
+    "quantities": [
+      {
+        "unit": "climate_cases",
+        "value": 3
+      },
+      {
+        "unit": "random_seeds",
+        "value": 5
+      },
+      {
+        "unit": "CV_folds",
+        "value": 5
+      },
+      {
+        "unit": "verified_Pareto_designs",
+        "value": 789
+      },
+      {
+        "unit": "initial_LHS_points",
+        "value": 200
+      }
+    ],
+    "origin": "解析路径A、标准计算B与外部模拟C",
+    "annotation": "独立高保真优化参考前沿",
+    "train_validation_test_split": "5-fold CV;five seeds;complete-front Path-C verification",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "R²;Spearman;hypervolume;sDA;ASE1000,250;annual EUI;cost",
+    "baseline_protocol": "固定参考点、模拟次数和可行约束，分别比较解析超体积、物理复核后超体积、sDA与ASE，绘制精度—预算曲线。",
+    "budget": "200-point initial LHS;five seeds;matched evaluation budgets",
+    "version_date": "2026-10-01; 2026-12-01",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115340",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115340",
+    "reported_results": {
+      "reference_hypervolume_retained_percent": 86,
+      "proxy_ASE_rho": [
+        0.69,
+        0.84
+      ],
+      "proxy_sDA_rho": [
+        0.38,
+        0.52
+      ]
+    },
+    "protocol_notes": "五种子、五折交叉验证；高保真前沿保留参考超体积86%。采光代理对ASE的ρ为0.69–0.84，对饱和sDA为0.38–0.52；有效U值、年度EUI分别记录。"
+  },
+  {
+    "id": "kinetic-louver-mcdm-2026-protocol",
+    "paper_id": "kinetic-louver-mcdm-2026",
+    "resource_type": "研究协议",
+    "task": "逐时百叶角度的多目标控制",
+    "input": "天气、太阳位置与百叶角度",
+    "output": "rUDI、Ev、逐时能耗及控制角度",
+    "scale": "3200 daylight_samples; 25740 hourly_energy_simulations; 4 decision_strategies",
+    "unit": "daylight_samples; hourly_energy_simulations; decision_strategies",
+    "quantities": [
+      {
+        "unit": "daylight_samples",
+        "value": 3200
+      },
+      {
+        "unit": "hourly_energy_simulations",
+        "value": 25740
+      },
+      {
+        "unit": "decision_strategies",
+        "value": 4
+      }
+    ],
+    "origin": "Ladybug Tools模拟；采光LHS采样",
+    "annotation": "采光与能耗ANN分别训练",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "R²;MAE;rUDI;Ev;sDA;glare control;annual total energy",
+    "baseline_protocol": "锁定同一预测器与天气，改变选择策略及眩光权重，同时比较动作频率、sDA、眩光和总能耗；另设真实测量验证队列。",
+    "budget": "",
+    "version_date": "2026-06-26; 2026-06-26",
+    "official_url": "https://solarlits.com/article/jd-2026-00119",
+    "license_and_access": "Article CC BY4.0",
+    "paper_url": "https://solarlits.com/article/jd-2026-00119",
+    "reported_results": {
+      "rUDI_R2": 0.98,
+      "Ev_R2": 0.8,
+      "energy_R2": 0.98,
+      "weighted_energy_reduction_percent": 7.3,
+      "exhaustive_energy_reduction_percent": 4.5
+    },
+    "protocol_notes": "rUDI、Ev和能耗R²分别为0.98、0.80、0.98；加权评分相对cut-off策略报告全年总能耗降低7.3%，穷举策略4.5%。几何、朝向和气候保持案例条件。"
+  },
+  {
+    "id": "tree-allocation-coupled-constraints-2026-protocol",
+    "paper_id": "tree-allocation-coupled-constraints-2026",
+    "resource_type": "研究协议",
+    "task": "带采光与绿视约束的树木布局",
+    "input": "楼型、朝向、树木数量与位置",
+    "output": "UTCI/辐射代理、UDI/绿视约束",
+    "scale": "1000 samples_per_allocation; 2 allocation_types; 20 design_parameters; 100 generations; 50 population; 5 clusters",
+    "unit": "samples_per_allocation; allocation_types; design_parameters; generations; population; clusters",
+    "quantities": [
+      {
+        "unit": "samples_per_allocation",
+        "value": 1000
+      },
+      {
+        "unit": "allocation_types",
+        "value": 2
+      },
+      {
+        "unit": "design_parameters",
+        "value": 20
+      },
+      {
+        "unit": "generations",
+        "value": 100
+      },
+      {
+        "unit": "population",
+        "value": 50
+      },
+      {
+        "unit": "clusters",
+        "value": 5
+      }
+    ],
+    "origin": "Rhino/Grasshopper街区模拟",
+    "annotation": "采光和绿视作为约束；ANN输出热与辐射",
+    "train_validation_test_split": "70% training;30% testing",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "R²;MAE;UTCI;incident radiation;UDI;green view",
+    "baseline_protocol": "为不同树种与叶季独立建组，比较固定UDI约束和自适应约束的可行率，并复核年度采光及季节热舒适。",
+    "budget": "100 generations×50 individuals",
+    "version_date": "2026-10-14; 2026-10-14",
+    "official_url": "https://solarlits.com/article/jd-2026-00193",
+    "license_and_access": "Article CC BY4.0",
+    "paper_url": "https://solarlits.com/article/jd-2026-00193",
+    "reported_results": {
+      "grid_min_UTCI_C": 31.15,
+      "random_min_UTCI_C": 31.3,
+      "best_grid_radiation_kWh_m2": 1.33,
+      "selected_UDI_percent_range": [
+        76.3,
+        79.9
+      ]
+    },
+    "protocol_notes": "70/30训练测试；100代×50个体。热与辐射情景取8月15日10–15时；选中方案UDI为76.3–79.9%。ANN的预测对象为UTCI与辐射。"
+  },
+  {
+    "id": "embedded-ann-office-dimming-2026-protocol",
+    "paper_id": "embedded-ann-office-dimming-2026",
+    "resource_type": "研究协议",
+    "task": "日光响应的嵌入式办公室调光",
+    "input": "室内外照度、人员状态及照度需求",
+    "output": "灯具调光比例与实测照度/电量",
+    "scale": "4 field_months; 60 feedback_interval_seconds; 50 training_repeats; 1 control_zones; 500 minimum_illuminance_lux",
+    "unit": "field_months; feedback_interval_seconds; training_repeats; control_zones; minimum_illuminance_lux",
+    "quantities": [
+      {
+        "unit": "field_months",
+        "value": 4
+      },
+      {
+        "unit": "feedback_interval_seconds",
+        "value": 60
+      },
+      {
+        "unit": "training_repeats",
+        "value": 50
+      },
+      {
+        "unit": "control_zones",
+        "value": 1
+      },
+      {
+        "unit": "minimum_illuminance_lux",
+        "value": 500
+      }
+    ],
+    "origin": "办公室传感及照明回路电表",
+    "annotation": "现场电量与工作面照度；离线ANN训练",
+    "train_validation_test_split": "Random70/15/15 for ANN;four-month field operation separately",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "R²;lighting electrical energy;minimum-illuminance compliance",
+    "baseline_protocol": "按季节和整天留出模型数据，在相同占用时段比较最低照度达标率、电量、调光跳变和反馈周期。",
+    "budget": "50 training repeats;60s control interval",
+    "version_date": "2026-06-26; 2026-06-26",
+    "official_url": "https://www.nature.com/articles/s41598-026-58858-4",
+    "license_and_access": "",
+    "paper_url": "https://www.nature.com/articles/s41598-026-58858-4",
+    "reported_results": {
+      "ANN_R2": 0.91,
+      "continuous_savings_percent_range": [
+        7.4,
+        12.5
+      ],
+      "occupancy_driven_savings_percent": 8.5
+    },
+    "protocol_notes": "四个月现场评价，对照三档DALI；随机70/15/15建模划分、50次训练与现场运行分别记录。持续运行节电7.4–12.5%、人员驱动情景8.5%；灯具作为单控制区。"
+  },
+  {
+    "id": "egypt-office-bfpo-2026-protocol",
+    "paper_id": "egypt-office-bfpo-2026",
+    "resource_type": "研究协议",
+    "task": "办公形态的联合性能设计",
+    "input": "L形办公几何、窗墙比与遮阳",
+    "output": "能源及环境性能目标",
+    "scale": "50 thermal_zones",
+    "unit": "thermal_zones",
+    "quantities": [
+      {
+        "unit": "thermal_zones",
+        "value": 50
+      }
+    ],
+    "origin": "Cairo天气下参数化Honeybee模拟",
+    "annotation": "模拟性能标签，按输出选择回归器",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Target-specific regression error;EUI;environmental objectives",
+    "baseline_protocol": "锁定形态候选和标签预算，比较共享模型与目标专用模型，再在独立几何族上复核候选排名和采光—能耗权衡。",
+    "budget": "",
+    "version_date": "2026-04-12; 2026-06-25",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114614",
+    "license_and_access": "Article CC BY4.0",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114614",
+    "reported_results": {},
+    "protocol_notes": "Cairo天气与50个Honeybee热区构成案例设置。各性能目标独立选模型，结果面板同时记录能源与环境指标。"
+  },
+  {
+    "id": "classroom-pareto-mlp-2026-protocol",
+    "paper_id": "classroom-pareto-mlp-2026",
+    "resource_type": "研究协议",
+    "task": "采光—供暖Pareto方案分类",
+    "input": "教室11项设计参数",
+    "output": "Pareto分类标签",
+    "scale": "50 survey_classrooms; 10 survey_campuses; 2500 simulated_designs; 312 positive_designs; 2188 other_designs; 2000 training_designs; 500 test_designs; 11 design_parameters",
+    "unit": "survey_classrooms; survey_campuses; simulated_designs; positive_designs; other_designs; training_designs; test_designs; design_parameters",
+    "quantities": [
+      {
+        "unit": "survey_classrooms",
+        "value": 50
+      },
+      {
+        "unit": "survey_campuses",
+        "value": 10
+      },
+      {
+        "unit": "simulated_designs",
+        "value": 2500
+      },
+      {
+        "unit": "positive_designs",
+        "value": 312
+      },
+      {
+        "unit": "other_designs",
+        "value": 2188
+      },
+      {
+        "unit": "training_designs",
+        "value": 2000
+      },
+      {
+        "unit": "test_designs",
+        "value": 500
+      },
+      {
+        "unit": "design_parameters",
+        "value": 11
+      }
+    ],
+    "origin": "Honeybee/Radiance模拟与NSGA-II搜索",
+    "annotation": "模拟池Pareto筛选标签",
+    "train_validation_test_split": "80/20=2000/500 designs",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Accuracy;recall;F1;sDA;UDI;DGP;heating energy",
+    "baseline_protocol": "按几何族留出，比较Pareto分类、连续回归后排序与随机筛选；固定标签定义并报告正例召回、精确率和高保真筛选收益。",
+    "budget": "50 generations×50 population;seed1",
+    "version_date": "2026-04-16; 2026-04-16",
+    "official_url": "https://www.mdpi.com/2075-5309/16/8/1566",
+    "license_and_access": "Article CC BY4.0;data from author simulations",
+    "paper_url": "https://www.mdpi.com/2075-5309/16/8/1566",
+    "reported_results": {
+      "reported_accuracy_recall_F1_lower_bound": 0.95
+    },
+    "protocol_notes": "2000训练、500测试；50间教室/10校区调查用于原型范围，现场验证参考教室的模拟。分类准确率、召回率和F1均超过0.95，评价单位为模拟方案。"
+  },
+  {
+    "id": "greenhouse-mall-multiphysics-transfer-2026-protocol",
+    "paper_id": "greenhouse-mall-multiphysics-transfer-2026",
+    "resource_type": "研究协议",
+    "task": "跨建筑类型多物理代理迁移",
+    "input": "源建筑多物理训练数据与目标商场设计",
+    "output": "多任务性能预测及优化候选",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "温室到商场的模拟任务迁移",
+    "annotation": "源、目标建筑与多任务标签分列",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Prediction error;target sample budget;multi-objective performance",
+    "baseline_protocol": "给目标域相同样本数，比较从头训练、只调输出层和全量微调；加入采光单任务消融，并按中庭布局和气候留出。",
+    "budget": "",
+    "version_date": "2026-08-01",
+    "official_url": "https://doi.org/10.1016/j.energy.2026.141159",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.energy.2026.141159",
+    "reported_results": {
+      "reported_sample_reduction_percent": 50,
+      "reported_error_reduction_vs_scratch_percent": 24.2
+    },
+    "protocol_notes": "原文报告减少50%样本仍达到完整模型相近精度，相对从头训练误差降低24.2%；结果依源域、目标域与任务组合设置。"
+  },
+  {
+    "id": "three-state-facade-dqn-2026-protocol",
+    "paper_id": "three-state-facade-dqn-2026",
+    "resource_type": "研究协议",
+    "task": "三状态立面能源—眩光联合决策",
+    "input": "三城市气象与立面状态",
+    "output": "离散动作与模拟能源/DGP",
+    "scale": "3 weather_cities; 3 facade_states",
+    "unit": "weather_cities; facade_states",
+    "quantities": [
+      {
+        "unit": "weather_cities",
+        "value": 3
+      },
+      {
+        "unit": "facade_states",
+        "value": 3
+      }
+    ],
+    "origin": "真实气象驱动简化模拟",
+    "annotation": "模拟目标；原文逐时能源量使用W/m²",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DGP;reported hourly W/m²;action accuracy",
+    "baseline_protocol": "固定同一物理评价器，扫描DGP奖励权重，比较DQN、规则与MPC；按城市整组留出并记录动作次数、越界时长及照明电量。",
+    "budget": "",
+    "version_date": "2026-09-10; 2026-09-10",
+    "official_url": "https://www.nature.com/articles/s41598-026-67633-4",
+    "license_and_access": "",
+    "paper_url": "https://www.nature.com/articles/s41598-026-67633-4",
+    "reported_results": {},
+    "protocol_notes": "正式在线版属于Article in Press；能源量按原文逐时W/m²定义保存，DGP为模拟输出。公开比较聚焦动作空间、气象条件与奖励定义。"
+  },
+  {
+    "id": "rolling-window-thermal-light-nnmpc-2026-protocol",
+    "paper_id": "rolling-window-thermal-light-nnmpc-2026",
+    "resource_type": "研究协议",
+    "task": "热—光联合预测控制",
+    "input": "围护参数、历史热光状态与传感反馈",
+    "output": "环境预测及空调/照明控制",
+    "scale": "5 building_storeys; 8 envelope_variables; 100 optimization_population; 200 optimization_iterations",
+    "unit": "building_storeys; envelope_variables; optimization_population; optimization_iterations",
+    "quantities": [
+      {
+        "unit": "building_storeys",
+        "value": 5
+      },
+      {
+        "unit": "envelope_variables",
+        "value": 8
+      },
+      {
+        "unit": "optimization_population",
+        "value": 100
+      },
+      {
+        "unit": "optimization_iterations",
+        "value": 200
+      }
+    ],
+    "origin": "CSWD北京典型年及教学楼案例",
+    "annotation": "预测、优化和设备联动分别评价",
+    "train_validation_test_split": "Chronological rolling window;preceding observations→next point",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Target-specific prediction error;illuminance compliance;PPD;IGD;HV;energy",
+    "baseline_protocol": "固定滚动窗口和天气信息集，分别消融GA-BP、混合搜索及设备联动；按目标单位报告预测误差、照度达标率、热舒适和电量。",
+    "budget": "Population100;iterations200",
+    "version_date": "2026-09-22; 2026-09-22",
+    "official_url": "https://link.springer.com/article/10.1007/s44163-026-02299-5",
+    "license_and_access": "",
+    "paper_url": "https://link.springer.com/article/10.1007/s44163-026-02299-5",
+    "reported_results": {},
+    "protocol_notes": "CSWD典型年气象与八项围护变量；按各步先前观测训练、随后一点测试。预测器评价与设备联动比较分别组织，案例为五层教学楼。"
+  },
+  {
+    "id": "secondary-school-field-gbr-moo-2026-protocol",
+    "paper_id": "secondary-school-field-gbr-moo-2026",
+    "resource_type": "研究协议",
+    "task": "现场校准的学校形态与采光多目标设计",
+    "input": "学校形态、环境量和学生感觉票",
+    "output": "采光—热舒适—能耗目标与GBR代理",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "中学现场校准及参数化模拟",
+    "annotation": "现场TSV回归与方案代理分列",
+    "train_validation_test_split": "Complete-form holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylight objectives;thermal comfort;energy;GBR error;SHAP;verified Pareto quality",
+    "baseline_protocol": "按完整学校形态留出，固定场地、气象和模拟次数，比较规则生成、随机采样与代理筛选；以物理复算同时检验采光、舒适和能耗前沿。",
+    "budget": "",
+    "version_date": "2026-06-15",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117501",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117501",
+    "reported_results": {
+      "field_TSV_regression_R2": 0.921
+    },
+    "protocol_notes": "现场TSV回归R²0.921与后续GBR性能预测分列；高性能方案集中于5–6层、4–6排、每排3–5教室及高距比1.0–1.2的原案例范围。"
+  },
+  {
+    "id": "elevated-station-glazing-coupling-2026-protocol",
+    "paper_id": "elevated-station-glazing-coupling-2026",
+    "resource_type": "研究协议",
+    "task": "高架车站窗墙比与透射率耦合设计",
+    "input": "站台形态、透明围护参数与现场反馈",
+    "output": "UDI及年度SET*舒适目标",
+    "scale": "551 typology_survey_buildings; 5 field_calibration_stations; 10 architectural_parameters",
+    "unit": "typology_survey_buildings; field_calibration_stations; architectural_parameters",
+    "quantities": [
+      {
+        "unit": "typology_survey_buildings",
+        "value": 551
+      },
+      {
+        "unit": "field_calibration_stations",
+        "value": 5
+      },
+      {
+        "unit": "architectural_parameters",
+        "value": 10
+      }
+    ],
+    "origin": "类型调查、武汉五站测量与模拟",
+    "annotation": "类型调查数、现场站点与模拟方案分列",
+    "train_validation_test_split": "New-station holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "UDI100–2000;SET* comfort;surrogate error;SHAP;Pareto feasibility",
+    "baseline_protocol": "保持站台类型、天气及评价阈值，比较独立变量采样与耦合参数采样；留出新车站后，以物理复算记录UDI、过热、前沿可行率及校准成本。",
+    "budget": "",
+    "version_date": "2026-10-15",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117928",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117928",
+    "reported_results": {
+      "calibrated_SET_comfort_C_range": [
+        17.56,
+        30.25
+      ]
+    },
+    "protocol_notes": "551栋为类型调查规模，五站为现场校准；SET*舒适范围17.56–30.25°C。窗墙比与可见透射率的补偿关系按侧式及岛式站台分别组织。"
+  },
+  {
+    "id": "urban-form-facade-df-shap-2026-protocol",
+    "paper_id": "urban-form-facade-df-shap-2026",
+    "resource_type": "研究协议",
+    "task": "城市形态与立面对DF的联合影响",
+    "input": "街区形态、遮阳和表面参数",
+    "output": "DF、EUI及UTCI",
+    "scale": "16 retained_variables; 11 urban_form_variables; 5 facade_variables",
+    "unit": "retained_variables; urban_form_variables; facade_variables",
+    "quantities": [
+      {
+        "unit": "retained_variables",
+        "value": 16
+      },
+      {
+        "unit": "urban_form_variables",
+        "value": 11
+      },
+      {
+        "unit": "facade_variables",
+        "value": 5
+      }
+    ],
+    "origin": "LHS物理性能模拟",
+    "annotation": "多目标模型与SHAP解释",
+    "train_validation_test_split": "Block/facade-family holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DF prediction error;EUI;UTCI;SHAP;parameter interactions",
+    "baseline_protocol": "按完整街区形态与遮阳家族留出，固定模拟预算，比较分离模型与联合输入模型；对SHAP提示的参数组合重新模拟，评价DF误差和多目标权衡。",
+    "budget": "",
+    "version_date": "2026-10",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115010",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115010",
+    "reported_results": {},
+    "protocol_notes": "共保留16变量：11项形态与5项立面特征；DF、能耗和户外热指标分别设置，几何遮挡与遮阳参数共同决定模拟条件。"
+  },
+  {
+    "id": "rural-hospital-visual-classification-2026-protocol",
+    "paper_id": "rural-hospital-visual-classification-2026",
+    "resource_type": "研究协议",
+    "task": "自然通风医院的视觉舒适分类",
+    "input": "环境—建筑量与人员反馈",
+    "output": "视觉与热舒适类别",
+    "scale": "529 field_feedback_records; 31 reported_variables; 6 model_families",
+    "unit": "field_feedback_records; reported_variables; model_families",
+    "quantities": [
+      {
+        "unit": "field_feedback_records",
+        "value": 529
+      },
+      {
+        "unit": "reported_variables",
+        "value": 31
+      },
+      {
+        "unit": "model_families",
+        "value": 6
+      }
+    ],
+    "origin": "自然通风乡村医院现场调查",
+    "annotation": "视觉和热标签分别评价",
+    "train_validation_test_split": "Grouped holdouts and nested selection proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Accuracy;F1;confusion matrix;MSE;RMSE;SHAP",
+    "baseline_protocol": "按人员、调查时段及空间留出，嵌套执行RFECV和调参，比较只用照度、加入空间及多域环境的配置；报告各类召回、Macro-F1、校准和传感预算。",
+    "budget": "",
+    "version_date": "2026-06-25",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114663",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114663",
+    "reported_results": {
+      "visual_LightGBM_accuracy_percent": 81,
+      "thermal_RF_accuracy_percent": 62
+    },
+    "protocol_notes": "529条现场反馈、31项环境—建筑变量；LightGBM视觉准确率81%，RF热舒适准确率62%，两个任务各用其自身标签和结果。"
+  },
+  {
+    "id": "daylight-graph-representation-operators-2026-protocol",
+    "paper_id": "daylight-graph-representation-operators-2026",
+    "resource_type": "研究协议",
+    "task": "采光图表征与消息传递算子的控制比较",
+    "input": "房间、窗及传感器关系图",
+    "output": "传感点DF",
+    "scale": "2 graph_formulations; 5 message_passing_operators",
+    "unit": "graph_formulations; message_passing_operators",
+    "quantities": [
+      {
+        "unit": "graph_formulations",
+        "value": 2
+      },
+      {
+        "unit": "message_passing_operators",
+        "value": 5
+      }
+    ],
+    "origin": "单窗房间采光代理",
+    "annotation": "同质网格与异质窗—传感图",
+    "train_validation_test_split": "Rotation and uniform-scale transformations;room holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DF error;operator variance;feature ablation;rotation/scale response",
+    "baseline_protocol": "固定训练房间、目标DF与调参次数，交叉图语义、关系特征和算子；按房间及几何变换留出，报告误差、方差、采样密度与计算量。",
+    "budget": "Independent hyperparameter optimization for each formulation/operator",
+    "version_date": "2026",
+    "official_url": "https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/",
+    "license_and_access": "",
+    "paper_url": "https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/",
+    "reported_results": {},
+    "protocol_notes": "正式会期为2026年9月7–11日，论文381–388页。异质图在原几何及旋转条件下表现出更一致的算子响应，缩放构成两种表征的重要测试维度。"
+  },
+  {
+    "id": "dynamic-glare-eeg-window-classification-2026-protocol",
+    "paper_id": "dynamic-glare-eeg-window-classification-2026",
+    "resource_type": "研究协议",
+    "task": "动态眩光下EEG不适窗口与遮阳行为",
+    "input": "重放眩光时序、EEG及不耐受行为",
+    "output": "行为前窗口分类与刺激—行为关系",
+    "scale": "10 participants; 14 stimulus_profiles; 1896 recorded_minutes; 2 collection_batches",
+    "unit": "participants; stimulus_profiles; recorded_minutes; collection_batches",
+    "quantities": [
+      {
+        "unit": "participants",
+        "value": 10
+      },
+      {
+        "unit": "stimulus_profiles",
+        "value": 14
+      },
+      {
+        "unit": "recorded_minutes",
+        "value": 1896
+      },
+      {
+        "unit": "collection_batches",
+        "value": 2
+      }
+    ],
+    "origin": "模拟刺激聚类与实验舱重放",
+    "annotation": "EEG窗口、刺激与人员分层",
+    "train_validation_test_split": "Cross-stimulus/occupant evaluation reported;complete-session holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "AUC;accuracy;EEG features;stimulus intensity/duration/rate;lead time;false alarms",
+    "baseline_protocol": "以完整人员、刺激和会话留出，比较光学时间特征、EEG和联合模型；沿行为时间轴逐窗评价校准、提前量、误报及遮阳动作收益。",
+    "budget": "",
+    "version_date": "2026-11-15",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.118222",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.118222",
+    "reported_results": {
+      "MLP_AUC": 0.84,
+      "MLP_accuracy": 0.81
+    },
+    "protocol_notes": "10名受试者分两个采集批次，总1896分钟记录；MLP报告AUC0.84、准确率0.81。强度、持续时间和变化率分别描述刺激，记录时长与独立人员数分列。"
+  },
+  {
+    "id": "dual-aspect-classroom-vr-daylight-2026-protocol",
+    "paper_id": "dual-aspect-classroom-vr-daylight-2026",
+    "resource_type": "研究协议",
+    "task": "双面开窗的VR感知与年度采光比较",
+    "input": "双面窗洞、景观与VR场景",
+    "output": "满意、认知、视觉行为及年度采光",
+    "scale": "40 presence_questionnaire_participants",
+    "unit": "presence_questionnaire_participants",
+    "quantities": [
+      {
+        "unit": "presence_questionnaire_participants",
+        "value": 40
+      }
+    ],
+    "origin": "现场教室、VR和气候采光模拟",
+    "annotation": "临场感验证与主实验、年度模拟分列",
+    "train_validation_test_split": "VR verification and main experiment;physical-room comparison proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "IPQ;subjective satisfaction;cognitive tasks;gaze;DA;UDI",
+    "baseline_protocol": "固定显示标定、视点与任务，交叉两侧开窗和景观；联合记录临场感、满意、眼动及年度UDI/DA，再在实尺度房间对照亮度和眩光响应。",
+    "budget": "",
+    "version_date": "2026-05",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117249",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117249",
+    "reported_results": {},
+    "protocol_notes": "临场感问卷报告40名参与者；VR显示体验与年度物理采光分别测量，南北窗作为不同且相互作用的设计变量。"
+  },
+  {
+    "id": "sun-fov-thermal-glare-crossmodal-2026-protocol",
+    "paper_id": "sun-fov-thermal-glare-crossmodal-2026",
+    "resource_type": "研究协议",
+    "task": "真实太阳入视野时的光热交叉评价",
+    "input": "太阳入视野、滤光条件与热环境",
+    "output": "眩光、热及总体舒适和生理响应",
+    "scale": "2 glare_levels; 2 thermal_levels; 4 factorial_conditions",
+    "unit": "glare_levels; thermal_levels; factorial_conditions",
+    "quantities": [
+      {
+        "unit": "glare_levels",
+        "value": 2
+      },
+      {
+        "unit": "thermal_levels",
+        "value": 2
+      },
+      {
+        "unit": "factorial_conditions",
+        "value": 4
+      }
+    ],
+    "origin": "LOBSTER真人与真实太阳实验",
+    "annotation": "低/高DGP目标及光热问卷分列",
+    "train_validation_test_split": "2×2 factorial design;participant-level models",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "DGP;visual ratings;thermal ratings;overall comfort;physiology;mixed effects",
+    "baseline_protocol": "固定太阳入射、视线与滤光谱，交叉光热条件及其暴露顺序，按人建模；比较DGP、热指标与交互项对总体舒适的增量，并分列实际视野和辐射暴露。",
+    "budget": "",
+    "version_date": "2026-08-13; 2026-11",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.118099",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.118099",
+    "reported_results": {
+      "low_glare_DGP_upper": 0.35,
+      "high_glare_DGP_approx_range": [
+        0.4,
+        0.45
+      ],
+      "viewpoint_distance_from_window_side_m": 1.5
+    },
+    "protocol_notes": "2×2设计中低眩光目标DGP<0.35，高眩光约0.40–0.45；视点位于距窗侧1.5米处，光学目标、热状态和总体舒适各自记录。首发2026-08-13，正式卷期11月。"
+  },
+  {
+    "id": "sapporo-eye-level-circadian-exposure-2026-protocol",
+    "paper_id": "sapporo-eye-level-circadian-exposure-2026",
+    "resource_type": "研究协议",
+    "task": "时空与视向条件下的眼部m-EDI暴露",
+    "input": "几何、视向、天气与时间",
+    "output": "眼部m-EDI、面积及暴露概率",
+    "scale": "1 modeled_room_typologies",
+    "unit": "modeled_room_typologies",
+    "quantities": [
+      {
+        "unit": "modeled_room_typologies",
+        "value": 1
+      }
+    ],
+    "origin": "Sapporo单房间ALFA模拟",
+    "annotation": "物理光谱暴露指标及阈值",
+    "train_validation_test_split": "Scenario simulation;field calibration proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "m-EDI;area≥250lx;exposure probability;time/season/weather interactions",
+    "baseline_protocol": "固定光谱、眼高和气象，比较工作面平均照度、固定视向与按活动加权的眼部暴露；评价空间覆盖、持续时长和阈值概率，并现场测量校准。",
+    "budget": "",
+    "version_date": "2026-10-01",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115046",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115046",
+    "reported_results": {
+      "melanopic_EDI_threshold_lx": 250
+    },
+    "protocol_notes": "阈值为m-EDI≥250lx，达标区域和暴露条件概率分别记录；眼部视向、房间深度与冬季阴天共同构成光谱暴露条件。"
+  },
+  {
+    "id": "equal-transmission-spectral-shape-2026-protocol",
+    "paper_id": "equal-transmission-spectral-shape-2026",
+    "resource_type": "研究协议",
+    "task": "固定平均透射率下的光谱形状比较",
+    "input": "八种窗透射谱与全年日光谱",
+    "output": "颜色、显色、色差与M/P",
+    "scale": "8 representative_glazing_spectra; 360 spectral_wavelength_min_nm; 830 spectral_wavelength_max_nm",
+    "unit": "representative_glazing_spectra; spectral_wavelength_min_nm; spectral_wavelength_max_nm",
+    "quantities": [
+      {
+        "unit": "representative_glazing_spectra",
+        "value": 8
+      },
+      {
+        "unit": "spectral_wavelength_min_nm",
+        "value": 360
+      },
+      {
+        "unit": "spectral_wavelength_max_nm",
+        "value": 830
+      }
+    ],
+    "origin": "北京全年实测日光谱",
+    "annotation": "相同可见波段平均透射率",
+    "train_validation_test_split": "Matched-spectrum controlled comparison",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "M/P;CCT;color rendering;window-induced color difference;spectral-average transmittance",
+    "baseline_protocol": "在同一入射光谱下分别约束波段平均、明视觉加权及能量透射率，比较光谱形状的独立收益；再与空间传输结合，报告眼部m-EDI、色差和年度采光。",
+    "budget": "",
+    "version_date": "2026-07-15",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114708",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114708",
+    "reported_results": {},
+    "protocol_notes": "样本是抽象代表性光谱及逐时入射光谱，颜色保真、色差和M/P指标分别评价；可见波段平均值与标准加权透射率各自定义。"
+  },
+  {
+    "id": "melanopic-pupil-spd-calibration-2026-protocol",
+    "paper_id": "melanopic-pupil-spd-calibration-2026",
+    "resource_type": "研究协议",
+    "task": "光谱、mel-EDI与瞳孔响应校准",
+    "input": "受控LED光谱、亮度与色温",
+    "output": "相对瞳孔直径、明亮判断与EEG",
+    "scale": "20 participants; 11 LED_channels",
+    "unit": "participants; LED_channels",
+    "quantities": [
+      {
+        "unit": "participants",
+        "value": 20
+      },
+      {
+        "unit": "LED_channels",
+        "value": 11
+      }
+    ],
+    "origin": "光学实验室受控光源",
+    "annotation": "相同亮度及固定mel-EDI条件",
+    "train_validation_test_split": "Controlled spectral comparison;person/exposure holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "mel-EDI;relative pupil diameter;brightness ratings;EEG arousal",
+    "baseline_protocol": "保持视场、亮度和暴露历史，交叉SPD、CCT及mel-EDI；按人和完整暴露留出，比较光谱指标、瞳孔及主观模型，再用日光条件进行配对测量。",
+    "budget": "",
+    "version_date": "2026-05",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.114469",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.114469",
+    "reported_results": {},
+    "protocol_notes": "20名健康参与者，11通道LED；相对瞳孔直径随mel-EDI变化，亮度判断和脑唤醒分别记录。测量接口用于建立光谱暴露到生理响应的比较。"
+  },
+  {
+    "id": "classroom-dynamic-daylight-task-time-2026-protocol",
+    "paper_id": "classroom-dynamic-daylight-task-time-2026",
+    "resource_type": "研究协议",
+    "task": "动态日光、任务及时间的多模态评价",
+    "input": "动态日光、窗帘开口、时段和任务",
+    "output": "行为、主观、ECG及fNIRS响应",
+    "scale": "44 participants; 3 aperture_conditions; 3 times_of_day; 2 cognitive_tasks",
+    "unit": "participants; aperture_conditions; times_of_day; cognitive_tasks",
+    "quantities": [
+      {
+        "unit": "participants",
+        "value": 44
+      },
+      {
+        "unit": "aperture_conditions",
+        "value": 3
+      },
+      {
+        "unit": "times_of_day",
+        "value": 3
+      },
+      {
+        "unit": "cognitive_tasks",
+        "value": 2
+      }
+    ],
+    "origin": "真实大学多媒体教室重复测量",
+    "annotation": "任务与时间作为模型因素",
+    "train_validation_test_split": "Within-subject repeated measures;TOD fixed effect",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "SART;Stroop;illuminance CV;screen/background ratio;ECG;fNIRS;mixed effects",
+    "baseline_protocol": "固定任务顺序或交叉平衡，以完整人员和天次留出；对照平均照度、波动、光谱与屏幕对比，分列行为、主观和生理输出，并记录暴露时长。",
+    "budget": "",
+    "version_date": "2026-11-01",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115154",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115154",
+    "reported_results": {},
+    "protocol_notes": "44名参与者完成注意与认知控制任务；行为变化主要随任务及时间，开口—时间交互也体现在皮层信号；照度变异系数与屏幕—背景比作为连续光环境描述。"
+  },
+  {
+    "id": "curved-fins-graded-penalty-2026-protocol",
+    "paper_id": "curved-fins-graded-penalty-2026",
+    "resource_type": "研究协议",
+    "task": "分级约束下的曲面竖向遮阳寻形",
+    "input": "五控制点深度、百叶片数及德黑兰气象",
+    "output": "分级约束下的曲面竖向遮阳寻形",
+    "scale": "5 profile_control_points; 30 population; 60 generations",
+    "unit": "profile_control_points; population; generations",
+    "quantities": [
+      {
+        "unit": "profile_control_points",
+        "value": 5
+      },
+      {
+        "unit": "population",
+        "value": 30
+      },
+      {
+        "unit": "generations",
+        "value": 60
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "30个体、60代构成约1800次方案评价；控制点深度0.10–0.80m。结果对应德黑兰单办公室的年度Radiance场景。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "UDI100–3000;sDA;ASE;feasible fraction;simulator calls",
+    "baseline_protocol": "固定五控制点、模拟调用和种群预算，比较统一惩罚、分级惩罚及可行性优先排序；记录首次可行解成本、可行率和复算前沿。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-10-25; 2026-10-25",
+    "official_url": "https://solarlits.com/article/jd-2026-00212",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00212",
+    "reported_results": {
+      "control_depth_m": [
+        0.1,
+        0.8
+      ]
+    },
+    "protocol_notes": "30个体、60代构成约1800次方案评价；控制点深度0.10–0.80m。结果对应德黑兰单办公室的年度Radiance场景。"
+  },
+  {
+    "id": "analytical-window-screening-2026-protocol",
+    "paper_id": "analytical-window-screening-2026",
+    "resource_type": "研究协议",
+    "task": "解析筛选与高保真复算的窗洞搜索",
+    "input": "离散矩形窗坐标、室内几何、材料与天空",
+    "output": "解析筛选与高保真复算的窗洞搜索",
+    "scale": "48905 viable_window_configurations; 295 Radiance_shortlist_states; 3 field_reference_points",
+    "unit": "viable_window_configurations; Radiance_shortlist_states; field_reference_points",
+    "quantities": [
+      {
+        "unit": "viable_window_configurations",
+        "value": 48905
+      },
+      {
+        "unit": "Radiance_shortlist_states",
+        "value": 295
+      },
+      {
+        "unit": "field_reference_points",
+        "value": 3
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "0.20m网格定义48905个可行矩形；三个现场参照点的全局MAPE为10.24%。DF与对比度结果属于阴天天空下的单教室比较。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "Sky Factor;TAD;DF;contrast ratio;field MAPE;shortlist recall",
+    "baseline_protocol": "在共同高保真预算下比较解析筛选、随机筛选和学习代理；改变筛选比例、材料反射率与天空条件，记录优选召回、DF和空间对比度。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-10-25; 2026-10-25",
+    "official_url": "https://solarlits.com/article/jd-2026-00213",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00213",
+    "reported_results": {
+      "discretization_m": 0.2,
+      "field_MAPE_percent": 10.24
+    },
+    "protocol_notes": "0.20m网格定义48905个可行矩形；三个现场参照点的全局MAPE为10.24%。DF与对比度结果属于阴天天空下的单教室比较。"
+  },
+  {
+    "id": "tropical-library-lightwell-placement-2026-protocol",
+    "paper_id": "tropical-library-lightwell-placement-2026",
+    "resource_type": "研究协议",
+    "task": "光井位置与高窗—光棚的联合设计",
+    "input": "光井位置、高窗、光棚及图书馆模型",
+    "output": "光井位置与高窗—光棚的联合设计",
+    "scale": "1 case_buildings",
+    "unit": "case_buildings",
+    "quantities": [
+      {
+        "unit": "case_buildings",
+        "value": 1
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "所测布置中45°光井为基准优选；后续立面组合使sDA300/50%由49.12%至58.03%，EUI由81.63至63.92kWh/(m²·y)。ASE与眩光另列。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "sDA300/50%;ASE1000,250h;glare;EUI;spatial coverage",
+    "baseline_protocol": "交叉光井位置和立面组合，固定建筑、天气与传感网格；比较顺序优化与联合优化，按深区和窗区报告采光、ASE、视向眩光和能耗。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-10-05; 2026-10-05",
+    "official_url": "https://solarlits.com/article/jd-2026-00191",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00191",
+    "reported_results": {
+      "sDA_percent_before_after": [
+        49.12,
+        58.03
+      ],
+      "EUI_kWh_m2_year_before_after": [
+        81.63,
+        63.92
+      ]
+    },
+    "protocol_notes": "所测布置中45°光井为基准优选；后续立面组合使sDA300/50%由49.12%至58.03%，EUI由81.63至63.92kWh/(m²·y)。ASE与眩光另列。"
+  },
+  {
+    "id": "kathmandu-shading-pareto-feasibility-2026-protocol",
+    "paper_id": "kathmandu-shading-pareto-feasibility-2026",
+    "resource_type": "研究协议",
+    "task": "现今与未来气候下的遮阳可行域",
+    "input": "百叶片数、深度、角度及现今/未来气象",
+    "output": "现今与未来气候下的遮阳可行域",
+    "scale": "210 simulated_designs; 33 nondominated_designs; 16 daylight_feasible_designs; 3 feasible_ASE_zero_designs",
+    "unit": "simulated_designs; nondominated_designs; daylight_feasible_designs; feasible_ASE_zero_designs",
+    "quantities": [
+      {
+        "unit": "simulated_designs",
+        "value": 210
+      },
+      {
+        "unit": "nondominated_designs",
+        "value": 33
+      },
+      {
+        "unit": "daylight_feasible_designs",
+        "value": 16
+      },
+      {
+        "unit": "feasible_ASE_zero_designs",
+        "value": 3
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "210个模拟方案得到33个非支配方案，sDA≥50%条件保留16个，其中3个ASE为0。ASE记录年度直射暴露面积，视向眩光采用独立评价。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "sDA;ASE;EUI;Pareto membership;feasibility;climate regret",
+    "baseline_protocol": "保持方案库与最低采光约束，在现今、2050和2080天气间复算；记录前沿成员更替、约束可行率与选择后悔值，并加入视向DGP。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-06-10; 2026-06-10",
+    "official_url": "https://solarlits.com/article/jd-2026-00117",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00117",
+    "reported_results": {
+      "minimum_sDA_percent": 50
+    },
+    "protocol_notes": "210个模拟方案得到33个非支配方案，sDA≥50%条件保留16个，其中3个ASE为0。ASE记录年度直射暴露面积，视向眩光采用独立评价。"
+  },
+  {
+    "id": "fixed-wwr-window-forms-topsis-2026-protocol",
+    "paper_id": "fixed-wwr-window-forms-topsis-2026",
+    "resource_type": "研究协议",
+    "task": "固定窗墙比的窗形与视野评价",
+    "input": "固定WWR的十种窗形、透射率及南向教室",
+    "output": "固定窗墙比的窗形与视野评价",
+    "scale": "10 window_configurations",
+    "unit": "window_configurations",
+    "quantities": [
+      {
+        "unit": "window_configurations",
+        "value": 10
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "M7横向三带窗对应ASE23.96%、UDI84.16%；该组数值描述测试方案中的权衡。指标阈值达标与综合排名分别记录。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "sDA;ASE;UDI;lighting energy;quality of view;TOPSIS sensitivity",
+    "baseline_protocol": "固定玻璃面积、透射率和天空，交叉窗高、分割与视点；对TOPSIS权重做敏感性分析，并报告各项原始指标与合规集合。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-09-10; 2026-09-10",
+    "official_url": "https://solarlits.com/article/jd-2026-00187",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00187",
+    "reported_results": {
+      "M7_ASE_percent": 23.96,
+      "M7_UDI_percent": 84.16
+    },
+    "protocol_notes": "M7横向三带窗对应ASE23.96%、UDI84.16%；该组数值描述测试方案中的权衡。指标阈值达标与综合排名分别记录。"
+  },
+  {
+    "id": "wwr-fixed-shading-thresholds-2026-protocol",
+    "paper_id": "wwr-fixed-shading-thresholds-2026",
+    "resource_type": "研究协议",
+    "task": "窗墙比与固定遮阳的性能边界",
+    "input": "窗墙比、六类遮阳及标准办公室运行条件",
+    "output": "窗墙比与固定遮阳的性能边界",
+    "scale": "3 WWR_scenarios; 6 fixed_shading_families",
+    "unit": "WWR_scenarios; fixed_shading_families",
+    "quantities": [
+      {
+        "unit": "WWR_scenarios",
+        "value": 3
+      },
+      {
+        "unit": "fixed_shading_families",
+        "value": 6
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "WWR为30/50/70%；50%条件下20cm深、20cm间距的百叶对应sDA62%、ASE8.04%、EUI39kWh/(m²·y)及TCH1808h。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "sDA;UDI;ASE;EUI;thermal comfort hours;feasibility",
+    "baseline_protocol": "在新朝向、窗墙比和城市天气上留出测试，比较按类型选择与按几何连续优化；固定占用、HVAC和指标阈值，以可行率与最坏场景表现评价。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-09-20; 2026-09-20",
+    "official_url": "https://solarlits.com/article/jd-2026-00188",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00188",
+    "reported_results": {
+      "tested_WWR_percent": [
+        30,
+        50,
+        70
+      ],
+      "selected_sDA_percent": 62,
+      "selected_ASE_percent": 8.04,
+      "selected_EUI_kWh_m2_year": 39,
+      "selected_TCH_h": 1808
+    },
+    "protocol_notes": "WWR为30/50/70%；50%条件下20cm深、20cm间距的百叶对应sDA62%、ASE8.04%、EUI39kWh/(m²·y)及TCH1808h。"
+  },
+  {
+    "id": "drawing-hall-retrofit-decision-protocol-2026-protocol",
+    "paper_id": "drawing-hall-retrofit-decision-protocol-2026",
+    "resource_type": "研究协议",
+    "task": "玻璃—挑檐改造的指标与排序协议",
+    "input": "三玻璃×三挑檐方案、统一天气及温度参照",
+    "output": "玻璃—挑檐改造的指标与排序协议",
+    "scale": "3 glazing_families; 3 overhang_depths; 9 facade_cases; 6 independent_monitoring_days; 42 temperature_pairs; 45 weight_combinations",
+    "unit": "glazing_families; overhang_depths; facade_cases; independent_monitoring_days; temperature_pairs; weight_combinations",
+    "quantities": [
+      {
+        "unit": "glazing_families",
+        "value": 3
+      },
+      {
+        "unit": "overhang_depths",
+        "value": 3
+      },
+      {
+        "unit": "facade_cases",
+        "value": 9
+      },
+      {
+        "unit": "independent_monitoring_days",
+        "value": 6
+      },
+      {
+        "unit": "temperature_pairs",
+        "value": 42
+      },
+      {
+        "unit": "weight_combinations",
+        "value": 45
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "六个独立监测日形成42组温度配对，MAE2.31°C、RMSE2.61°C；这组现场记录对应温度。C9在45组权重中居首，九方案ASE暴露均高于10%。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "sDA;ASE exposed area;UDI;cooling load;PMV;MAE;RMSE;rank stability",
+    "baseline_protocol": "将阈值可行性作为排序入口，再在可行集合内比较权重与Pareto方法；分别评价采光现场误差、温度误差、相对冷负荷和方案排名稳定性。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-11-26; 2026-11-26",
+    "official_url": "https://solarlits.com/article/jd-2026-00058",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00058",
+    "reported_results": {
+      "temperature_MAE_C": 2.31,
+      "temperature_RMSE_C": 2.61
+    },
+    "protocol_notes": "六个独立监测日形成42组温度配对，MAE2.31°C、RMSE2.61°C；这组现场记录对应温度。C9在45组权重中居首，九方案ASE暴露均高于10%。"
+  },
+  {
+    "id": "bioinspired-rule-based-membrane-shading-2026-protocol",
+    "paper_id": "bioinspired-rule-based-membrane-shading-2026",
+    "resource_type": "研究协议",
+    "task": "仿生膜遮阳的规则响应与视点评价",
+    "input": "局部太阳辐射、膜片开口及三个观察情景",
+    "output": "仿生膜遮阳的规则响应与视点评价",
+    "scale": "3 view_scenarios; 2 solstice_dates; 3 times_per_date; 18 paired_conditions; 17 conditions_with_DGP_decrease; 7 shaded_disturbing_or_intolerable_conditions",
+    "unit": "view_scenarios; solstice_dates; times_per_date; paired_conditions; conditions_with_DGP_decrease; shaded_disturbing_or_intolerable_conditions",
+    "quantities": [
+      {
+        "unit": "view_scenarios",
+        "value": 3
+      },
+      {
+        "unit": "solstice_dates",
+        "value": 2
+      },
+      {
+        "unit": "times_per_date",
+        "value": 3
+      },
+      {
+        "unit": "paired_conditions",
+        "value": 18
+      },
+      {
+        "unit": "conditions_with_DGP_decrease",
+        "value": 17
+      },
+      {
+        "unit": "shaded_disturbing_or_intolerable_conditions",
+        "value": 7
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "三个视点情景、两个至日及三个时刻构成18个配对条件；DGP在17个条件下降，平均相对下降12.2%，遮阳后7个条件仍为干扰或不可忍受等级。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "DGP;vertical eye illuminance;glare class;paired change;action count",
+    "baseline_protocol": "固定视点和太阳条件，比较固定开口、规则映射和学习控制；在全年序列加入动作延迟、限幅及运行成本，记录DGP分布、残余暴露和动作次数。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-12-05; 2026-12-05",
+    "official_url": "https://solarlits.com/article/jd-2026-00061",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00061",
+    "reported_results": {
+      "mean_relative_DGP_reduction_percent": 12.2
+    },
+    "protocol_notes": "三个视点情景、两个至日及三个时刻构成18个配对条件；DGP在17个条件下降，平均相对下降12.2%，遮阳后7个条件仍为干扰或不可忍受等级。"
+  },
+  {
+    "id": "classroom-shading-morning-design-loop-2026-protocol",
+    "paper_id": "classroom-shading-morning-design-loop-2026",
+    "resource_type": "研究协议",
+    "task": "早课时段的遮阳组合比较",
+    "input": "四类遮阳形状、长度、角度及早课时段",
+    "output": "早课时段的遮阳组合比较",
+    "scale": "4 shading_families; 1 case_classrooms",
+    "unit": "shading_families; case_classrooms",
+    "quantities": [
+      {
+        "unit": "shading_families",
+        "value": 4
+      },
+      {
+        "unit": "case_classrooms",
+        "value": 1
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "案例WWR98%、WFR52.33%；研究使用2022–2023年度天气，关注08:00–09:15早课暴露。晨间评价与全年占用评价分别组织，UGR与视向DGP各有定义。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "Study-schedule sDA;ASE;UDI;UGR;lighting energy;view-specific DGP in proposed comparisons",
+    "baseline_protocol": "匹配遮阳面积与材料，比较逐步组合、全组合枚举和代理筛选；在晨间与完整占用时间分别复算，并按视向、季节和位置报告误差及收益。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-10-10; 2026-10-10",
+    "official_url": "https://solarlits.com/article/jd-2026-00192",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00192",
+    "reported_results": {
+      "case_WWR_percent": 98,
+      "case_WFR_percent": 52.33,
+      "morning_start": "08:00",
+      "morning_end": "09:15"
+    },
+    "protocol_notes": "案例WWR98%、WFR52.33%；研究使用2022–2023年度天气，关注08:00–09:15早课暴露。晨间评价与全年占用评价分别组织，UGR与视向DGP各有定义。"
+  },
+  {
+    "id": "sports-hall-multispectral-calibration-2026-protocol",
+    "paper_id": "sports-hall-multispectral-calibration-2026",
+    "resource_type": "研究协议",
+    "task": "大空间电照明的多光谱校准接口",
+    "input": "灯光光谱、五片球场测点及Lark通道",
+    "output": "大空间电照明的多光谱校准接口",
+    "scale": "5 badminton_courts",
+    "unit": "badminton_courts",
+    "quantities": [
+      {
+        "unit": "badminton_courts",
+        "value": 5
+      }
+    ],
+    "origin": "原研究的计算场景及逐篇注明的现场参照",
+    "annotation": "研究场景为电照明体育馆，五片球场提供空间测量；校准后垂直照度误差为−0.4%至+1.5%。光谱、CS和m-EDI保留各自误差。",
+    "train_validation_test_split": "Study-specific scenarios; proposed comparisons retain complete geometry, weather and view identities",
+    "generalization_split": "Proposed complete-geometry, weather, view or luminaire holdouts, according to the comparison design",
+    "leakage_control": "Proposed calibration and parameter selection within the fitting scenes; retained test identities stay separate",
+    "metrics": "Vertical illuminance error;spectral irradiance error;CS;melanopic EDI",
+    "baseline_protocol": "按灯具、测点和光谱留出，比较统一缩放与逐通道校准；再在混合日光条件中测试迁移，分列照度、光谱及眼部m-EDI误差。",
+    "budget": "Study-specific design/simulation counts retained in quantities; proposed comparisons match simulator calls and sensing budgets",
+    "version_date": "2026-07-19; 2026-07-19",
+    "official_url": "https://solarlits.com/article/jd-2026-00181",
+    "license_and_access": "Article CC BY 4.0; software and dataset permissions are separate",
+    "paper_url": "https://solarlits.com/article/jd-2026-00181",
+    "reported_results": {
+      "calibrated_vertical_illuminance_error_percent_range": [
+        -0.4,
+        1.5
+      ]
+    },
+    "protocol_notes": "研究场景为电照明体育馆，五片球场提供空间测量；校准后垂直照度误差为−0.4%至+1.5%。光谱、CS和m-EDI保留各自误差。"
+  },
+  {
+    "id": "differentiable-ugr-contrast-optimization-2026-protocol",
+    "paper_id": "differentiable-ugr-contrast-optimization-2026",
+    "resource_type": "研究协议",
+    "task": "连续眩光目标驱动的材质与光源设计",
+    "input": "已知室内几何、材质、光源及观察位置",
+    "output": "优化材质/光源与连续UGR目标",
+    "scale": "3 radiometric_domains; 64 spatial_map_width; 4096 spatial_map_parameters",
+    "unit": "radiometric_domains; spatial_map_width; spatial_map_parameters",
+    "quantities": [
+      {
+        "unit": "radiometric_domains",
+        "value": 3
+      },
+      {
+        "unit": "spatial_map_width",
+        "value": 64
+      },
+      {
+        "unit": "spatial_map_parameters",
+        "value": 4096
+      }
+    ],
+    "origin": "物理路径追踪与室内基准场景",
+    "annotation": "亮度、眩光源掩码、背景及颜色分列",
+    "train_validation_test_split": "Scene/view/material holdouts proposed;scalar and spatial-map experiments separate",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Soft/hard UGR;luminance;task illuminance;color shift;convergence time",
+    "baseline_protocol": "固定观察位置、光通量及参数可行范围，比较硬/软源掩码、PSF和平滑程度；与CMA-ES、Powell在相同墙钟及采样预算下比较，联合记录UGR、工作面照度、背景亮度与颜色变化。",
+    "budget": "Matchedsamples/time;64×64map vs1scalarIOR distinct",
+    "version_date": "2026-07-06; 2026",
+    "official_url": "https://github.com/LinasBeres/differentiable-unified-glare-rating",
+    "license_and_access": "Author code MIT;adapted scenes retain original credits.",
+    "paper_url": "https://arxiv.org/abs/2607.04796",
+    "reported_results": {},
+    "protocol_notes": "实验分表面微几何、边界折射和光源三类；标量IOR与64×64空间参数图分别比较，后者4096维。背景保留与中性灰遮罩作为独立约束，评价眩光、光量和颜色。"
+  },
+  {
+    "id": "metric-specific-light-transport-saliency-2026-protocol",
+    "paper_id": "metric-specific-light-transport-saliency-2026",
+    "resource_type": "研究协议",
+    "task": "眩光与亮度目标的物理参数敏感性",
+    "input": "可微场景、指标与均匀材质参数",
+    "output": "带符号参数导数及材质显著性",
+    "scale": "6 max_path_bounces; 1024 samples_per_pixel",
+    "unit": "max_path_bounces; samples_per_pixel",
+    "quantities": [
+      {
+        "unit": "max_path_bounces",
+        "value": 6
+      },
+      {
+        "unit": "samples_per_pixel",
+        "value": 1024
+      }
+    ],
+    "origin": "室内路径追踪与逐参数独立扰动",
+    "annotation": "UGR/平均亮度/ResNet50logit各自排序",
+    "train_validation_test_split": "Local perturbation validation;cross-view/sky holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Derivative magnitude/sign;rank agreement;realized metric change;render budget",
+    "baseline_protocol": "将参数变化按可行区间或制造公差归一化，在相同光路预算下比较反向导数、有限差分及Morris筛选；跨观察位置与天空重新排序，测量前k参数召回和实际指标改变量。",
+    "budget": "PRB;1024spp;validationstep learningrate0.01",
+    "version_date": "2026-07-23; 2026",
+    "official_url": "https://arxiv.org/abs/2607.21562",
+    "license_and_access": "Official arXiv author version;BMVC proceedings identity and institutional publication list.",
+    "paper_url": "https://arxiv.org/abs/2607.21562",
+    "reported_results": {},
+    "protocol_notes": "Mitsuba3/PRB/DrJit，最多六次反弹、1024spp；独立逐参数小步扰动用于验证局部排序，研究聚焦对象级均匀材质参数。"
+  },
+  {
+    "id": "icarus-exposure-bracket-sky-2026-protocol",
+    "paper_id": "icarus-exposure-bracket-sky-2026",
+    "resource_type": "研究协议",
+    "task": "多曝光天空模型与物理照明边界",
+    "input": "太阳/云层语义、风格与曝光条件",
+    "output": "FDR天空图及下游光照",
+    "scale": "256 comparison_resolution_low; 512 comparison_resolution_high; 0.5 solar_disk_degrees",
+    "unit": "comparison_resolution_low; comparison_resolution_high; solar_disk_degrees",
+    "quantities": [
+      {
+        "unit": "comparison_resolution_low",
+        "value": 256
+      },
+      {
+        "unit": "comparison_resolution_high",
+        "value": 512
+      },
+      {
+        "unit": "solar_disk_degrees",
+        "value": 0.5
+      }
+    ],
+    "origin": "LavalHDR天空资料与图像照明模拟",
+    "annotation": "视觉质量与未压缩HDR辐射量分列",
+    "train_validation_test_split": "Single-locality dataset;cross-site/day holdouts proposed",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "EV;integrated illumination;solid-angle peak quantity;FID;HDR-VDP3;room illuminance",
+    "baseline_protocol": "共享太阳方向、云掩码和曝光校准，比较单图预测与同步曝光融合；将环境图送入同一房间，评价太阳盘能量、方向性、照度分布及眩光随分辨率和融合方法的变化。",
+    "budget": "Matchsolar/cloudconditions,resolution,fusionandtransportcalls",
+    "version_date": "2026-03-05",
+    "official_url": "https://arxiv.org/abs/2603.05758",
+    "license_and_access": "Official author project;dataset terms follow original provider.",
+    "paper_url": "https://arxiv.org/abs/2603.05758",
+    "reported_results": {},
+    "protocol_notes": "LavalHDR天空资料训练，在256²/512²分辨率比较；512²支持约0.5°太阳盘。视觉指标在gamma压缩空间计算，曝光范围与固体角加权光量在未压缩HDR空间计算。"
+  },
+  {
+    "id": "joint-sky-csi-diffusion-2026-protocol",
+    "paper_id": "joint-sky-csi-diffusion-2026",
+    "resource_type": "研究协议",
+    "task": "天空视频与晴空指数的联合概率预测",
+    "input": "八帧天空历史与确定性时间/太阳条件",
+    "output": "未来八帧与晴空指数/辐照度分布",
+    "scale": "2 cadence_minutes; 8 history_frames; 8 future_frames; 16 forecast_horizon_minutes; 1998 matched_test_windows",
+    "unit": "cadence_minutes; history_frames; future_frames; forecast_horizon_minutes; matched_test_windows",
+    "quantities": [
+      {
+        "unit": "cadence_minutes",
+        "value": 2
+      },
+      {
+        "unit": "history_frames",
+        "value": 8
+      },
+      {
+        "unit": "future_frames",
+        "value": 8
+      },
+      {
+        "unit": "forecast_horizon_minutes",
+        "value": 16
+      },
+      {
+        "unit": "matched_test_windows",
+        "value": 1998
+      }
+    ],
+    "origin": "SIRTA影像及GHI观测，按版本保留时间戳",
+    "annotation": "共同测试、连续窗与质量审查子集分别组织",
+    "train_validation_test_split": "2023 80/10/10;2021–2022train/validation→2023test",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "GHI RMSE W/m²;CRPS;CRPSS;interval coverage;ramp-event scores",
+    "baseline_protocol": "固定摄像头、历史和预测时域，比较联合头与相同生成帧上的独立回归头；按整天、跨年及云况评价RMSE、CRPS和区间覆盖，再把同一预测集合接到遮阳策略，记录照度/眩光越界及动作成本。",
+    "budget": "Sameinputcontract;withmeasuredGHI baselines separate;50reverse steps",
+    "version_date": "2026-10-15",
+    "official_url": "https://arxiv.org/abs/2610.21795",
+    "license_and_access": "SIRTA access through original provider;paper dataset/version protocol.",
+    "paper_url": "https://arxiv.org/abs/2610.21795",
+    "reported_results": {},
+    "protocol_notes": "SIRTA两分钟采样、64×64图像，八帧历史预测八帧未来，即16分钟；2023年80/10/10分组及2021–2022→2023跨年评价分列。共同匹配测试1998窗，连续性及后续质量审查子集另列。"
+  },
+  {
+    "id": "air-semantic-facts-photometric-fit-2026-protocol",
+    "paper_id": "air-semantic-facts-photometric-fit-2026",
+    "resource_type": "研究协议",
+    "task": "语义材质事实与光源参数的交替测量",
+    "input": "房间网格、已知相机及统一曝光照片",
+    "output": "光源、逐面材质及可重照明Blender场景",
+    "scale": "4 synthetic_rooms; 132 training_images_per_room; 18 heldout_views_per_room; 3 new_lighting_setups",
+    "unit": "synthetic_rooms; training_images_per_room; heldout_views_per_room; new_lighting_setups",
+    "quantities": [
+      {
+        "unit": "synthetic_rooms",
+        "value": 4
+      },
+      {
+        "unit": "training_images_per_room",
+        "value": 132
+      },
+      {
+        "unit": "heldout_views_per_room",
+        "value": 18
+      },
+      {
+        "unit": "new_lighting_setups",
+        "value": 3
+      }
+    ],
+    "origin": "Bitterli改建房间与Unreal来源公寓的合成渲染",
+    "annotation": "物理真值与多视角照片；语义事实由代理提供",
+    "train_validation_test_split": "Held-out18views×3newlighting setups;one result run per room",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "PSNR dB;relative brightness;parameter uncertainty;fact consistency;agent cost",
+    "baseline_protocol": "固定几何、相机、曝光及代理预算，交叉比较语义事实、测量工具与复核回路；保留事实修订、参数区间和亮度尺度误差，再用新光源、视角及真实房间测试照明分解。",
+    "budget": "Uniformgeometry/cameras;baselineHDR/RGBinputs distinct;512sppundenoised relighting",
+    "version_date": "2026-12-05",
+    "official_url": "https://github.com/Ryu0523/AIR",
+    "license_and_access": "Author code MIT;source scenes retain their own credits/access.",
+    "paper_url": "https://arxiv.org/abs/2612.08726",
+    "reported_results": {},
+    "protocol_notes": "四个合成房间，每房132训练照片、18留出视角，三组新照明；表2分别报告原照明和新照明的逐视角中位PSNR。模型与无工具代理、IRIS、FIPT对照，HDR/RGB输入合同各自保留。"
+  },
+  {
+    "id": "roomlight-depth-hdr-prior-2026-protocol",
+    "paper_id": "roomlight-depth-hdr-prior-2026",
+    "resource_type": "研究协议",
+    "task": "有限距离室内光照先验",
+    "input": "HDR全景、估计深度与参考物体图像",
+    "output": "深度对齐辐亮度与可优化面光源",
+    "scale": "2233 training_panoramas; 25 external_prior_evaluation_panoramas",
+    "unit": "training_panoramas; external_prior_evaluation_panoramas",
+    "quantities": [
+      {
+        "unit": "training_panoramas",
+        "value": 2233
+      },
+      {
+        "unit": "external_prior_evaluation_panoramas",
+        "value": 25
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "Laval室内全景补全下极盲区并估计伪深度，形成2233训练样本；25幅异源全景评价先验。LDR图像、线性HDR和深度各自计分。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "LDR PSNR/SSIM/LPIPS;linear-HDR PSNR;depth AbsRel;render error",
+    "baseline_protocol": "固定辐射标定与物体材质，改变全景采样点、物体间距及光源距离；比较远场图和2.5D光源的空间照度、阴影和跨位置拟合误差。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-09-23",
+    "official_url": "https://github.com/andreead-a/RoomLight",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2609.28300",
+    "reported_results": {},
+    "protocol_notes": "Laval室内全景补全下极盲区并估计伪深度，形成2233训练样本；25幅异源全景评价先验。LDR图像、线性HDR和深度各自计分。"
+  },
+  {
+    "id": "aegir-local-area-emitter-2026-protocol",
+    "paper_id": "aegir-local-area-emitter-2026",
+    "resource_type": "研究协议",
+    "task": "局部面光源与材质分解",
+    "input": "多视图图像、初始化几何及光源候选",
+    "output": "可分解的面光源、材质和照明",
+    "scale": "20000 deferred_optimization_steps; 40 reported_single_GPU_minutes_approx",
+    "unit": "deferred_optimization_steps; reported_single_GPU_minutes_approx",
+    "quantities": [
+      {
+        "unit": "deferred_optimization_steps",
+        "value": 20000
+      },
+      {
+        "unit": "reported_single_GPU_minutes_approx",
+        "value": 40
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "首稿6月26日，v2为6月30日。延迟着色优化20000步、单RTX4090约40分钟；纯光照实验固定真实几何与材质，室内/环境光照单列，量化图采用去噪前输出。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "PSNR;SSIM;LPIPS;local/environment light reconstruction;render cost",
+    "baseline_protocol": "在同一几何与材质下交叉光源面积、角度分布及光源数；匹配光路样本和优化步数，记录照度衰减、软阴影、渲染误差及灯具参数偏差。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-06-26",
+    "official_url": "https://arxiv.org/abs/2606.28635",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2606.28635",
+    "reported_results": {},
+    "protocol_notes": "首稿6月26日，v2为6月30日。延迟着色优化20000步、单RTX4090约40分钟；纯光照实验固定真实几何与材质，室内/环境光照单列，量化图采用去噪前输出。"
+  },
+  {
+    "id": "artisan3d-light-material-diagnosis-2026-protocol",
+    "paper_id": "artisan3d-light-material-diagnosis-2026",
+    "resource_type": "研究协议",
+    "task": "几何、材质和光照歧义的自适应诊断",
+    "input": "稀疏图像、相机与测量工具",
+    "output": "可编辑几何、材质与灯光",
+    "scale": "5 synthetic_scenes; 5 real_phone_scenes; 5 stage_agent_types; 4 ambiguity_groups",
+    "unit": "synthetic_scenes; real_phone_scenes; stage_agent_types; ambiguity_groups",
+    "quantities": [
+      {
+        "unit": "synthetic_scenes",
+        "value": 5
+      },
+      {
+        "unit": "real_phone_scenes",
+        "value": 5
+      },
+      {
+        "unit": "stage_agent_types",
+        "value": 5
+      },
+      {
+        "unit": "ambiguity_groups",
+        "value": 4
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "五合成、五实景分别评价重建、歧义类别和编辑响应；亮斑、边缘、局部色块与材料构成四组歧义。新光照和编辑后的保持性提供分解评价接口。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "Perceptual reconstruction;ambiguity diagnosis;edit correctness;time/tokens",
+    "baseline_protocol": "固定输入视图和总预算，交叉规划、拟合工具、技能和核验；对同一亮斑分别修改灯源与反照率，观察多视图一致性及物理指标响应。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-12-09",
+    "official_url": "https://arxiv.org/abs/2612.14445",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2612.14445",
+    "reported_results": {},
+    "protocol_notes": "五合成、五实景分别评价重建、歧义类别和编辑响应；亮斑、边缘、局部色块与材料构成四组歧义。新光照和编辑后的保持性提供分解评价接口。"
+  },
+  {
+    "id": "farsky-task-aware-latent-2026-protocol",
+    "paper_id": "farsky-task-aware-latent-2026",
+    "resource_type": "研究协议",
+    "task": "任务感知潜空间的概率天空预报",
+    "input": "历史全天空图与同步辐照度",
+    "output": "未来辐照度分布与天空样本",
+    "scale": "30 image_interval_seconds; 128 input_image_side_pixels; 60 PVOT_test_days; 12 PVOT_validation_days; 28 METAS_test_days",
+    "unit": "image_interval_seconds; input_image_side_pixels; PVOT_test_days; PVOT_validation_days; METAS_test_days",
+    "quantities": [
+      {
+        "unit": "image_interval_seconds",
+        "value": 30
+      },
+      {
+        "unit": "input_image_side_pixels",
+        "value": 128
+      },
+      {
+        "unit": "PVOT_test_days",
+        "value": 60
+      },
+      {
+        "unit": "PVOT_validation_days",
+        "value": 12
+      },
+      {
+        "unit": "METAS_test_days",
+        "value": 28
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "天空每30秒、辐照度1Hz再作分钟均值；128²输入，太阳高度>10°并筛除几乎全晴天。PVOT测试60天/验证12天，METAS测试28天；同一天多相机统一分组。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "RMSE;forecast skill;CRPS;prediction intervals;ramp F1",
+    "baseline_protocol": "按完整天气日分组，另设未筛除全晴天的部署分布；在相同集合规模和时域下比较潜变量直读与先生成图再回归，记录CRPS、突变F1和遮阳动作成本。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-08-06",
+    "official_url": "https://arxiv.org/abs/2608.11254",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2608.11254",
+    "reported_results": {},
+    "protocol_notes": "天空每30秒、辐照度1Hz再作分钟均值；128²输入，太阳高度>10°并筛除几乎全晴天。PVOT测试60天/验证12天，METAS测试28天；同一天多相机统一分组。"
+  },
+  {
+    "id": "solcloudllm-sky-series-fusion-2026-protocol",
+    "paper_id": "solcloudllm-sky-series-fusion-2026",
+    "resource_type": "研究协议",
+    "task": "天空patch与数值patch的双向融合",
+    "input": "64²天空图、历史GHI或PV序列",
+    "output": "各数据集独立定义的多步GHI或PV",
+    "scale": "2 SIRTA_step_minutes; 1 SKIPPD_step_minutes; [16, 32, 64] forecast_steps; 20 SKIPPD_test_days; 100 SKIPPD_validation_days",
+    "unit": "SIRTA_step_minutes; SKIPPD_step_minutes; forecast_steps; SKIPPD_test_days; SKIPPD_validation_days",
+    "quantities": [
+      {
+        "unit": "SIRTA_step_minutes",
+        "value": 2
+      },
+      {
+        "unit": "SKIPPD_step_minutes",
+        "value": 1
+      },
+      {
+        "unit": "forecast_steps",
+        "value": [
+          16,
+          32,
+          64
+        ]
+      },
+      {
+        "unit": "SKIPPD_test_days",
+        "value": 20
+      },
+      {
+        "unit": "SKIPPD_validation_days",
+        "value": 100
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "SIRTA每步2分钟，16/32/64步对应32/64/128分钟，2017–18训练、2019上半年验证/下半年测试。SKIPP’D每步1分钟，同步预测PV；固定20天测试、100天验证。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "Normalized MSE/MAE;clear/cloudy stratification;few-shot error;inference cost",
+    "baseline_protocol": "固定日级划分、输入窗口与骨干预算，比较单向、双向和无视觉融合；按天空状态分别报告标准化误差，记录新增图像观测对遮阳提前量的贡献。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-09-10",
+    "official_url": "https://arxiv.org/abs/2609.11135",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2609.11135",
+    "reported_results": {},
+    "protocol_notes": "SIRTA每步2分钟，16/32/64步对应32/64/128分钟，2017–18训练、2019上半年验证/下半年测试。SKIPP’D每步1分钟，同步预测PV；固定20天测试、100天验证。"
+  },
+  {
+    "id": "holilight-semantic-editable-illumination-2026-protocol",
+    "paper_id": "holilight-semantic-editable-illumination-2026",
+    "resource_type": "研究协议",
+    "task": "语义光源、全景估计与连续编辑",
+    "input": "照片/全景及目标光源条件",
+    "output": "语义光源、HDR环境图及编辑结果",
+    "scale": "5938 real_HDR_panoramas; 9 azimuth_crops_per_panorama; 7 max_OLAT_renders_per_view; 9 diffuse_spheres_in_render_loss",
+    "unit": "real_HDR_panoramas; azimuth_crops_per_panorama; max_OLAT_renders_per_view; diffuse_spheres_in_render_loss",
+    "quantities": [
+      {
+        "unit": "real_HDR_panoramas",
+        "value": 5938
+      },
+      {
+        "unit": "azimuth_crops_per_panorama",
+        "value": 9
+      },
+      {
+        "unit": "max_OLAT_renders_per_view",
+        "value": 7
+      },
+      {
+        "unit": "diffuse_spheres_in_render_loss",
+        "value": 9
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "5938幅真实HDR全景，每幅提取9个方位裁剪；合成LuxRemix最多7组单光源渲染。光源评价采用伪真值ASG的召回、方向、强度、颜色和形状指标。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "Recall@30;direction error;log-intensity error;color angle;shape IoU;render RMSE",
+    "baseline_protocol": "按原始全景和场景划分，固定相机与材质，连续编辑视内/视外光源；比较ASG参数、环境图及室内计算结果，追踪光源身份和能量变化。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-12-01",
+    "official_url": "https://arxiv.org/abs/2612.02776",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2612.02776",
+    "reported_results": {},
+    "protocol_notes": "5938幅真实HDR全景，每幅提取9个方位裁剪；合成LuxRemix最多7组单光源渲染。光源评价采用伪真值ASG的召回、方向、强度、颜色和形状指标。"
+  },
+  {
+    "id": "unihdr-measurement-anchored-radiance-2026-protocol",
+    "paper_id": "unihdr-measurement-anchored-radiance-2026",
+    "resource_type": "研究协议",
+    "task": "相机测量锚定的HDR恢复",
+    "input": "单张8位图、噪声与剪切掩码",
+    "output": "线性HDR图与逆相机响应",
+    "scale": "86580 training_LDR_HDR_pairs; 4170 source_panoramas; 181 SI_HDR_test_scenes; 150 Laval_test_panoramas; 117 outdoor_test_panoramas; 12 transformer_evaluations_per_image",
+    "unit": "training_LDR_HDR_pairs; source_panoramas; SI_HDR_test_scenes; Laval_test_panoramas; outdoor_test_panoramas; transformer_evaluations_per_image",
+    "quantities": [
+      {
+        "unit": "training_LDR_HDR_pairs",
+        "value": 86580
+      },
+      {
+        "unit": "source_panoramas",
+        "value": 4170
+      },
+      {
+        "unit": "SI_HDR_test_scenes",
+        "value": 181
+      },
+      {
+        "unit": "Laval_test_panoramas",
+        "value": 150
+      },
+      {
+        "unit": "outdoor_test_panoramas",
+        "value": 117
+      },
+      {
+        "unit": "transformer_evaluations_per_image",
+        "value": 12
+      }
+    ],
+    "origin": "原研究具名光照、天空或场景资料",
+    "annotation": "86580对训练样本，来源含4170幅全景；评价含SI-HDR181场景、Laval150室内全景与117幅室外全景。每图12次变换器求值；HDR对齐使用未剪切区中值亮度比。",
+    "train_validation_test_split": "Study-specific reported splits; proposed scene, capture-session and complete-weather-day holdouts follow comparison design",
+    "generalization_split": "Reported paper-specific split; proposed building/panorama/session or complete-day grouping for transfer comparisons",
+    "leakage_control": "Keep panorama crops, adjacent frames, co-located cameras and related scene variants within their source group; fit normalization using training records",
+    "metrics": "PU21-PSNR/SSIM;highlight energy/quantile/spatial error;render RMSE;sun direction",
+    "baseline_protocol": "按源全景/拍摄会话留出，交叉响应估计、测量锚定和噪声放松；分别记录高亮能量、分位数、空间位置及渲染照明误差，再以绝对光度参照测试室内照度。",
+    "budget": "Proposed comparisons match observations, rendering calls, fitting steps and inference budgets",
+    "version_date": "2026-11-29",
+    "official_url": "https://github.com/xpchu/UniHDR",
+    "license_and_access": "Paper, software and original dataset permissions retain separate identities",
+    "paper_url": "https://arxiv.org/abs/2611.40149",
+    "reported_results": {},
+    "protocol_notes": "86580对训练样本，来源含4170幅全景；评价含SI-HDR181场景、Laval150室内全景与117幅室外全景。每图12次变换器求值；HDR对齐使用未剪切区中值亮度比。"
+  },
+  {
+    "id": "library-atrium-ensemble-moo-2026-protocol",
+    "paper_id": "library-atrium-ensemble-moo-2026",
+    "resource_type": "研究协议",
+    "task": "中庭采光与制冷性能代理优化",
+    "input": "中庭、天窗、相邻空间参数与气候",
+    "output": "采光制冷预测及多目标设计方案",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylighting; cooling; surrogate error; Pareto/ranking; re-simulation",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-10-01",
+    "official_url": "https://doi.org/10.1016/j.enbuild.2026.117830",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.enbuild.2026.117830",
+    "reported_results": "",
+    "protocol_notes": "天窗、中庭和相邻空间的参数共同组织设计比较。可固定气候及模拟预算，分开评价集成代理、NSGA-II搜索、多准则排序与最终方案复核，并按纬度及空间深度报告敏感性。",
+    "comparison_design": "天窗、中庭和相邻空间的参数共同组织设计比较。可固定气候及模拟预算，分开评价集成代理、NSGA-II搜索、多准则排序与最终方案复核，并按纬度及空间深度报告敏感性。"
+  },
+  {
+    "id": "personal-vertical-setpoints-2026-protocol",
+    "paper_id": "personal-vertical-setpoints-2026",
+    "resource_type": "研究协议",
+    "task": "隐式反馈与个人竖直照度设定",
+    "input": "遮阳交互事件、工位视向和HDR竖直照度",
+    "output": "个人行为阈值及动作延迟",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Vertical-illuminance setpoint; action delay; person/view context; feedback",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "首次上线: 2026-07-27 · 发表／会期: 2026-10",
+    "official_url": "https://doi.org/10.1016/j.buildenv.2026.115047",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.buildenv.2026.115047",
+    "reported_results": "",
+    "protocol_notes": "90百分位用于推导情境化行为阈值，工位、视向和时间共同定义样本。比较可分别标记遮阳操作者与受影响同事，记录动作延迟、竖直照度及主动偏好反馈。",
+    "comparison_design": "90百分位用于推导情境化行为阈值，工位、视向和时间共同定义样本。比较可分别标记遮阳操作者与受影响同事，记录动作延迟、竖直照度及主动偏好反馈。"
+  },
+  {
+    "id": "pv-blinds-vr-discrete-choice-2026-protocol",
+    "paper_id": "pv-blinds-vr-discrete-choice-2026",
+    "resource_type": "研究协议",
+    "task": "性能约束与视觉偏好的光伏百叶设计",
+    "input": "百叶几何、采光能源标签和VR选择",
+    "output": "Pareto方案、视觉偏好及方案排序",
+    "scale": "",
+    "unit": "",
+    "quantities": [],
+    "origin": "",
+    "annotation": "",
+    "train_validation_test_split": "",
+    "generalization_split": "",
+    "leakage_control": "",
+    "metrics": "Daylight/energy; Pareto feasibility; choice probabilities; use feedback",
+    "baseline_protocol": "",
+    "budget": "",
+    "version_date": "发表／会期: 2026-04",
+    "official_url": "https://doi.org/10.1016/j.jobe.2026.115883",
+    "license_and_access": "",
+    "paper_url": "https://doi.org/10.1016/j.jobe.2026.115883",
+    "reported_results": "",
+    "protocol_notes": "VR离散选择用于解释和筛选满足性能约束的Pareto方案。比较可固定几何集合、视觉呈现和选择预算，分别报告采光、能源、选择概率及长期实际使用反馈。",
+    "comparison_design": "VR离散选择用于解释和筛选满足性能约束的Pareto方案。比较可固定几何集合、视觉呈现和选择预算，分别报告采光、能源、选择概率及长期实际使用反馈。"
+  }
+]

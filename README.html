@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome AI 光照与采光预测</title><style>body{max-width:1050px;margin:40px auto;padding:0 24px;font:16px/1.8 system-ui,sans-serif;color:#1f2328}a{color:#0969da}h1,h2{border-bottom:1px solid #d0d7de}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px 12px;text-align:left}nav{margin-bottom:28px}
+:root{--paper-accent:#a77928}body{max-width:1120px;margin:32px auto;padding:0 22px;background:#f5f7fb;font:16px/1.75 system-ui,sans-serif;color:#233047}main{background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:36px 44px;box-shadow:0 8px 36px #23304708}h1{font-size:34px;line-height:1.3;letter-spacing:-.8px;color:#17263c}h2{margin-top:42px;border-bottom:1px solid #e1e7ef;padding-bottom:10px;color:#24364d}a{color:var(--paper-accent);text-decoration-thickness:1px;text-underline-offset:3px}.paper-figure{margin:26px auto 38px;padding:22px;background:#fff;border:1px solid #e0e6ee;border-radius:14px;box-shadow:0 5px 18px #23304706}.paper-hero{border-top:4px solid var(--paper-accent);background:linear-gradient(180deg,#f9fbff,#fff)}.figure-image{margin:0;text-align:center}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;margin:0 auto;object-fit:contain}.figure-caption{margin:18px 0 7px;font-size:15px;line-height:1.8}.figure-caption strong{color:var(--paper-accent)}.figure-credit{margin:0;color:#64748b;font-size:12px;line-height:1.7}.paper-gallery-intro{color:#64748b;font-size:15px}@media(max-width:680px){body{padding:0 10px;margin:12px auto}main{padding:22px 18px;border-radius:12px}h1{font-size:28px}.paper-figure{padding:12px}.figure-image img{max-height:440px}.figure-caption{font-size:14px}}
+</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><nav><a href="index.html">Home</a> · <a href="docs/papers.html">Papers</a> · <a href="docs/insights.html">Insights</a> · <a href="docs/benchmarks.html">Data and metrics</a></nav><main><h1 id="awesome-ai-光照与采光预测">Awesome AI 光照与采光预测</h1>
+<p><strong>Daylight &amp; Illumination · Papers · Code · Datasets · Insights</strong></p>
+<p>采光预测从参数代理扩展到照度场、稀疏传感和年度性能，并进入开窗设计与照明控制。几何、天气与遮挡表示影响跨场景能力，逐时阈值和眩光风险影响最终决策。</p>
+<p><a href="index.html">网页阅读</a> · <a href="docs/insights.html">研究洞见</a> · <a href="docs/research-brief.html">专题综述</a> · <a href="docs/evidence.html">论文详解</a> · <a href="data/papers.csv">CSV</a> · <a href="data/papers.json">JSON</a></p>
+<figure class="paper-figure paper-hero"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-02.png"><img alt="以链式多任务连接采光指标" decoding="async" height="1884" loading="eager" src="assets/figures/mtl-light-df-chain-2026-fig-02.png" width="3341"/></a></p>
+<p class="figure-caption"><strong>以链式多任务连接采光指标。</strong> 房间深度、窗宽和窗高输入分阶段回归链，前序指标的预测值继续参与后序预测。</p>
+<p class="figure-credit">图2 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<div class="resource-navigation"><p><strong>研究资源：</strong> <a href="docs/benchmarks.md">数据与指标</a> · <a href="docs/software.md">作者代码与实现</a> · <a href="docs/by-source.md">来源索引</a></p>
+</div>
+<h2 id="contents--目录">Contents · 目录</h2>
+<ul>
+<li><a href="#最新进展">最新进展</a></li>
+<li><a href="#research-insights">Research Insights</a></li>
+<li><a href="#papers--按公开时间倒序">论文：按方向分类、按公开时间倒序</a></li>
+<li><a href="#综述">综述</a></li>
+<li><a href="#物理基础与评价指标">物理基础与评价指标</a></li>
+<li><a href="#照度场与年度预测">照度场与年度预测</a></li>
+<li><a href="#稀疏传感与多模态">稀疏传感与多模态</a></li>
+<li><a href="#设计优化与照明控制">设计优化与照明控制</a></li>
+<li><a href="#城市阴影与环境光">城市阴影与环境光</a></li>
+<li><a href="#来源索引">来源索引</a></li>
+<li><a href="#数据集与评价">数据集与评价</a></li>
+<li><a href="#代码模型与数据">代码、模型与数据</a></li>
+</ul>
+<h2 id="最新进展">最新进展</h2><ul>
+<li><strong>2026-12-13：</strong> 增补3张有来源及许可标注的论文原图，连接方法、结果与评价解读。</li>
+</ul>
+
+<ul>
+<li>
+<p><strong>2026-12-11 · 测量与决策：</strong> 整理20项照度、眩光、遮阳和设计优化研究；分别记录模拟样本、HDR测量、人员、整日天气留出和控制阈值的评价单位。</p>
+</li>
+<li>
+<p><strong>2026-12-11：</strong> 新增七篇预印本，覆盖深度与面光源、自适应光照诊断、概率天空预报、双向融合、语义光源编辑及测量锚定HDR；七条洞见连接辐射测量、光源身份与采光决策。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增五项研究，覆盖可微眩光设计、指标显著性、多曝光天空、天空—辐照度联合预报及代理引导的光源/材质拟合；五条洞见连接物理参数、光环境边界与遮阳决策。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增十项研究，覆盖解析筛选、约束遮阳搜索、窗形、光井、改造排序及光谱校准；新增六条洞见，连接搜索预算、可行域和运行评价。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增十二项研究，覆盖图表征、现场校准设计、视觉分类、动态眩光与光谱暴露；新增六条洞见，连接几何、反馈和人员评价。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增十项研究，覆盖反射器排序、课堂Pareto分类、围护结构分级复核、百叶决策、办公室嵌入式调光与热光控制；六条新洞见连接模拟预算、物理复核与现场运行收益。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增十项研究，连接空间HDR眩光、跨气候/人员划分、多模态预测、区间不确定性与闭环遮阳；补充场景、时间块、物理量纲和控制终态比较。</p>
+</li>
+<li>
+<p><strong>2026-12-10 · 多任务与遮挡表达：</strong> 加入<a href="https://doi.org/10.3390/buildings16102025">MTL-Light</a>的折外链式DF预测与<a href="https://arxiv.org/abs/2610.33737">SegFormer DF</a>的逐窗贡献、遮挡编码及阈值评价。</p>
+</li>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.enbuild.2026.118361">Modeling global vertical solar illuminance on building façades using adaptive neuro-fuzzy inference systems under all-sky conditions</a> · <em>Energy and Buildings</em> 
+  以DNI、DHI与立面入射角余弦直接估计四朝向竖直照度；2024年训练，2019–2023及2025六年记录独立评价。</p>
+</li>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.buildenv.2026.115367">Geometrical levels of detail for indoor daylight simulation: An aperture-aware definition</a> · <em>Building and Environment</em> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Dataset</a> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Code</a>
+  以面积加权立体角按窗面遮挡确定室内细节；两房间中，最简几何相对完整模型的年度光照高估上限为工作面41%、头部方向77%。</p>
+</li>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a> · <em>Building and Environment</em> 
+  联合优化平面和窗，以 EnergyPlus 评估能耗、热舒适与采光目标。</p>
+</li>
+</ul>
+<h2 id="research-insights">Research Insights</h2>
+<h3 id="1-几何与空间让表示响应明确的设计变化">1. 几何与空间：让表示响应明确的设计变化</h3>
+<ul>
+<li><p><strong>几何表示与窗贡献。</strong> 一般平面CNN/GAN将平面映射为采光结果，<a href="https://doi.org/10.1016/j.enbuild.2026.117541">MHF</a>进一步编码隔墙场，多窗DA研究揭示了年度汇总与窗口组合之间的联系。几何表示和时间汇总各自控制着模型能够表达的信息。</p>
+<p>分别测试新隔墙、凹形空间、外部遮挡和窗口组合，再固定逐时物理序列研究年度压缩，可以定位泛化误差的来源。按变化类型组织测试集，也能帮助选择适合设计编辑的输入表示。</p>
+<p><a href="https://arxiv.org/abs/2610.33737">SegFormer DF研究</a>先预测每扇窗的DF贡献，再在后处理中组合，并以连续DF、阈值面积和低DF区域分别评价。它与多窗年度DA研究共同提示了一条表示选择：保留可组合的传输量，再按任务定义生成最终指标。</p>
+<p>按整栋源建筑留出，分别改变窗组合、阳台遮挡及材料参数，并追踪局部误差怎样进入面积和房间均值，可以定位决策敏感区域。训练中阈值附近样本的配置，也可作为独立变量，与均匀采样比较；各区域使用自己的房间数和评价mask。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-13.png"><img alt="沿预测链观察特征贡献变化" decoding="async" height="4918" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-13.png" width="2583"/></a></p>
+<p class="figure-caption"><strong>沿预测链观察特征贡献变化。</strong> MTL-Light的SHAP分布图依次展示基础几何特征，以及加入前序Mean、Min、Max预测后的解释。颜色、贡献方向和阶段身份共同描述模型中的信息流，可连接到几何扰动实验。</p>
+<p class="figure-credit">图13 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>图结构、算子与光源距离。</strong> <a href="https://doi.org/10.1016/j.buildenv.2025.114141">CUGERLight</a>将空间、表面、玻璃与二面角写入图，MHF则用隔墙场描述室内组织。两种表示提供了不同的几何与光学信息接口。</p>
+<p>固定几何、天气和训练预算，分别消融拓扑、角度与材料，再采用整房间留出，可以定位各类特征的收益。结合方程残差和照度输出评价，还能观察表示先验与物理约束怎样共同影响学习。</p>
+<p><a href="https://doi.org/10.52842/conf.ecaade.2026.1.381">eCAADe图代理</a>比较同质传感网格与窗—传感异质图，并为五种消息传递算子分别调参；<a href="https://doi.org/10.1016/j.buildenv.2025.114141">物理嵌入图模型</a>则把表面空间关系接入采光表示。可固定房间、DF标签和总搜索次数，交叉节点语义、关系特征及算子，再以整间房、旋转、缩放和网格密度分别留出。联合记录误差与运行方差，可以判断几何关系在怎样的测试变化中提供稳定收益。</p>
+<p><a href="https://arxiv.org/abs/2609.28300">RoomLight</a>联合表示HDR辐亮度与深度，<a href="https://arxiv.org/abs/2606.28635">AEGIR</a>显式拟合面光源的范围和方向分布。两种路线都把光源空间位置带入传输，适合研究窗边、灯下和房间深处的照明变化。</p>
+<p>可固定房间、材质和总发光量，逐步改变发光面距离与面积，再比较远场图、深度全景和面光源。空间照度、软阴影、观察点亮度与光源参数误差共同计分，让表征选择对应具体的设计尺度。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/dayann-workflow-2026-fig-04.png"><img alt="从世界坐标建立窗相关的局部表示" decoding="async" height="1816" loading="lazy" src="assets/figures/dayann-workflow-2026-fig-04.png" width="2488"/></a></p>
+<p class="figure-caption"><strong>从世界坐标建立窗相关的局部表示。</strong> DayANN将坐标原点平移到窗中心线，图中保留平移前后的样点对应；方法进一步按房间宽、深归一化。坐标定义和几何尺度共同确定代理的输入表示。</p>
+<p class="figure-credit">图4 · Zeynep Keskin Tang et al. · <a href="https://www.mdpi.com/2076-3417/16/6/2757">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>开口、遮挡与参数敏感性。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.115367">孔口感知GLoD</a>与几何材料扰动研究展示了模拟标签对输入细节的敏感性；点云到采光流程中，sDA、ASE与局部UDIa呈现不同的误差分布。</p>
+<p>按照窗、遮挡和材料对目标输出的贡献分配建模资源，并同时检查工作面与视向，可以提高标签与部署几何的一致性。将重建误差和代理误差分阶段记录，有助于决定先改几何还是先改模型。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.29">十种窗形</a>在固定WWR下比较采光、照明能耗和视野；<a href="https://doi.org/10.15627/jd.2026.33">图书馆光井</a>将平面位置连到高窗与光棚。可保持玻璃面积、透射率和天气，交叉开口高度、横竖分割及进深位置，按深区、窗区和视点分别评价。把这些变量接入几何代理后，能够测试它对相同面积下光分布差异的表达能力。</p>
+<p><a href="https://arxiv.org/abs/2607.21562">Metric Saliency</a>通过同一光传输过程分别计算UGR和平均亮度的参数导数，反射热点与大面积表面因目标不同而获得不同排序。可先按材料可行区间、制造公差及参数单位定义扰动，再比较归一化导数、有限差分和Morris筛选。对排名前k的参数实施独立小步修改，记录实际指标变化；跨视点和天空重复，可以形成“目标—参数—视点”敏感性表，用于分配后续仿真和传感预算。</p>
+</li>
+</ul>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-15.png"><img alt="用特征交互解释几何与输出的联系" decoding="async" height="3221" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-15.png" width="4202"/></a></p>
+<p class="figure-caption"><strong>用特征交互解释几何与输出的联系。</strong> SHAP交互图展示房间深度、窗几何与前序预测值的联合关系，支持在模型范围内分析设计变量。</p>
+<p class="figure-credit">图15 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h3 id="2-光度接口连接中间表征与建筑指标">2. 光度接口：连接中间表征与建筑指标</h3>
+<ul>
+<li><p><strong>辐亮度与链式信息流。</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html">RadioGS</a>约束辐亮度与物理渲染残差，GLOW处理移动近场光互反射，LiMo恢复时空HDR探针。它们提供了从视觉表示到环境光场的不同路径。</p>
+<p>固定几何与材料，将恢复的光场转为工作面lux和视向DGP，再分别报告图像质量与光度误差，可以评价这些表示对建筑任务的价值。对曝光、光源移动和高亮尾部进行扰动，也有助于定位校准需求。</p>
+<p><a href="https://doi.org/10.3390/buildings16102025">MTL-Light</a>把同一DF场的Mean、Min、Max与DFdepth依次连接，训练阶段用折外预测构造前序特征，测试阶段传递已训练模型的输出。它提供了一个具体接口：全局统计如何帮助极值和阈值相关目标，以及前序误差如何沿链传播。</p>
+<p>固定数据划分、输入参数和调参预算，比较独立目标、并行多输出与不同链顺序，再对前序预测施加可控扰动，可以定位共享信息带来的收益。将极小值误差、首段达标深度和方案排序联合记录，也能研究链式学习对设计决策的作用。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-05.png"><img alt="按单位与目标阅读变量关联" decoding="async" height="3281" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-05.png" width="3833"/></a></p>
+<p class="figure-caption"><strong>按单位与目标阅读变量关联。</strong> 相关矩阵同时保留房间深度、窗高、窗宽与Mean、Min、Max、DFdepth。前三个DF统计量以百分比表示，达标深度按米计；变量关联可与后续链式预测的输入顺序联合阅读。</p>
+<p class="figure-credit">图5 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>受控编辑与语义光源。</strong> <a href="https://arxiv.org/abs/2612.14445">Artisan3D</a>把亮斑、边缘、局部色块和材料组织为四组歧义，用工具、技能及逐视图核验选择下一步。建筑光环境中的一块亮面可以关联反照率、直射光和反射路径，连续编辑为这些解释提供可检查的响应。</p>
+<p>可为同一位置分别调整灯源、材质和遮挡，保存各视图差图及照度响应；固定工具调用和渲染预算，比较规划、专业技能及物理拟合的收益。由此把语义判断连接到可测的光照变化。</p>
+<p><a href="https://arxiv.org/abs/2612.02776">HoliLight</a>用ASG光源参数连接光照理解、环境图生成和重照明，并用九球渲染损失约束输出光照。一个灯源因而可以跨照片、全景与编辑结果保持对应关系。</p>
+<p>可按“改变方向—调整强度—关闭局部光源”的顺序编辑，固定材质与相机，同时记录ASG参数、环境图积分和工作面照度。按源全景分组后再生成裁剪，能够把连续控制、表示一致性和数据划分放入同一实验。</p>
+</li>
+</ul>
+<h3 id="3-观测与预测共同说明光谱天空和时间信息">3. 观测与预测：共同说明光谱、天空和时间信息</h3>
+<ul>
+<li><p><strong>观测预算与预测步长。</strong> <a href="https://doi.org/10.1016/j.buildenv.2024.112163">Transformer与扩散光场恢复</a>和Kriging–Markov利用稀疏观测估计照度场，传感位置、观测时刻与预测跨度分别规定了任务可用信息。</p>
+<p>统一传感点数、历史长度和天气输入，比较空间恢复与后续时刻预测，并联合记录采集成本和端到端延迟，可以形成实际部署的选择依据。改变传感点位置与房间几何，还能检验配置与模型之间的协同。</p>
+<p><a href="https://arxiv.org/abs/2608.11254">FarSky</a>将同站区同一天的相机—辐照度记录分配到同一子集，PVOT与METAS分别保留60天和28天测试。这样的分组保留了共同云层事件的身份，也让相机变化与天气变化能够分开分析。</p>
+<p>可在原有多云筛选分布之外加入完整晴天，再保持集合规模和预测时域一致，评价概率校准、突变检出和遮阳动作次数。按天气事件统计收益，有助于选择适合运行场景的预报模型。</p>
+<p><a href="https://arxiv.org/abs/2609.11135">SolCloudLLM</a>在SIRTA用2分钟一步预测GHI，在SKIPP’D用1分钟一步预测PV；同样的16/32/64步对应不同分钟数和物理目标。双向融合的作用可以在共同的时间尺度上重新比较。</p>
+<p>可固定真实提前量、输入历史及骨干预算，再按晴天、多云和突变分层，比较视觉与数值融合。将GHI预报接入同一采光模型，继续记录室内照度、眩光越界和执行延迟，建立从外部观测到室内动作的时间链。</p>
+</li>
+<li><p><strong>光谱、测量平面与视向。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.114364">空间—光谱感知仪器</a>提供同步HDR与光谱观测，夜间m-EDI制图使用光谱加权照度，竖直照度ANFIS则估计室外立面量。输入与输出单位直接决定数据对齐方式。</p>
+<p>建立联合模型时固定测量面、视向、时段和光谱权重，再逐项评价视觉照度、辐射和光谱刺激，可以把任务间的共享信息组织清楚。同步观测也为跨传感器校准提供了具体接口。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116225">18人办公室实验</a>分别考察纸面水平照度与VDT竖直照度，玻璃谱型研究加入光谱差异和sCDA目标。测量面、视觉任务与光谱权重共同描述了具体光环境。</p>
+<p>在相同photopic照度下比较玻璃谱型，再按CIE计量定义报告视向和时间条件，可以研究视觉与光谱刺激的联动。独立任务表现和人员反馈有助于将这些差异接入空间使用评价。</p>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114708">八种代表性窗谱</a>在相同可见波段平均透射率下比较全年日光的颜色及M/P响应，<a href="https://doi.org/10.1016/j.buildenv.2026.115046">Sapporo眼部暴露</a>纳入视向、深度、季节和天气，<a href="https://doi.org/10.1016/j.buildenv.2026.114469">瞳孔实验</a>提供固定亮度及mel-EDI的受控条件。可将窗谱、空间传输和活动视向串联，分别报告工作面采光、眼部m-EDI、持续时长及颜色质量，再用配对瞳孔和主观测量评价生理响应。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/classroom-pareto-mlp-2026-fig-06.png"><img alt="沿测量时间分别校核照度、温度与湿度" decoding="async" height="1290" loading="lazy" src="assets/figures/classroom-pareto-mlp-2026-fig-06.png" width="4280"/></a></p>
+<p class="figure-caption"><strong>沿测量时间分别校核照度、温度与湿度。</strong> 现场与模拟结果以lux、摄氏度和相对湿度百分比分别绘制，并保留测量时刻。每个物理量独立比较，可将标签来源、校准误差与后续代理评价连起来。</p>
+<p class="figure-credit">图6 · Jin Yan et al. · <a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>高风险事件与HDR校准。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.114621">XGBoost反射眩光代理</a>快速估计DGP，相关综述则组织了几何、反射与人体感知的验证问题。低太阳高度和较大反射立体角提供了明确的压力场景。</p>
+<p>在这些场景中分别记录阈值漏报、误报和独立感知结果，再用SHAP提出候选干预，可以把代理解释连接到立面调整。对干预后的几何重新模拟，能够检验特征贡献与实际改善之间的关系。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.23">体育馆多光谱校准</a>分别调整通道边界与因子，校准后垂直照度误差为−0.4%至+1.5%。可结合已有窗谱与眼部暴露研究，先在电照明下留出灯具和测点，再加入日光混合比例、窗透射谱和视向。各层同时记录照度、光谱、CS及m-EDI误差，能识别校准参数的适用范围，并为光谱代理建立明确标签。</p>
+<p><a href="https://arxiv.org/abs/2611.40149">UniHDR</a>在未剪切像素处锚定线性测量，对高亮部分分别计量能量、分位数和空间误差。其全景评价还使用渲染球，把恢复出的辐亮度连接到实际光照作用。</p>
+<p>可固定相机响应、曝光和噪声，交叉测量锚定与高亮生成，并增加房间内的绝对光度参照。分别报告测量区偏差、高亮能量、太阳方向及照度误差，追踪HDR恢复怎样影响眩光源与采光计算。</p>
+</li>
+<li><p><strong>多模态标签与天空边界。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.114663">乡村医院研究</a>用529条反馈比较六类模型，视觉LightGBM准确率81%，热舒适RF为62%。这为同一传感配置下的多任务比较提供了具体起点。可固定人员、时段、空间划分及调参次数，逐步加入照度、几何和多域环境信息，分别评价各任务的Macro-F1、校准及传感覆盖。特征选择放入训练折，并保存问卷条目身份，可以把采集成本与每种主观目标的增益对应起来。</p>
+<p><a href="https://arxiv.org/abs/2603.05758">Icarus</a>同步生成多个曝光，再融合为全天空图；512²分辨率让约0.5°太阳盘获得明确的空间表达。可共享太阳位置、云层和曝光校准，把单图模型、曝光组模型及实测HDR天空接入同一房间。分别记录太阳盘能量、积分光量、入射方向和室内照度/眩光，扫描分辨率、融合与采样预算；将晴天、遮日云和阴天各自留出，能检查生成边界怎样影响建筑性能排序。</p>
+<p><a href="https://arxiv.org/abs/2608.11254">FarSky</a>提供未来天空与辐照度样本，<a href="https://arxiv.org/abs/2609.28300">RoomLight</a>和<a href="https://arxiv.org/abs/2612.02776">HoliLight</a>提供空间或语义光源接口。可以为同一房间组织“外部天气—窗口传输—室内分布—遮阳动作”的连贯评价。</p>
+<p>先匹配未来时域、光路预算和动作延迟，再按完整天气事件统计照度达标、眩光越界、动作频次及光照分布的不确定性。预测误差与最终动作质量并列，有助于判断新增观测、光源表示和控制策略各自的投入价值。</p>
+</li>
+</ul>
+<h3 id="4-评价与物理复核保留指标人员与实际终态">4. 评价与物理复核：保留指标、人员与实际终态</h3>
+<ul>
+<li><p><strong>运算顺序与分级复核。</strong> <a href="https://doi.org/10.1177/096032718301500201">日光系数</a>将天空亮度映射到照度，全天空模型规定天气边界，DAYSIM与五相方法处理时序和直射；多窗DA还包含阈值化与年度汇总。</p>
+<p>沿同一逐时物理序列，比较先组合窗口再统计与先统计单窗再组合，可以量化压缩步骤保留的信息。将组合误差按朝向和天气分层，也能帮助设计更合适的年度代理目标。</p>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115340">MOBO-Envelope</a>将解析搜索、标准计算与外部模拟组织为三级路径，并复核全部789个Pareto方案。采光代理与ASE、饱和sDA的相关性各有区间，使高曝光风险与采光充足度成为可分别校准的目标。建议按模拟预算绘制代理前沿和复核前沿的超体积、可行率及排序变化，再追踪靠近sDA和ASE阈值的候选，形成“计算省在哪里、选择收益保留多少”的完整比较。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-08.png"><img alt="在统一方向的指标上比较基线" decoding="async" height="2658" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-08.png" width="3392"/></a></p>
+<p class="figure-caption"><strong>在统一方向的指标上比较基线。</strong> 四张雷达图分别对应DFdepth、Max、Min与Mean，比较NeuralNetTorch、LightGBM和XGBoost。图内指标已归一化为径向值越大表现越优；原始误差方向与各目标单位仍分别保留。</p>
+<p class="figure-credit">图8 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>眩光、虚拟体验与消眩。</strong> <a href="https://doi.org/10.1016/j.solener.2026.115035">坐标条件HDR模型</a>通过眼高图像和Evalglare建立位置相关DGP；<a href="https://doi.org/10.1051/e3sconf/202675704003">面部识别百叶控制</a>则将人员不适识别接到百叶动作，再由人员判断核对终态。前者描述物理参考量，后者直接观察控制过程中的人和动作。</p>
+<p>在同一场景保存HDR、视向、人员反馈、百叶状态和时戳，分别计算DGP事件检出、人员不适识别及消眩成功率。让完整HDR场景留出，同时给控制器相同等待与动作预算，便能比较新增位置编码、感知信息和反馈轮次对最终体验的贡献。</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117249">双面教室VR</a>允许控制南北窗和景观组合，<a href="https://doi.org/10.1016/j.enbuild.2026.118099">太阳入视野实验</a>则以2×2光热条件同步记录问卷和生理响应。可先在VR中筛选窗洞组合，再在相同视点和任务下开展实尺度比较，保留显示标定、眼部光谱、太阳视角及热状态。满意度、眩光和年度采光各自计分，就能定位几何选择如何经由真实暴露影响人的体验。</p>
+<p><a href="https://arxiv.org/abs/2607.04796">可微UGR</a>把眩光源边界变成连续掩码，并让背景亮度参与梯度；中性灰光源遮罩提供保持色度的控制接口。可固定观察位置和总光量，分别扫描粗糙度、玻璃边界与遮罩自由度，联合绘制UGR、工作面照度、背景亮度和颜色变化。随后在不同天空及使用者视点复算，测量设计的可行率和最差视点，让优化目标直接连接到可使用的照明条件。</p>
+</li>
+<li><p><strong>综合排名与事实修订。</strong> <a href="https://doi.org/10.15627/jd.2026.43">绘图教室改造</a>中C9在45组权重下居首，九方案ASE暴露仍高于10%；<a href="https://doi.org/10.15627/jd.2026.30">固定遮阳比较</a>则给出窗墙比与几何共同决定的合规条件。可依次输出原始物理量、阈值可行集合和集合内排序，再对天气、占用及权重重采样。设计者能同时看到方案改善幅度、达标条件和选择稳定性。</p>
+<p><a href="https://arxiv.org/abs/2612.08726">AIR</a>让代理提供材质事实及光源位置，物理工具测量光强和材质，并返回不确定度。四房间、每房132训练照片与18留出视角的设置提供了清楚的比较单位。可固定几何、曝光和总代理预算，逐层加入均匀区域、材质事实与复核回路，保留每次事实修改及拟合区间。用三组新光照共同评价亮度尺度、材质与阴影，再扩展到重复运行和实测房间，研究语义先验与测量信息怎样协同消除分解歧义。</p>
+</li>
+</ul>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/dayann-workflow-2026-fig-09.png"><img alt="同时核对空间差异与误差聚合定义" decoding="async" height="1168" loading="lazy" src="assets/figures/dayann-workflow-2026-fig-09.png" width="3295"/></a></p>
+<p class="figure-caption"><strong>同时核对空间差异与误差聚合定义。</strong> DayANN所示高误差个例并列模拟、预测与差值场。原图保留MAE标签、有正负号的格点值及房间均值；解读时将差值方向、绝对值聚合与空间分布逐项对齐。</p>
+<p class="figure-credit">图9 · Zeynep Keskin Tang et al. · <a href="https://www.mdpi.com/2076-3417/16/6/2757">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h3 id="5-设计与优化在共同高保真预算下比较选择">5. 设计与优化：在共同高保真预算下比较选择</h3>
+<ul>
+<li><p><strong>候选排序与设计收益。</strong> <a href="https://doi.org/10.1016/j.jobe.2025.113496">DPPT</a>、采光PINN和反向开窗模型把快速预测连接到方案搜索。设计流程最终使用的是被选方案及其达标情况，阈值附近的误差因而会影响筛选和排序。</p>
+<p>对代理选出的候选进行独立模拟，记录达标率、排序稳定性和阈值附近的翻转，再与平均照度误差及SSIM对照，可以分析哪些模型改进最有利于设计。将重算预算优先分配给临界方案，也是一条可检验的搜索策略。</p>
+<p><a href="https://doi.org/10.1177/17442591261483172">遗产建筑反射器研究</a>把Spearman和Recall@TopK放进模型评价，并对高排名与随机候选补做模拟；<a href="https://doi.org/10.3390/buildings16081566">课堂MLP</a>把设计池转换为Pareto类别。两种做法都把学习目标推进到“下一批模拟哪些方案”。可开展的比较是在相同标签预算下并列回归排序、Pareto分类与主动采样，统计正例召回、入选方案真实收益和每获得一个可行优解所需的模拟次数。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/dayann-workflow-2026-fig-13.png"><img alt="在细网格上联读分布与房间汇总" decoding="async" height="1164" loading="lazy" src="assets/figures/dayann-workflow-2026-fig-13.png" width="3299"/></a></p>
+<p class="figure-caption"><strong>在细网格上联读分布与房间汇总。</strong> DayANN在0.1m分析网格上展示模拟UDI、预测UDI与误差场。图下房间均值与均值差单独呈现；比较设计时，将空间误差、色标和房间聚合值分别记录。</p>
+<p class="figure-credit">图13 · Zeynep Keskin Tang et al. · <a href="https://www.mdpi.com/2076-3417/16/6/2757">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>原型覆盖与几何迁移。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.114971">城市立面—房间研究</a>将卡塔尼亚100个原型映射到约29,000个立面，BIM–GIS的SBI-AM提供早期采光代理。原型、映射资产和实际房间形成了不同的统计层级。</p>
+<p>在留出街区抽取真实房间，按朝向、遮挡与窗口构型分层复核，可以观察城市覆盖向新环境扩展的表现。将验证预算按罕见形态和高遮挡场景配置，也有助于提高原型库的代表性。</p>
+<p><a href="https://doi.org/10.1016/j.energy.2026.141159">温室到商场多物理迁移</a>报告了目标样本需求和从头训练误差的变化，<a href="https://doi.org/10.1016/j.buildenv.2026.114614">埃及办公形态研究</a>则按性能目标选取回归器。可将两者组织成统一比较：每个目标域给相同标注预算，测试共享网络、目标专用模型、输出层微调与全量微调，并按中庭布局、窗墙比及气候整组留出。逐任务误差和入选设计收益共同揭示共享信息出现在哪个尺度。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/classroom-pareto-mlp-2026-fig-05.png"><img alt="用明确的几何参数界定设计空间" decoding="async" height="1408" loading="lazy" src="assets/figures/classroom-pareto-mlp-2026-fig-05.png" width="4108"/></a></p>
+<p class="figure-caption"><strong>用明确的几何参数界定设计空间。</strong> 轴测与平面两面板共同标出教室、窗、侧墙距离和采光退距等参数。结合相同参数范围和材料条件比较代理，可把预测变化对应到明确的设计修改。</p>
+<p class="figure-credit">图5 · Jin Yan et al. · <a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>约束、可行域与惩罚。</strong> <a href="https://doi.org/10.15627/jd.2026.35">树木布局研究</a>的ANN预测UTCI和辐射，UDI与绿视率则进入方案约束；热与辐射案例采用夏季时段。将“代理预测什么、约束检查什么、最终复核什么”列成三栏，可以把室外树荫、室内年度采光和视野要求连起来。可进一步按树种、叶季与天空状态建立独立评价组，报告约束可行率及跨季节收益，让树木数量、位置和建筑形态的共同作用落到具体设计选择。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.36">曲面竖向遮阳</a>用五控制点和分级惩罚引导NSGA-II；<a href="https://doi.org/10.15627/jd.2026.18">加德满都枚举</a>的33个非支配方案经sDA约束保留16个。可固定几何和物理调用预算，交叉统一惩罚、分级惩罚、可行性优先及约束代理。把首次可行解、可行比例、前沿覆盖和跨天气保留率一起记录，可以比较搜索效率与工程可用性。</p>
+</li>
+<li><p><strong>耦合参数与解析筛选。</strong> <a href="https://doi.org/10.1016/j.enbuild.2026.117928">高架车站研究</a>将551栋类型调查、五站现场校准及十参数优化分层组织，<a href="https://doi.org/10.1016/j.enbuild.2026.117501">中学校形态研究</a>把排数、层数与教室组织连到多目标评价，<a href="https://doi.org/10.1016/j.buildenv.2026.115010">城市—立面模型</a>进一步显式化遮挡背景。可以用独立采样和耦合采样构造等预算比较，保留整个新空间作测试，并对入选方案重新模拟UDI、热舒适和能耗。将现场校准次数也计入预算，可比较一种设计规则迁移到新建筑时的成本。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.37">矩形窗搜索</a>枚举48905个状态，再把295个候选送入Radiance。这个流程把“覆盖设计空间”和“精算候选”变成两个可控阶段。可与现有图代理共用窗洞参数、材料和天空，匹配高保真调用数，比较解析筛选、学习排序和两者串联。记录优选召回、首个合规解成本和最终复算质量，能直接评价代理怎样帮助设计搜索。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/classroom-pareto-mlp-2026-fig-03.png"><img alt="用现场参数分布组织采样范围" decoding="async" height="623" loading="lazy" src="assets/figures/classroom-pareto-mlp-2026-fig-03.png" width="1492"/></a></p>
+<p class="figure-caption"><strong>用现场参数分布组织采样范围。</strong> 现场教室参数的箱线图保留参数符号、四分位范围、均值、中位数及1.5IQR图例。将这些观测范围映射到参数化设计时，分别记录调查教室与派生模拟样本。</p>
+<p class="figure-credit">图3 · Jin Yan et al. · <a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="6-偏好与控制按人员动作和时间定义收益">6. 偏好与控制：按人员、动作和时间定义收益</h3>
+<ul>
+<li><p><strong>阈值、稳健区间与现场节奏。</strong> <a href="https://doi.org/10.1016/j.energy.2026.141903">SolarLab</a>在全范围回归和500lux附近调光决策中呈现不同的模型选择；多点三年记录进一步显示窗侧与走廊侧的空间差异。</p>
+<p>按区域、传感位置和阈值带报告达标与动作错误，再比较过度调光和调光不足的方向，可以把统计误差连接到控制后果。将这些分层结果用于模型路由或区域化控制，是自然的后续实验。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.40">散射照度区间研究</a>同时报告覆盖与半宽；减少天顶亮度输入时，点误差、区间宽度与覆盖呈现不同变化。<a href="https://doi.org/10.1145/192161.192286">Radiance光传输</a>提供从天空与开口输入到室内分布的物理接口。</p>
+<p>先用同步室外—室内观测校准传输，再传播天空输入、光学参数和代理残差的不确定性。对工作面达标时长、调光次数和电耗联合评价，可以比较点值、保守分位数和区间触发三种策略。记录lux与klux、区间半宽与全宽，使每次决策对应清楚的量纲与风险预算。</p>
+<p><a href="https://doi.org/10.1038/s41598-026-58858-4">办公室嵌入式ANN</a>采用60秒反馈与500lx最低照度目标，四个月运行把预测、执行和电表结果连在一起。沿此思路，评价表可同时记录低照度分钟数、过度照明分布、调光跳变、人员在场时段和照明电量；再改变反馈周期与传感器位置，观察达标率和动作稳定性的变化。模型随机划分、整天留出和现场控制分别成组，可以展示从拟合到实际运行的收益传递。</p>
+</li>
+<li><p><strong>人员反馈与迁移层级。</strong> <a href="https://doi.org/10.1016/j.buildenv.2025.113761">HDR配对偏好研究</a>包含四位受试者；遮阳干预学习构建4860个主要由模拟生成的画像，并进行单住户现场试点。画像、操作和独立人员分别提供了不同层级的信息。</p>
+<p>按人和完整日期留出，联合记录操作、持续使用体验与满意反馈，可以分析个性化规则在何种场景下有效。将模拟画像和现场观测分层评价，也有助于规划新增人员实验的覆盖范围。</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117470">三国眩光实验</a>观察到日内趋势及地点差异，共享办公室的个人竖直阈值也随视向和时段变化。时间、位置与共同使用情景因此成为偏好模型的具体输入。</p>
+<p>按人员、完整日期和邻座组合留出，分别标注即时操作、延迟操作与满意反馈，可以刻画动态阈值。进一步比较静态规则和带时间上下文的模型，有助于评估个性化控制的收益与交互成本。</p>
+<p><a href="https://doi.org/10.1061/JAEIED.AEENG-2272">课堂跨气候代理</a>以气候区留一，<a href="https://doi.org/10.1177/1420326X261490703">体育馆视觉舒适</a>以人员留一，<a href="https://doi.org/10.1371/journal.pone.0358774">人员—灯具图</a>则将序列窗口放在各自连续时间块内。它们分别检验天气、个体与时间变化，给“泛化”提供了明确实验对象。</p>
+<p>采光数据可以同时保留源几何、HDR场景、日期、人员和气候标识。按这些层级逐步留出，报告各层误差、阈值事件和相对训练域的下降，再将补样预算投向变化最大的层级。这样能直接比较新增天气、几何或人员数据分别扩大了多少任务覆盖。</p>
+</li>
+<li><p><strong>多任务共享与完整收益面板。</strong> 白盒百叶研究评价窗传热并加入指示性采光筛选，<a href="https://doi.org/10.1016/j.jobe.2026.115883">PV百叶VR研究</a>通过选择实验筛选性能约束下的设计。物理模型与用户选择分别连接能源和体验目标。</p>
+<p>固定能源基线、采光验证精度和人工干预条件，逐层记录物理性能、偏好与实测电耗，可以追踪设计到使用的全过程。对同一住户和时段保留成对结果，也能更清楚地评价联合收益。</p>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114603">CM-MTAN</a>将平面、文字、数值与拓扑共同用于UDI、PMV、EUI和碳排，<a href="https://doi.org/10.1016/j.buildenv.2026.114378">分支CNN–LSTM</a>联合表示温度、湿度与照度时序。共享表示因此可以沿模态、任务与时间三个方向分解。</p>
+<p>固定建筑和气候划分，比较单任务、并行共享、任务注意力及链式预测；按目标记录误差和梯度关系。再对窗墙比、遮挡和材料进行可控修改，以物理模拟复核各目标的变化方向与候选排序，把可视化解释连接到可执行设计比较。</p>
+<p><a href="https://doi.org/10.1145/3798095">模块化SVR照明</a>将预测开环和传感闭环放到照明需求与改造成本中比较；<a href="https://doi.org/10.3389/fbuil.2026.1991078">Nizwa优化</a>同时保存点时DGP与年度UDI、cDA的变化。两者都提供了跨目标选择的具体对象。</p>
+<p>设计阶段保留Pareto候选和重新模拟结果，运行阶段记录照度达标、眩光、实际电耗、人工干预及校准成本。使用共同基线和同一使用时段，分别展示性能变化与经济假设，再按预算选择增加传感、改进代理或调整空间的路径。</p>
+</li>
+<li><p><strong>固定预测器、刺激时序与控制链。</strong> <a href="https://doi.org/10.15627/jd.2026.20">动态百叶研究</a>让四种策略共享ANN接口，加权评分与穷举获得不同的采光、眩光和全年能源组合。<a href="https://doi.org/10.1038/s41598-026-67633-4">三状态DQN</a>提供可调整能源—眩光权重的离散动作接口。一个直接的研究设计是固定天气、几何、预测器和动作集合，单独改变策略与奖励权重，把sDA、眩光越界时长、动作次数和电量画在同一收益面板上，再用整城市留出检验策略迁移。</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118222">动态眩光EEG研究</a>用14种刺激、10名受试者和1896分钟记录分析强度、持续时间、变化率及遮阳行为；<a href="https://doi.org/10.1016/j.buildenv.2026.115154">多媒体教室研究</a>保留任务、时段和照度波动。可按完整会话及人员留出，比较瞬时照度、变化率、暴露历史和生理信号；沿行为发生前后记录校准、误报、提前量和动作次数。固定控制器后再测试执行收益，能把识别不适与安排动作连接起来。</p>
+<p><a href="https://doi.org/10.15627/jd.2026.46">仿生膜片</a>通过局部辐射映射开口，在18个视点—日期—时刻条件中评价DGP；<a href="https://doi.org/10.15627/jd.2026.34">早课遮阳</a>提供特定占用时段的组合设计。可把二者扩展为同一年度序列，匹配材料、开口范围与传感预算，比较固定、规则和学习策略。沿时间记录残余眩光、动作次数、延迟和照明负荷，便于研究预测准确率怎样转成实际控制价值。</p>
+<p><a href="https://arxiv.org/abs/2610.21795">天空—晴空指数联合扩散</a>用八帧历史预测16分钟的自然光变化，让联合辐照度头与生成天空共享信息。可将摄像头、太阳几何和实测辐照度分别列为输入资源，在共同合同下比较联合头与二阶段回归。按整天、跨年和云况评价误差、概率区间与突变事件，再把相同预报集合交给同一遮阳控制器，记录工作面照度、眩光、执行延迟和动作次数，连接概率预报与实际控制收益。</p>
+</li>
+</ul>
+<span hidden id="1-几何表示决定采光代理可响应的设计变化"></span><span hidden id="10-压力场景帮助反射眩光模型覆盖高风险事件"></span><span hidden id="11-运算顺序连接逐时光传输与年度指标"></span><span hidden id="12-辐亮度场到建筑指标之间需要明确的光度接口"></span><span hidden id="13-测量任务与光谱定义共同决定照度条件"></span><span hidden id="14-时间背景与共同使用情景丰富偏好模型"></span><span hidden id="15-同一使用尺度上的联合评价连接遮阳与能源目标"></span><span hidden id="16-链式预测可以把全局极值与达标深度组织为可比较的信息流"></span><span hidden id="17-可组合的窗贡献能把几何编码接到阈值区域评价"></span><span hidden id="18-场景人员与气候划分可以组成可迁移能力的评价层级"></span><span hidden id="19-照度区间经过物理传输后可以进入稳健控制"></span><span hidden id="2-观测预算连接稀疏补全与未来预测"></span><span hidden id="20-眩光感知dgp参考与闭环动作具有各自的验证对象"></span><span hidden id="21-多模态共享可以按目标与物理变化分别验证"></span><span hidden id="22-设计与控制可以共享完整的收益面板"></span><span hidden id="23-排名指标能把代理学习接到具体设计收益"></span><span hidden id="24-分级物理复核可以量化快速代理的决策代价"></span><span hidden id="25-固定预测器可以看清遮阳决策规则的作用"></span><span hidden id="26-现场闭环评价需要同时记录照度下限和控制节奏"></span><span hidden id="27-迁移预算可以按几何族和目标任务同时展开"></span><span hidden id="28-环境优化中的代理目标和约束可以分别建账"></span><span hidden id="29-图语义与算子可以通过交叉实验分别评价"></span><span hidden id="3-候选排序把采光代理评价接入设计决策"></span><span hidden id="30-窗墙比和光学参数适合按耦合组合搜索"></span><span hidden id="31-视觉标签与热标签可以在共同感知预算下建模"></span><span hidden id="32-虚拟体验和真实太阳实验提供两种互补的验证条件"></span><span hidden id="33-动态评价可以把刺激时序与人员动作放在同一时间轴"></span><span hidden id="34-光谱形状与人员视向可以共同定义有效暴露"></span><span hidden id="35-解析筛选与学习代理适合共享同一个高保真预算"></span><span hidden id="36-可行域进入搜索过程后惩罚函数就成为独立实验变量"></span><span hidden id="37-固定玻璃面积能让窗形与空间传输的作用更清楚"></span><span hidden id="38-综合排名可以与指标阈值权重稳定性组成三层输出"></span><span hidden id="39-从规则响应到学习控制可以用完整动作序列连接"></span><span hidden id="4-空间图让拓扑角度和材料成为可消融变量"></span><span hidden id="40-光谱校准可以按通道空间和应用场景逐层迁移"></span><span hidden id="41-眩光优化可以共同保留光源背景和颜色"></span><span hidden id="42-参数敏感性可以按指标尺度和视点组织"></span><span hidden id="43-天空边界的表示可以沿光量和方向性检查"></span><span hidden id="44-光照分解可以通过新照明与事实修订评价"></span><span hidden id="45-自然光预报可以按信息合同接入遮阳决策"></span><span hidden id="46-光源距离可以成为采光表征的独立变量"></span><span hidden id="47-图像歧义可以通过受控光照编辑诊断"></span><span hidden id="48-多相机天空预测适合按整日天气分组"></span><span hidden id="49-预测步数需要与采样间隔共同解释"></span><span hidden id="5-开口与遮挡细节指导标签建模预算"></span><span hidden id="50-语义光源身份支持连续编辑和光量核对"></span><span hidden id="51-hdr恢复可以保留测量区与高亮区的独立评价"></span><span hidden id="52-概率天空与空间光源可以共享决策验证链"></span><span hidden id="6-照度阈值与空间位置共同决定控制评价"></span><span hidden id="7-人员反馈的层级决定个性化遮阳的验证方式"></span><span hidden id="8-光谱权重与测量平面明确多任务光环境的目标"></span><span hidden id="9-原型映射与独立街区测试共同刻画城市覆盖"></span>
+<h2 id="数据集与评价">数据集与评价</h2>
+<h2 id="保留输出定义">保留输出定义</h2>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>原始出处/示例</th>
+<th>不能省略的实验信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光照物理量</td>
+<td><a href="https://doi.org/10.1145/192161.192286">Radiance 1994</a></td>
+<td>几何、材料、天空、采样参数、单位及传感网格；亮度与照度区分</td>
+</tr>
+<tr>
+<td>UDI</td>
+<td><a href="https://doi.org/10.1191/1365782805li128oa">Nabil/Mardaljevic 2005</a></td>
+<td>原始100–2000lux；上下限、时间权重和逐点/全工作面聚合规则</td>
+</tr>
+<tr>
+<td>DA空间场</td>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117541">MHF 2026</a>、<a href="https://doi.org/10.1016/j.enbuild.2026.117687">多窗组合2026</a></td>
+<td>照度阈值、占用时段、天气、输出比例/百分数；汇总不保留全部时序重叠</td>
+</tr>
+<tr>
+<td>DGI</td>
+<td><a href="https://doi.org/10.1016/j.buildenv.2024.112163">稀疏天花输入2025</a></td>
+<td>保留眼高/视向及DGI阈值22，不与DGP概率指标合并；平均误差与事件识别错误分开</td>
+</tr>
+<tr>
+<td>DGP</td>
+<td><a href="https://doi.org/10.1016/j.enbuild.2006.03.017">Wienold/Christoffersen 2006</a></td>
+<td>视点、视向、亮度数据与主观评价；不当工作面照度的另一名称</td>
+</tr>
+<tr>
+<td>模型中的UDI变体</td>
+<td><a href="https://doi.org/10.3390/app16062757">DayANN 2026</a></td>
+<td>300–3000lux与原始范围分开，不直接合并排行榜</td>
+</tr>
+</tbody>
+</table>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-09.png"><img alt="预测与模拟的逐指标对照" decoding="async" height="3900" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-09.png" width="3630"/></a></p>
+<p class="figure-caption"><strong>预测与模拟的逐指标对照。</strong> 四组散点分别展示采光深度、最大值、最小值与均值的拟合及区间；实测、模拟与预测的参照口径应逐项对齐。</p>
+<p class="figure-credit">图9 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+
+<h2 id="扩展输出与评价边界">扩展输出与评价边界</h2>
+<table>
+<thead>
+<tr>
+<th>扩展输出</th>
+<th>代表来源</th>
+<th>比较边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作面照度与调光动作</td>
+<td><a href="https://doi.org/10.1016/j.energy.2026.141903">SolarLab 2026</a></td>
+<td>全范围回归、300–1000lux区间及500lux动作评价分别给出；误调暗与误不调暗分开</td>
+</tr>
+<tr>
+<td>年度方向性光暴露</td>
+<td><a href="https://doi.org/10.1016/j.buildenv.2026.115367">GLoD 2026</a></td>
+<td>工作面与头部多方向TAI分别评价，固定几何细节层级</td>
+</tr>
+<tr>
+<td>相对视觉偏好</td>
+<td><a href="https://doi.org/10.1016/j.buildenv.2025.113761">HDR偏好2026</a></td>
+<td>相邻条件配对标签，保留个人、工位与日期；不是绝对照度阈值</td>
+</tr>
+<tr>
+<td>夜间melanopic EDI</td>
+<td><a href="https://doi.org/10.1016/j.buildenv.2026.114276">城市夜光2026</a></td>
+<td>记录光谱权重与夜间人工光条件；不与日光照度或健康结局混排</td>
+</tr>
+<tr>
+<td>室外竖直照度</td>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118361">ANFIS 2026</a></td>
+<td>四朝向、同站跨年测试；DNI/DHI输入不等于室内传输已求解</td>
+</tr>
+</tbody>
+</table>
+<h2 id="物理参考实现">物理参考实现</h2>
+<p>年度空间指标需记录标准版本：<a href="https://webstore.ansi.org/preview-pages/IESNA/preview_IES%2BLM-83-12.pdf">IES LM-83-12</a>是2012历史方法，IES现标为deprecated；<a href="https://ies.org/products/approved-method-ies-spatial-daylight-autonomy-sda-and-annual-sunlight-exposure-ase/">ANSI/IES LM-83-23</a>为2023更新。复用旧论文的sDA/ASE时保留其原始标准、遮阳处理、占用与后处理规则，不能仅因指标缩写相同就合并结果。</p>
+<p>光谱任务采用<a href="https://doi.org/10.25039/s026.2018">CIE S 026/E:2018</a>的计量定义，分别注明photopic照度、melanopic EDI及其他加权量；作者新提出的sCDA另列。人眼暴露的测量面和时段，与工作面采光目标分别记录。</p>
+<p>气候边界可追溯到<a href="https://doi.org/10.1016/0038-092x(93)90017-i">Perez全天空亮度模型1993</a>，复用原始模型时同时参照<a href="https://doi.org/10.1016/0038-092X(93)90157-J">同年更正</a>。输入辐照度、天空亮度分布与室内照度分别验证，避免将整条模拟链的偏差全部归给AI代理。</p>
+<p><a href="https://www.radiance-online.org/download-install/radiance-source-code">Radiance官方源码页</a>区分正式版、HEAD和历史版本。<a href="https://github.com/LBNL-ETA/Radiance">LBNL GitHub镜像</a>默认分支为cvsimport，代码在<a href="https://github.com/LBNL-ETA/Radiance/tree/master">master</a>，根目录见src与test。<a href="https://github.com/LBNL-ETA/Radiance/blob/master/License.txt">License.txt</a>为Radiance Software License 2.0。</p>
+<p>模拟器、天空模型与指标后处理分别记录版本，训练/测试采用相同单位和输出刻度。先做模拟收敛与实测对照，再评价代理误差；不将模拟器与现实之间的偏差归为学习模型性能。</p>
+<h2 id="最低比较组">最低比较组</h2>
+<p>空间预测按整房间/整几何划分，传感点整体留出；气候、材料和外部遮挡分别测试。年度指标保留阈值附近达标翻转、空间暗区/亮区误差与方案排序。眩光另保留尾部压力集和视向，不仅报告平均R²。多窗任务增加逐时照度组合参照，见<a href="docs/evidence.html">数学例子与研究设计</a>。</p>
+<p><a href="docs/papers.html">论文目录</a> · <a href="docs/by-source.html">来源索引</a>。</p>
+<h2 id="城市与现场扩展的比较单位">城市与现场扩展的比较单位</h2>
+<p><a href="https://doi.org/10.1016/j.scs.2025.106194">SCS2025综述</a>区分室内daylight availability、表面solar potential与转换后的PV potential；lux、辐射能量和发电量分别记录，不合并为同一预测标签。城市密度、树木、楼间遮挡、气候范围和验证方式须随模型一起给出。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116166">JBE2026窗区模型</a>展示现场日内样本与天气事件的不同粒度。模型训练样本数、独立天数、事件数和房间数分别报告；详细天气留出设计见<a href="docs/evidence.html">证据页</a>。</p>
+<h2 id="物理约束与跨地点工具的报告口径">物理约束与跨地点工具的报告口径</h2>
+<p><a href="https://doi.org/10.1016/j.jobe.2024.111726">PINN2025</a>的目标为DA，<a href="https://doi.org/10.1016/j.jobe.2025.113496">DPPT2025</a>预测sDA/ASE；点的年度比例、工作面面积比例及太阳暴露分别记录，不把误差直接换成lux。PINN的超参数优化成本与单次推理耗时分开。DPPT原文不同段落的LM编号不一致，复用时核对实际指标阈值、占用时段与计算版本，不根据单一关键词猜测。</p>
+<h2 id="代码模型与数据">代码、模型与数据</h2>
+<ul>
+<li>
+<p><strong>Geometrical levels of detail for indoor daylight simulation: An aperture-aware definition</strong> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Dataset</a> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Code</a>
+  作者代码与几何归档；具体文件和许可见数据仓库。</p>
+</li>
+<li>
+<p><strong>ShadeBench</strong> <a href="https://darl-genai.github.io/shadebench/">Project</a> <a href="https://huggingface.co/datasets/DARL-ASU/ShadeBench">Dataset</a> <a href="https://github.com/LongchaoDa/DeepShade_repo">Code</a>
+  项目指向DeepShade前序ControlNet基线，含训练与推理目录；</p>
+</li>
+<li>
+<p><strong>Enabling scalable, human-centric daylight assessment: A validated open-source sensing system for spatial-spectral monitoring in buildings</strong> <a href="https://github.com/NMBU-BuildingPhysics/SpatialSpectralMonitoring">Code</a>
+  提供硬件、嵌入式固件、Python校准与验证代码；GPL-3.0。</p>
+</li>
+<li>
+<p><strong>Cloud-based application for indoor daylight performance analysis through BIM-GIS Integration</strong> <a href="https://github.com/ottertje/compute.rhino3d.appserver">Code</a>
+  提供案例应用服务器。</p>
+</li>
+<li>
+<p><strong>Integrating Weather Foundation Model and Satellite to Enable Fine-Grained Solar Irradiance Forecasting</strong> <a href="https://github.com/DAMO-DI-ML/Baguan-solar">Code</a>
+  提供训练、测试与预处理脚本；ERA5、CLDAS和Himawari数据需另行获取。</p>
+</li>
+<li>
+<p><strong>VENI</strong> <a href="https://paul-pw.github.io/veni/">Project</a> <a href="https://github.com/paul-pw/veni#download-data-and-pretrained-models">Dataset</a> <a href="https://github.com/paul-pw/veni">Code</a>
+  提供训练源码与配置，依赖Nerfstudio和RENI++子模块；Apache-2.0。</p>
+</li>
+<li>
+<p><strong>ShadowTransfer</strong> <a href="https://shagun8.github.io/shadowtransfer/">Project</a> <a href="https://huggingface.co/datasets/shagunmittal/ShadowTransfer">Dataset</a> <a href="https://github.com/shagun8/shadowtransfer">Code</a>
+  提供训练、评估与SIB实现；MIT。README与摘要的骨干及基线数量不同，比较时须固定版本。</p>
+</li>
+<li>
+<p><strong>Radiometrically Consistent Gaussian Surfels for Inverse Rendering</strong> <a href="https://qbhan.github.io/radiogs-page/">Project</a> <a href="https://github.com/qbhan/RadioGS-public">Code</a>
+  提供训练、初始化、评价脚本；LICENSE.md限定非商业研究用途。</p>
+</li>
+<li>
+<p><strong>MVInverse</strong> <a href="https://maddog241.github.io/mvinverse-page/">Project</a> <a href="https://github.com/Maddog241/mvinverse">Code</a>
+  提供推理脚本、示例、权重下载及训练指南；复用许可见仓库。</p>
+</li>
+<li>
+<p><strong>Lighting in Motion: Spatiotemporal HDR Lighting Estimation</strong> <a href="https://github.com/Eyeline-Labs/LiMo">Code</a>
+  代码Apache-2.0；提供训练/推理及图像、视频权重入口，权重条件见作者分享说明。</p>
+</li>
+<li>
+<p><strong>GLOW</strong> <a href="https://glow-inverse-rendering.github.io/">Project</a> <a href="https://github.com/GLOW-Inverse-Rendering/glow-release">Code</a>
+  提供多阶段训练、环境配置和场景/检查点入口；MIT。</p>
+</li>
+<li>
+<p><strong>Automatic evaluation and analysis of indoor visual comfort for sustainable building design using interpretable ensemble learning</strong> <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Dataset</a> <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Code</a>
+  提供notebook与模型文件；</p>
+</li>
+<li>
+<p><strong>A simple yet powerful dimensionality reduction method for annual daylighting prediction and its inverse process via pix2pix</strong> <a href="https://drive.google.com/drive/folders/1yek8wcMIn5UetRKCa71XmJXRkjJ7iHsF?usp=sharing">Dataset</a>
+  作者资源分享页；具体文件与访问条件由作者维护。</p>
+</li>
+<li>
+<p><strong>LightCity</strong> <a href="https://23wjj.github.io/LightCity/">Project</a> <a href="https://huggingface.co/datasets/whalejj/LightCity">Dataset</a> </p>
+</li>
+<li>
+<p><strong>The RADIANCE lighting simulation and rendering system</strong> <a href="https://www.radiance-online.org/download-install/radiance-source-code">Dataset</a> <a href="https://github.com/LBNL-ETA/Radiance">Code</a>
+  LBNL官方CVS镜像，源码位于master分支；Radiance Software License 2.0。</p>
+</li>
+</ul>
+<hr />
+<p>更新：2026-12-09 · <a href="docs/research-brief.html">专题综述</a> · <a href="docs/evidence.html">论文详解</a></p>
+<h2 id="papers--按公开时间倒序">Papers · 按公开时间倒序</h2>
+<h3 id="综述">综述</h3>
+<ul>
+<li><strong>[2026-11] <a href="https://doi.org/10.1016/j.scs.2026.108020">Urban form determines the paths that solar radiation reaches and distributes within cities: A systematic review</a></strong> · <em>Sustainable Cities and Society</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.scs.2026.108020">Paper</a></p>
+<p>以目标—机制—方法框架关联形态指标和受光面，组织遮挡、天空可见、朝向角度、多次反射和动态调节等机制。</p>
+<ul>
+<li><strong>[2026-02-15] <a href="https://doi.org/10.1016/j.enbuild.2025.116926">Technologies, conflicts, and advancements in multi-objective optimization of thermal – daylight coupling and building energy consumption for flat skylights: A review</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2025.116926">Paper</a></p>
+<p>整理平屋顶天窗热—采光—能耗冲突、材料与多目标优化进展，强调动态环境与人体反馈的结合。</p>
+<ul>
+<li><strong>[2026-01-15] <a href="https://doi.org/10.1016/j.buildenv.2025.113921">Multi-objective optimization of daylighting systems for energy efficiency and thermal-visual comfort in buildings: a review</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2025.113921">Paper</a></p>
+<p>结合文献计量与叙述综合，把固定、动态和混合遮阳类型与性能指标、优化方法及计算工具联系起来。</p>
+<ul>
+<li><strong>[2026-01-01] <a href="https://doi.org/10.1016/j.buildenv.2025.113902">Reflected solar glare from building facades: A critical review of assessment methodologies</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2025.113902">Paper</a></p>
+<p>按测量、模拟及综合路径梳理反射日光眩光，指出人体感知指标、统一协议与感知数据验证的缺口。</p>
+<ul>
+<li><strong>[2025-03] <a href="https://doi.org/10.1016/j.scs.2025.106194">The impact of urban morphology on sunlight availability at urban and neighborhood scales: A systematic review</a></strong> · <em>Sustainable Cities and Society</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.scs.2025.106194">Paper</a></p>
+<p>系统整理城市形态与日光及太阳能可达性的关系，指出密度/气候覆盖、树木和统一验证协议等范围问题。</p>
+<ul>
+<li><strong>[2023-10] <a href="https://doi.org/10.1016/j.buildenv.2023.110822">A review and guide on selecting and optimizing machine learning algorithms for daylight prediction</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2023.110822">Paper</a></p>
+<p>梳理36类代表算法，并把问题类型、预测任务、模型构建和优化方法关联，扩充以算法名称罗列的早期综述。</p>
+<ul>
+<li><strong>[2023-04] <a href="https://doi.org/10.1016/j.jobe.2022.105704">How can a daylighting and user-oriented control system be configured? A state-of-the-art critical review</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2022.105704">Paper</a></p>
+<p>连接空间条件、传感位置/数量、控制策略与用户偏好/交互，讨论行为随机性及贝叶斯模型等配置路径。</p>
+<ul>
+<li><strong>[2020-05] <a href="https://doi.org/10.1016/j.solener.2020.03.104">A review on machine learning algorithms to predict daylighting inside buildings</a></strong> · <em>Solar Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.solener.2020.03.104">Paper</a></p>
+<p>按预测范围、算法、数据来源/规模、时间粒度与指标组织早期采光机器学习研究，提供追溯基线与实验口径。</p>
+<ul>
+<li><strong>[2013-11-25] <a href="https://doi.org/10.1016/j.tins.2013.10.004">Measuring and using light in the melanopsin age</a></strong> · <em>Trends in Neurosciences</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.tins.2013.10.004">Paper</a></p>
+<p>综合ipRGC、视杆和视锥参与的非视觉响应，提出考虑多类光感受输入的光测量策略及建筑照明应用方向。</p>
+<ul>
+<li><strong>[2010-07] <a href="https://doi.org/10.1016/j.apenergy.2010.03.004">A review of daylight illuminance determinations and energy implications</a></strong> · <em>Applied Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.apenergy.2010.03.004">Paper</a></p>
+<p>梳理采光测量、不同天空条件下的照度估计和日光联动照明控制，将预测与实际能源收益的评价环节连接。</p>
+<h3 id="物理基础与评价指标">物理基础与评价指标</h3>
+<ul>
+<li><strong>[2026-12-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115367">Geometrical levels of detail for indoor daylight simulation: An aperture-aware definition</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115367">Paper</a> · <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Code</a> · <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Dataset</a></p>
+<p>以面积加权立体角按窗面遮挡确定室内细节；两房间中，最简几何相对完整模型的年度光照高估上限为工作面41%、头部方向77%。</p>
+<ul>
+<li><strong>[2026-12-01] <a href="https://arxiv.org/abs/2612.02776">HoliLight: Holistic Lighting Understanding, Estimation, and Editing</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.02776">Paper</a> · <a href="https://arxiv.org/pdf/2612.02776">PDF</a> · <a href="https://lvsn.github.io/HoliLight/">Project</a></p>
+<p>普通照片作为全景中心裁剪，用可编辑ASG光源条件连接光照理解、HDR全景生成和重照明；九漫反射球的渲染损失约束下游光量。</p>
+<ul>
+<li><strong>[2026-11-29] <a href="https://arxiv.org/abs/2611.40149">UniHDR: Universal HDR Reconstruction from a Single Image</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2611.40149">Paper</a> · <a href="https://arxiv.org/pdf/2611.40149">PDF</a> · <a href="https://github.com/xpchu/UniHDR">Code</a></p>
+<p>未剪切像素在线性响应域锚定扩散过程，按传感噪声调整最后放松步数；从两次未锚定生成步骤估计相机逆响应曲线。</p>
+<ul>
+<li><strong>[2026-11-13] <a href="https://solarlits.com/article/jd-2026-00016">Diffuse Horizontal Illuminance Estimation and Predictive Uncertainty Quantification for Daylighting Applications</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00016">Paper</a></p>
+<p>Type-1 Sugeno ANFIS估计散射水平照度，Interval Type-2扩展产生逐样本区间；DHI、太阳高度与天顶亮度构成完整输入，另比较减少传感变量。</p>
+<ul>
+<li><strong>[2026-10-15] <a href="https://arxiv.org/abs/2610.21795">Single-stage joint diffusion of sky images and clear-sky index for ultra-short-term irradiance forecasting: what the frame-to-irradiance stage discards</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2610.21795">Paper</a> · <a href="https://arxiv.org/pdf/2610.21795">PDF</a></p>
+<p>在一次扩散过程中联合去噪未来天空图像与晴空指数，辐照度头读取去噪后的天空预览；共享视觉—标量训练保留跨模态信息，同时输出预测分布。</p>
+<ul>
+<li><strong>[2026-10-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115046">Spatiotemporal and occupant-centered assessment of circadian-effective daylight exposure in a single-sided window room in Sapporo</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115046">Paper</a></p>
+<p>ALFA模拟交叉窗朝向、视向、深度、季节和天气，以回归及概率方式评价眼部melanopic EDI及阈值覆盖。</p>
+<ul>
+<li><strong>[2026-09-23] <a href="https://arxiv.org/abs/2609.28300">RoomLight: A 2.5D Illumination Prior for Indoor Environments</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2609.28300">Paper</a> · <a href="https://arxiv.org/pdf/2609.28300">PDF</a> · <a href="https://andreead-a.github.io/RoomLight/">Project</a> · <a href="https://github.com/andreead-a/RoomLight">Code</a></p>
+<p>VAE联合解码HDR辐亮度与深度，以2.5D面光源表达有限距离、遮挡及视差，接入可微渲染拟合。</p>
+<ul>
+<li><strong>[2026-07-19] <a href="https://solarlits.com/article/jd-2026-00181">Assessing the Accuracy of Multispectral Simulation Tools for Predicting Non-Visual Lighting Metrics in Sports Hall Building</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00181">Paper</a></p>
+<p>测量垂直照度与光谱辐照度，对Lark的光谱通道边界和通道因子分别校准，比较CS与melanopic EDI相关预测。</p>
+<ul>
+<li><strong>[2026-07-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114708">Advancing spectrally selective window design: From energy–centric to energy–daylight–color coupling</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114708">Paper</a></p>
+<p>固定可见波段平均透射率，改变八种代表性窗谱，以实测360–830nm全年日光为边界，比较颜色、显色及melanopic/photopic比。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://arxiv.org/abs/2606.28635">AEGIR: Modeling Area Emitters for Indoor Inverse Rendering using Gaussian Splatting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2606.28635">Paper</a> · <a href="https://arxiv.org/pdf/2606.28635">PDF</a> · <a href="https://darkgeekms.github.io/projects/aegir/">Project</a></p>
+<p>2D高斯表面结合可分裂/裁剪的各向异性面光源，以延迟渲染、多重重要性采样和分阶段正则联合拟合几何、材质及照明。</p>
+<ul>
+<li><strong>[2026-06] <a href="https://doi.org/10.1016/j.enbuild.2026.117470">The influence of daytime on discomfort glare: Results of an inter-laboratory comparative study</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117470">Paper</a></p>
+<p>综合阿根廷、丹麦和德国三项日光实验，对相似眩光刺激下的上午/下午评价作贝叶斯有序分析，下午不适报告更多的趋势随地点而异。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.jobe.2026.116225">Quantifying visual comfort of daylight in offices: An experimental study linking illuminance to visual perception factors</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116225">Paper</a></p>
+<p>18名年轻参与者在可调百叶模拟办公室完成纸面与VDT任务，联合测量照度和主观亮度、眩光及均匀性。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.buildenv.2026.114469">Spectral power distributions regulate pupillary adaptive adjustment via Melanopic equivalent daylight illuminance: A basis for optimizing healthy luminous environments</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114469">Paper</a></p>
+<p>同亮度下改变CCT与SPD，联合眼动瞳孔、主观明亮及EEG响应；通过固定mel-EDI的条件分析光谱与色温作用。</p>
+<ul>
+<li><strong>[2026-04] <a href="https://doi.org/10.1016/j.buildenv.2026.114376">Cloud-based application for indoor daylight performance analysis through BIM-GIS Integration</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114376">Paper</a> · <a href="https://github.com/ottertje/compute.rhino3d.appserver">Code</a></p>
+<p>连接BIM、GIS和Rhino Compute进行房间级采光分析；SBI-AM与DA的关系支持早期代理，Sky Lumen的关联较弱。</p>
+<ul>
+<li><strong>[2026-03-05] <a href="https://arxiv.org/abs/2603.05758">Full Dynamic Range Sky-Modelling For Image Based Lighting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2603.05758">Paper</a> · <a href="https://arxiv.org/pdf/2603.05758">PDF</a> · <a href="https://ianmaquignaz.gitlab.io/projects/deep_sky/icarus/">Project</a></p>
+<p>将HDR天空拆为同步LDR曝光组，以逐曝光及跨曝光判别保持结构和连续性，再融合为FDR环境图；太阳位置与云层语义提供条件，天空生成与光照传输共同评价。</p>
+<ul>
+<li><strong>[2026-03] <a href="https://doi.org/10.1016/j.buildenv.2026.114239">Clustering-derived prototypical spectral profiles of glazing for energy, daylighting, and circadian performance</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114239">Paper</a></p>
+<p>以6269条IGDB玻璃光谱经两阶段聚类构造25个代表谱型，联合能耗、采光与作者提出的sCDA进行比较。</p>
+<ul>
+<li><strong>[2026-02] <a href="https://doi.org/10.1016/j.buildenv.2025.114045">Semi-automated indoor geometry reconstruction for daylight simulation</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2025.114045">Paper</a> · <a href="https://repository.tudelft.nl/record/uuid%3A2270d2fe-e0f9-4c50-bf58-0f70ee874cc6">Project</a></p>
+<p>从点云重建永久表面和窗边界；四房间评估同时检查几何及Radiance采光指标，展示模拟可用模型的半自动准备流程。</p>
+<ul>
+<li><strong>[2024-03] <a href="https://doi.org/10.1016/j.enbuild.2024.113924">Influence of geometrical levels of detail and inaccurate material optical properties on daylight simulation</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2024.113924">Paper</a></p>
+<p>六个办公及教学空间结合几何细节与材料参数扰动，利用Monte Carlo分析采光模拟输入误差。</p>
+<ul>
+<li><strong>[2023] <a href="https://ies.org/products/approved-method-ies-spatial-daylight-autonomy-sda-and-annual-sunlight-exposure-ase/">ANSI/IES LM-83-23: Approved Method: IES Spatial Daylight Autonomy (sDA) and Annual Sunlight Exposure (ASE)</a></strong> · <em>ANSI/IES LM-83-23</em></li>
+</ul>
+<p><a href="https://ies.org/products/approved-method-ies-spatial-daylight-autonomy-sda-and-annual-sunlight-exposure-ase/">Paper</a></p>
+<p>更新sDA与ASE的年度空间采光评价方法；比较模型时应同时固定标准版本与实现参数。</p>
+<ul>
+<li><strong>[2018] <a href="https://doi.org/10.25039/s026.2018">CIE S 026/E:2018 CIE System for Metrology of Optical Radiation for ipRGC-Influenced Responses to Light</a></strong> · <em>CIE S 026/E:2018</em></li>
+</ul>
+<p><a href="https://doi.org/10.25039/s026.2018">Paper</a></p>
+<p>定义五类光感受器相关的光谱敏感函数、量及指标，用于描述380–780nm眼部光辐射的非成像刺激。</p>
+<ul>
+<li><strong>[2013-09] <a href="https://bies.lbl.gov/publications/five-phase-method-simulating-complex">The Five-Phase Method for Simulating Complex Fenestration with Radiance</a></strong> · <em>LBNL Technical Report</em></li>
+</ul>
+<p><a href="https://bies.lbl.gov/publications/five-phase-method-simulating-complex">Paper</a></p>
+<p>五相方法在三相框架上将直射太阳分量与天空及互反射分量分开，改善复杂窗系统中直射光的空间分布。</p>
+<ul>
+<li><strong>[2013-01] <a href="https://doi.org/10.1080/19401493.2012.671852">A validation of the Radiance three-phase simulation method for modelling annual daylight performance of optically complex fenestration systems</a></strong> · <em>Journal of Building Performance Simulation</em></li>
+</ul>
+<p><a href="https://doi.org/10.1080/19401493.2012.671852">Paper</a></p>
+<p>针对光学复杂窗系统的年度采光性能，检验Radiance三相模拟方法，为快速年度计算建立验证参照。</p>
+<ul>
+<li><strong>[2012] <a href="https://webstore.ansi.org/preview-pages/IESNA/preview_IES%2BLM-83-12.pdf">LM-83-12: Approved Method: IES Spatial Daylight Autonomy (sDA) and Annual Sunlight Exposure (ASE)</a></strong> · <em>LM-83-12</em></li>
+</ul>
+<p><a href="https://webstore.ansi.org/preview-pages/IESNA/preview_IES%2BLM-83-12.pdf">Paper</a></p>
+<p>建立sDA与ASE的年度空间采光评价方法，是后续建筑采光代理常用目标的来源。</p>
+<ul>
+<li><strong>[2006-07] <a href="https://doi.org/10.1016/j.enbuild.2006.03.017">Evaluation methods and development of a new glare prediction model for daylight environments with the use of CCD cameras</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2006.03.017">Paper</a></p>
+<p>结合CCD亮度评价及人体主观反应发展DGP，为照度之外的视向相关眩光评价提供基础。</p>
+<ul>
+<li><strong>[2005-03] <a href="https://doi.org/10.1191/1365782805li128oa">Useful daylight illuminance: a new paradigm for assessing daylight in buildings</a></strong> · <em>Lighting Research &amp; Technology</em></li>
+</ul>
+<p><a href="https://doi.org/10.1191/1365782805li128oa">Paper</a></p>
+<p>提出UDI，用真实天气驱动的年度绝对照度序列替代仅静态采光因子的评价视角，兼顾不足与过量采光。</p>
+<ul>
+<li><strong>[2001-09] <a href="https://doi.org/10.1016/s0378-7788(01)00058-5">Validation of dynamic RADIANCE-based daylight simulations for a test office with external blinds</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/s0378-7788(01)00058-5">Paper</a></p>
+<p>DAYSIM以日光系数与Perez天空模型计算短时步照度，在全尺度外百叶办公室的10,097种天空条件下对照实测。</p>
+<ul>
+<li><strong>[1994-07-24] <a href="https://doi.org/10.1145/192161.192286">The RADIANCE lighting simulation and rendering system</a></strong> · <em>SIGGRAPH 1994</em></li>
+</ul>
+<p><a href="https://doi.org/10.1145/192161.192286">Paper</a> · <a href="https://github.com/LBNL-ETA/Radiance">Code</a> · <a href="https://www.radiance-online.org/download-install/radiance-source-code">Dataset</a></p>
+<p>以确定性与随机性结合的反向光线追踪处理反射/透射及复杂几何，为采光代理的参考标签提供模拟基础。</p>
+<ul>
+<li><strong>[1993-03] <a href="https://doi.org/10.1016/0038-092x(93)90017-i">All-weather model for sky luminance distribution—Preliminary configuration and validation</a></strong> · <em>Solar Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/0038-092x(93)90017-i">Paper</a></p>
+<p>以常规辐照度测量描述从阴天、局部多云到晴天的瞬时天空亮度角分布，为气候采光模拟提供天空边界模型。</p>
+<ul>
+<li><strong>[1983-06-01] <a href="https://doi.org/10.1177/096032718301500201">Daylight coefficients</a></strong> · <em>Lighting Research &amp; Technology</em></li>
+</ul>
+<p><a href="https://doi.org/10.1177/096032718301500201">Paper</a></p>
+<p>引入将天空亮度分布映射到室内点照度的日光系数，并以矩阵形式高效计算连续变化天空条件。</p>
+<h3 id="照度场与年度预测">照度场与年度预测</h3>
+<ul>
+<li><strong>[2026-12-15] <a href="https://doi.org/10.1016/j.enbuild.2026.118361">Modeling global vertical solar illuminance on building façades using adaptive neuro-fuzzy inference systems under all-sky conditions</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118361">Paper</a></p>
+<p>以DNI、DHI与立面入射角余弦直接估计四朝向竖直照度；2024年训练，2019–2023及2025六年记录独立评价。</p>
+<ul>
+<li><strong>[2026-10-24] <a href="https://arxiv.org/abs/2610.33737">A SegFormer-based model for spatial Daylight Factor prediction with comprehensive obstruction encoding and regulatory validation</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2610.33737">Paper</a> · <a href="https://arxiv.org/pdf/2610.33737v1">PDF</a></p>
+<p>SegFormer结合房间mask和水平／天顶遮挡角，分别预测单窗DF贡献并在后处理中组合，以连续场和阈值区域评价BIM输入的预测结果。</p>
+<ul>
+<li><strong>[2026-09-20] <a href="https://doi.org/10.1016/j.buildenv.2026.115291">Integrating obstruction effect into daylighting design for home-offices through an interpretable decision-tree model</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115291">Paper</a></p>
+<p>从11,040个参数化采光场景构建任务导向多指标决策树，提取随外部遮挡程度变化的家庭办公设计规则。</p>
+<p>11,040个参数化场景构成规则学习范围。比较可固定城市、材料和求解器，按外部遮挡分组，联合检查低遮挡眩光、高遮挡采光不足及规则在新参数域的稳定性。</p>
+<ul>
+<li><strong>[2026-08-28] <a href="https://doi.org/10.1061/JAEIED.AEENG-2272">Overcoming Computational Limits in Classroom Lighting Design through Machine Learning–Based Prediction</a></strong> · <em>Journal of Architectural Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1061/JAEIED.AEENG-2272">Paper</a></p>
+<p>以机器学习代理课堂日光与能源表现，采用留一气候交叉验证评价向新气候迁移的能力，服务早期多目标设计。</p>
+<ul>
+<li><strong>[2026-08] <a href="https://doi.org/10.1016/j.enbuild.2026.117687">Generalizable annual daylighting performance prediction: Algorithm model for combining DA from individual windows</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117687">Paper</a></p>
+<p>MLP学习单窗DA，再以上午/下午分量和梯度提升器近似多窗组合，明确年度DA不能直接线性相加。</p>
+<p>单窗DA、上午/下午分量和多窗组合分别定义中间输出。比较可在相同逐时参考下检验组合近似与阈值操作，按对称房间、L形布局、气候和时间设置分组。</p>
+<ul>
+<li><strong>[2026-07] <a href="https://doi.org/10.1016/j.enbuild.2026.117541">Generalizable annual daylighting performance prediction: Unified-field encoding for partitioned interiors</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117541">Paper</a></p>
+<p>三通道几何对齐物理引导场结合三通道语义mask，以cGAN预测年度DA场，显式表示隔墙引起的遮挡和反射差异。</p>
+<p>广州单气候与室外无遮挡构成现有任务域，三通道物理场和三通道语义mask分别编码。比较可固定布局划分，再逐项加入外部遮挡、遮阳和新气候，记录DA场与遮挡区域误差。</p>
+<ul>
+<li><strong>[2026-06-25] <a href="https://doi.org/10.1016/j.buildenv.2026.114621">Interpretable predictive model-based architectural design strategies for mitigating reflected daylight glare in urban residential buildings</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114621">Paper</a></p>
+<p>参数化建筑与太阳几何生成反射眩光标签，XGBoost预测DGP并以SHAP分析入射角、立体角等特征；报告RMSE为0.0413。</p>
+<p>DGP预测RMSE为0.0413，SHAP描述模型对入射角和立体角等特征的归因。比较可分别记录模拟标签拟合、人员眩光反馈和完整计算成本；0.87毫秒对应模型求值。</p>
+<ul>
+<li><strong>[2026-06-25] <a href="https://doi.org/10.1016/j.buildenv.2026.114603">Multi-indicator performance prediction in residential buildings: A multimodal fusion method based on cross-attention</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114603">Paper</a></p>
+<p>图像、文字、数值和拓扑轮流作为Query读取其余模态，再以任务注意力联合预测UDI、PMV、EUI与运行碳排。</p>
+<ul>
+<li><strong>[2026-05-20] <a href="https://www.mdpi.com/2075-5309/16/10/2025">MTL-Light: An Explainable Chained Multi-Task Learning Framework for Rapid Daylighting Performance Prediction in Office Units</a></strong> · <em>Buildings</em><figure class="paper-figure"><p class="figure-image"><a href="assets/figures/mtl-light-df-chain-2026-fig-01.png"><img alt="串联模拟、链式学习与模型解释" decoding="async" height="4030" loading="lazy" src="assets/figures/mtl-light-df-chain-2026-fig-01.png" width="3126"/></a></p>
+<p class="figure-caption"><strong>串联模拟、链式学习与模型解释。</strong> MTL-Light将参数化采光模拟、多个DF目标的学习与SHAP解释串成流程。图中保留数据构造、模型比较和特征交互三个层次，可分别追踪标签、预测与设计变量。</p>
+<p class="figure-credit">图1 · Gaoyang Liu et al. · <a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<p><a href="https://www.mdpi.com/2075-5309/16/10/2025">Paper</a></p>
+<p>以384个全因子办公房间模拟串联Mean、Min、Max与DFdepth，前序任务的折外预测作为后续输入，并用SHAP解释几何与链式特征。</p>
+<ul>
+<li><strong>[2026-03-13] <a href="https://doi.org/10.3390/app16062757">Machine Learning for Daylight Performance Prediction</a></strong> · <em>Applied Sciences</em><figure class="paper-figure"><p class="figure-image"><a href="assets/figures/dayann-workflow-2026-fig-02.png"><img alt="把参数模型与采光代理接成反馈链" decoding="async" height="2431" loading="lazy" src="assets/figures/dayann-workflow-2026-fig-02.png" width="2544"/></a></p>
+<p class="figure-caption"><strong>把参数模型与采光代理接成反馈链。</strong> DayANN把Grasshopper/Climate Studio参数模型、模拟数据库、五折训练和性能解释接到同一流程。图中288的单位是模拟情景；场景、分析点和源房间可分别追踪。</p>
+<p class="figure-credit">图2 · Zeynep Keskin Tang et al. · <a href="https://www.mdpi.com/2076-3417/16/6/2757">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<p><a href="https://doi.org/10.3390/app16062757">Paper</a></p>
+<p>把Grasshopper参数模型、模拟数据传递、前馈网络与SHAP连接为迭代设计评价流程。</p>
+<p>单侧窗办公室与有限几何范围定义设计任务，五折结果与房间级划分共同报告。比较可固定模拟与训练预算，分别改变几何类型、外部遮挡和气候，并记录传感点及房间单位。</p>
+<ul>
+<li><strong>[2026-02] <a href="https://doi.org/10.1016/j.buildenv.2025.114141">Physical embedding on building surface spatial relationships shows better performance in graph-based daylight prediction</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2025.114141">Paper</a></p>
+<p>CUGERLight以空间—表面—玻璃层次图和光传播二面角编码几何关系，结合边增强图卷积；训练标签来自1764个参数化办公建筑的Honeybee–Radiance模拟。</p>
+<p>1764个参数化办公建筑的Radiance模拟提供标签，空间—表面—玻璃图和二面角提供几何信息。比较可固定数据和网络容量，分别消融图关系、角度及材料特征，再检验新几何与新气候。</p>
+<ul>
+<li><strong>[2026] <a href="https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/">Graph Representation and Operator Sensitivity in GNN-based Daylight Prediction</a></strong> · <em>eCAADe 2026</em></li>
+</ul>
+<p><a href="https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/">Paper</a></p>
+<p>比较同质传感网格图与显式区分窗—传感器的异质图；关系特征消融后，对五种消息传递算子分别调参，并测试旋转和统一缩放。</p>
+<ul>
+<li><strong>[2025-10-12] <a href="https://doi.org/10.1016/j.autcon.2025.106582">Automatic evaluation and analysis of indoor visual comfort for sustainable building design using interpretable ensemble learning</a></strong> · <em>Automation in Construction</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.autcon.2025.106582">Paper</a> · <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Code</a> · <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Dataset</a></p>
+<p>将多种采光与眩光指标接入集成学习及SHAP解释，提供早期设计的快速评价；作者提供notebook和样例表。</p>
+<p>集成学习拟合模拟采光与眩光标签，SHAP描述模型归因。比较可在固定标签和预算下记录IQR样本保留率、高眩光覆盖率及各指标误差，并将人员主观评价作为独立外部层。</p>
+<ul>
+<li><strong>[2025-10] <a href="https://doi.org/10.1016/j.jobe.2025.113496">Daylighting performance prediction tool for early design stages using machine learning</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.113496">Paper</a></p>
+<p>以100城市、367254个模拟案例训练ANN，结合纬度、晴朗指数与房间/窗参数，为早期设计提供网页式预测与建议。</p>
+<ul>
+<li><strong>[2025-04] <a href="https://doi.org/10.1016/j.jobe.2024.111726">Utilizing physics-informed neural networks to advance daylighting simulations in buildings</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2024.111726">Paper</a></p>
+<p>将辐射传递方程与扩散方程分别引入PINN，以HPC上的贝叶斯优化调参，并提出三维建模环境中的使用接口。</p>
+<ul>
+<li><strong>[2024-11] <a href="https://doi.org/10.1016/j.scs.2024.105821">Daylighting performance prediction model for linear layouts of teaching building clusters utilizing deep learning</a></strong> · <em>Sustainable Cities and Society</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.scs.2024.105821">Paper</a></p>
+<p>自编码器把楼群平面图压缩为特征，再以ANN预测sDA和ASE，将空间表示扩展至有相互遮挡关系的建筑群。</p>
+<ul>
+<li><strong>[2022-07] <a href="https://doi.org/10.1016/j.jobe.2022.104374">Machine learning-based real-time daylight analysis in buildings</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2022.104374">Paper</a></p>
+<p>构造描述不同布局的设计变量，以ANN学习DIVA模拟的四段UDI，探索快速设计评价平台的核心预测模块。</p>
+<ul>
+<li><strong>[2021-12] <a href="https://doi.org/10.1016/j.buildenv.2021.108346">Predictive models for daylight performance of general floorplans based on CNN and GAN: A proof-of-concept study</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2021.108346">Paper</a></p>
+<p>以ResNet预测静态/年度采光指标，pix2pix输出照度图；用平面图像编码几何，扩展仅由少量参数定义房间的代理形式。</p>
+<ul>
+<li><strong>[2021-08] <a href="https://doi.org/10.1016/j.buildenv.2021.107932">Developing a parametric morphable annual daylight prediction model with improved generalization capability for the early stages of office building design</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2021.107932">Paper</a></p>
+<p>将参数化原型、天气输入、特征选择/工程和超参数优化连接到ANN，扩大设计变量可调整范围。</p>
+<h3 id="稀疏传感与多模态">稀疏传感与多模态</h3>
+<ul>
+<li><strong>[2026-12-05] <a href="https://solarlits.com/article/jd-2026-00061">Performance Assessment of a Bio-inspired Adaptive Shading System for Improved Daylighting and Glare Control: An Office Building Case Study</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00061">Paper</a></p>
+<p>把色素细胞的径向伸缩转换为六边形膜片阵列，以每片太阳辐射驱动参数化开合；在原有与遮阳立面间比较垂直眼照度和DGP。</p>
+<ul>
+<li><strong>[2026-11-15] <a href="https://doi.org/10.1016/j.enbuild.2026.118222">EEG-based investigation of indoor occupant tolerance under “three elements of stimuli”: Taking glare perception as an example</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118222">Paper</a></p>
+<p>年度采光模拟与K-means提取14种典型刺激，由可控光源重放；小波EEG特征与不耐受行为联合分析，并训练分类器识别行为前的不适相关窗口。</p>
+<ul>
+<li><strong>[2026-11-01] <a href="https://doi.org/10.1016/j.solener.2026.115035">Non-intrusive prediction of daylight glare probability using CNN-based algorithm for indoor daylighting and solar control</a></strong> · <em>Solar Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.solener.2026.115035">Paper</a></p>
+<p>CNN提取非侵入式HDR图像特征并结合目标位置坐标，预测朝窗视向的DGP；采集阶段以各位置眼高HDR和Evalglare形成参考。</p>
+<ul>
+<li><strong>[2026-11-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115154">Task-dependent effects of dynamic daylight on alertness and cognitive control in a university multimedia classroom</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115154">Paper</a></p>
+<p>重复测量设计交叉三类窗帘开口与三个时段，收集SART、Stroop、问卷、ECG和fNIRS，以混合模型分析任务、时间和光照波动的关联。</p>
+<ul>
+<li><strong>[2026-10-08] <a href="https://doi.org/10.1177/1420326X261490703">Explainable artificial intelligence for multimodal visual comfort prediction: Integrating environmental, physiological, and perceptual data</a></strong> · <em>Indoor and Built Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1177/1420326X261490703">Paper</a></p>
+<p>HDR亮度分布、心率变异性、皮电和主观感知共同输入六种集成分类器，以SHAP组织变量贡献。</p>
+<ul>
+<li><strong>[2026-09-25] <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774">Graph attention spatio-temporal graph neural network based human–light interaction modeling for indoor lighting environments</a></strong> · <em>PLOS One</em></li>
+</ul>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774">Paper</a></p>
+<p>异构图注意力与自适应时间注意力表示人员位置、行为和灯具状态，并预测由光照传感器观测的环境响应。</p>
+<ul>
+<li><strong>[2026-08-13] <a href="https://doi.org/10.1016/j.enbuild.2026.118099">When the sun is in occupants' field of view: assessing discomfort glare, thermal comfort, and overall comfort</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118099">Paper</a> · <a href="https://www.sciencedirect.com/science/article/pii/S037877882601159X/pdf">PDF</a></p>
+<p>Radiance辅助选择中性滤光条件，交叉两级眩光与两级热环境；同步收集环境、生理和问卷，以混合效应模型分析总体舒适。</p>
+<ul>
+<li><strong>[2026-07-23] <a href="https://arxiv.org/abs/2607.21562">Scene Parameter Saliency via Differentiable Light Transport</a></strong> · <em>BMVC 2026</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2607.21562">Paper</a> · <a href="https://arxiv.org/pdf/2607.21562">PDF</a></p>
+<p>对渲染图上的标量指标执行一次反向传播，得到场景参数的带符号导数，并按可见材质身份映射回视图；UGR、平均亮度与分类logit各自产生目标相关的参数排序。</p>
+<ul>
+<li><strong>[2026-07] <a href="https://doi.org/10.1016/j.enbuild.2026.117579">Multi-point indoor illuminance prediction using hybrid LSTM-XGBoost for daylight-responsive lighting control</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117579">Paper</a></p>
+<p>用三年340,312条调光系统测量比较五个模型：窗侧混合LSTM–XGBoost较优，走廊侧独立XGBoost较优，显示模型选择随位置变化。</p>
+<p>三年340,312条测量记录按时间顺序划分，五模型分别在窗侧与走廊侧评价。比较可固定预测时域和位置，检查季节、天气、传感漂移及新建筑测试，并报告逐位置误差。</p>
+<ul>
+<li><strong>[2026-06-25] <a href="https://doi.org/10.1016/j.buildenv.2026.114663">A machine learning approach for predicting thermal and visual comfort in naturally ventilated hospital buildings in rural regions</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114663">Paper</a></p>
+<p>六类机器学习模型结合网格搜索、RFECV和SHAP，对现场环境与人员特征分别建立视觉及热舒适预测。</p>
+<ul>
+<li><strong>[2026-05-15] <a href="https://doi.org/10.1016/j.jobe.2026.116224">High dynamic range imaging for visual comfort prediction in building entryways using luminance mapping and deep regression modeling</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116224">Paper</a></p>
+<p>八类入口遮阳设计生成288张鱼眼HDR图，再经径向基插值增广年度训练数据，用回归估计视场、位置与时间的亮度变化。</p>
+<p>八类入口设计生成288幅鱼眼HDR，年度增广采用径向基插值。比较可按原始图像、独立时间和设计留出；21 cd/m²属于实测HDR与Radiance的亮度RMSE，学习模型预测另行计分。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.jobe.2026.116166">Daylight-linked lighting control sensing: Real-time prediction of daylight illuminance distribution using non-intrusive image</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116166">Paper</a></p>
+<p>CNN-MLP仅从侧窗图像提特征，再融合时间与空间输入；17,344个样本/11天现场数据，以逐日留出和独立新一天评价。</p>
+<p>17,344个样本来自11天现场采集，逐日留出与独立新一天分开。比较可按整日天气和房间分组，保留阴天留出中出现的负R²，联报阈值决策、图像条件与控制误差。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.buildenv.2026.114465">A Kriging-Markov hybrid method for real-time spatiotemporal indoor daylight prediction under data-sparse and sensor-limited conditions toward adaptive daylight control applications</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114465">Paper</a></p>
+<p>以Kriging空间插值结合Markov状态转移，在稀疏传感和有限历史记录条件下预测未测位置及短时未来照度，面向自适应采光控制。</p>
+<p>空间未测位置与短时未来时刻构成两类预测目标。比较可明确传感器数量、布局、历史长度和步长，分别检验Kriging、Markov及其组合，再把预测接入固定控制器进行评价。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.enbuild.2026.117249">A virtual reality investigation of dual-aspect classroom daylighting: balancing adolescent satisfaction and daylight provision</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117249">Paper</a></p>
+<p>以现场教室建立数字及VR场景，分验证和主实验阶段采集满意、认知与视觉行为，再与年度气候采光指标联合分析窗洞方向、尺寸及景观。</p>
+<ul>
+<li><strong>[2026-04-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114364">Enabling scalable, human-centric daylight assessment: A validated open-source sensing system for spatial-spectral monitoring in buildings</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114364">Paper</a> · <a href="https://github.com/NMBU-BuildingPhysics/SpatialSpectralMonitoring">Code</a></p>
+<p>21通道光谱传感器与HDR鱼眼相机同步记录光谱和空间亮度，校准涉及余弦响应、温漂和相机响应；光谱MAPE为9.3%。</p>
+<ul>
+<li><strong>[2026-04-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114378">A spatiotemporal indoor thermal and visual quality prediction framework based on a structured multi-branch CNN–LSTM network</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114378">Paper</a></p>
+<p>空间聚类组织预测分区，多分支CNN–LSTM学习空间与时序特征，SHAP–NMI连接输入贡献与特征关联。</p>
+<ul>
+<li><strong>[2026-01-01] <a href="https://doi.org/10.1016/j.buildenv.2025.113761">Toward AI-assisted, human-centered daylighting operation: Non-invasive daylighting preference evaluation using deep learning</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2025.113761">Paper</a></p>
+<p>四名办公室参与者比较相邻视觉条件；十台HDR相机记录视场及非侵入位置，CNN从亮度相似性图学习逐人日光偏好。</p>
+<p>四名参与者和十台HDR相机支持相邻视觉条件的配对偏好学习。比较可按人员、成对事件和工位划分，分别报告近窗与远窗表现，再增加新办公室的独立评价。</p>
+<ul>
+<li><strong>[2025-12-15] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Bolduc_Lighting_in_Motion_Spatiotemporal_HDR_Lighting_Estimation_CVPR_2026_paper.html">Lighting in Motion: Spatiotemporal HDR Lighting Estimation</a></strong> · <em>CVPR 2026</em></li>
+</ul>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Bolduc_Lighting_in_Motion_Spatiotemporal_HDR_Lighting_Estimation_CVPR_2026_paper.html">Paper</a> · <a href="https://github.com/Eyeline-Labs/LiMo">Code</a></p>
+<p>扩散模型预测不同曝光的镜面/漫反射球，以相对三维位置条件控制光探针，并通过可微渲染组合为时空HDR环境图。</p>
+<ul>
+<li><strong>[2024-10-04] <a href="https://doi.org/10.1016/j.buildenv.2024.112163">Fusing Transformer and diffusion for high-resolution prediction of daylight illuminance and glare based on sparse ceiling-mounted input</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2024.112163">Paper</a></p>
+<p>Transformer结合扩散模型，把稀疏天花照度映射到工作面照度及眼高DGI，考察传感数量与位置。</p>
+<ul>
+<li><strong>[2024-02] <a href="https://doi.org/10.1016/j.enbuild.2023.113876">A predictive model for daylight performance based on multimodal generative adversarial networks at the early design stage</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2023.113876">Paper</a></p>
+<p>以灰度图表示平面/立面几何，向量输入材料和太阳/天空条件，融合与强化模块共同驱动多模态GAN。</p>
+<h3 id="设计优化与照明控制">设计优化与照明控制</h3>
+<ul>
+<li><strong>[2026-12-09] <a href="https://arxiv.org/abs/2612.14445">Artisan3D: Reconstructing 3D Indoor Scenes with Agents that Disambiguate Geometry, Materials, and Lighting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.14445">Paper</a> · <a href="https://arxiv.org/pdf/2612.14445">PDF</a> · <a href="https://fyrichie.github.io/Artisan3D/">Project</a></p>
+<p>规划器按测量结果调度五类阶段代理，专用工具和技能处理几何、材质及光源；逐视图差图、指标与语义核验驱动下一步选择。</p>
+<ul>
+<li><strong>[2026-12-05] <a href="https://arxiv.org/abs/2612.08726">AIR: Agentic Inverse Rendering of Indoor Lighting and Materials</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.08726">Paper</a> · <a href="https://arxiv.org/pdf/2612.08726">PDF</a> · <a href="https://ryu0523.github.io/AIR/">Project</a> · <a href="https://github.com/Ryu0523/AIR">Code</a></p>
+<p>视觉语言代理标注均匀材质区域、玻璃及金属等事实并定位光源；物理工具在均匀区域拟合光强，与材质拟合交替，输出参数不确定度并在新光照下检验分解。</p>
+<ul>
+<li><strong>[2026-12-03] <a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full">AI-based DSS framework for multi-objective daylighting optimization of a high-performance office in Nizwa, Oman</a></strong> · <em>Frontiers in Built Environment</em></li>
+</ul>
+<p><a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full">Paper</a> · <a href="https://publikationen.bibliothek.kit.edu/1000200089/197565108">PDF</a></p>
+<p>将UDI、cDA、DGP和GA放入Wallacei多目标搜索，以Pareto分析和Composite Performance Score筛选方案；所得性能标注连接后续DSS开发。</p>
+<ul>
+<li><strong>[2026-12] <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115357">Paper</a></p>
+<p>联合优化平面和窗，以 EnergyPlus 评估能耗、热舒适与采光目标。</p>
+<ul>
+<li><strong>[2026-11-26] <a href="https://solarlits.com/article/jd-2026-00058">Daylight and Thermal Trade-offs of Glazing–Overhang Retrofits in a Hot-Coastal Educational Drawing Hall</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00058">Paper</a></p>
+<p>三种玻璃与三种挑檐深度构成九方案，统一年度天气及HVAC模型；将ASE合规面积换算为暴露面积，以冷负荷作为能耗评分项，并测试权重敏感性。</p>
+<ul>
+<li><strong>[2026-11] <a href="https://doi.org/10.1016/j.buildenv.2026.115203">Real-time dimming control of integrated daylight and electric lighting systems using a multimodal generative surrogate model</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115203">Paper</a></p>
+<p>以现场验证的模拟生成电光贡献场，多模态代理结合启发式搜索协调灯具功率；将当前总照度场反馈接入下一控制周期。</p>
+<ul>
+<li><strong>[2026-10-25] <a href="https://solarlits.com/article/jd-2026-00212">A Multilevel Penalty Function-Based NSGA-II Framework for Vertical Shading Devices: Optimizing Daylight Performance</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00212">Paper</a></p>
+<p>先枚举等深遮阳确定片数范围，再以五个高度控制点表示弯曲轮廓，用分级惩罚引导NSGA-II联合搜索UDI、sDA和ASE。</p>
+<ul>
+<li><strong>[2026-10-25] <a href="https://solarlits.com/article/jd-2026-00213">Deterministic Daylight Optimization of Rectangular Window Geometry: Extended Sky Factor Screening and Honeybee–Radiance Evaluation</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00213">Paper</a></p>
+<p>将矩形窗的有限离散空间完整枚举，以扩展Sky Factor及四点TAD筛选，再把合规方案中排名前10%的295个状态送入Honeybee–Radiance。</p>
+<ul>
+<li><strong>[2026-10-15] <a href="https://doi.org/10.1016/j.enbuild.2026.117928">Multi-objective optimization of daylighting performance and thermal comfort in elevated subway stations: Integrating field calibration and data-driven analysis</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117928">Paper</a></p>
+<p>以车站类型调查和五站现场测量校准SET*舒适范围，十个建筑参数进入NSGA-II与代理/SHAP分析，联合优化UDI100–2000和年度热舒适。</p>
+<ul>
+<li><strong>[2026-10-10] <a href="https://solarlits.com/article/jd-2026-00192">Parametric Optimization of Shading Devices to Improve Classroom Daylighting Performance</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00192">Paper</a></p>
+<p>Revit/Insight中对四类遮阳形状、长度和角度进行迭代比较，将较优配置逐步组合，联合记录采光、视觉评价和照明能耗。</p>
+<ul>
+<li><strong>[2026-10-05] <a href="https://solarlits.com/article/jd-2026-00191">Optimizing Daylighting and Energy Performance through Lightwell Placement with Façade Modifications in a Tropical Public Library</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00191">Paper</a></p>
+<p>比较平面中光井的布置方向，再叠加高窗与光棚，以现场时点照度检查模型，分别计算年度采光和相对EUI。</p>
+<ul>
+<li><strong>[2026-10-01] <a href="https://doi.org/10.1016/j.enbuild.2026.117830">Prediction and multi-objective optimization of daylighting and energy performance in the university library atrium using explainable ensemble model and NSGA-II</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117830">Paper</a></p>
+<p>构建图书馆中庭的可解释集成预测与NSGA-II、多准则决策流程；研究天窗及中庭参数与采光、制冷性能的联系。</p>
+<p>天窗、中庭和相邻空间的参数共同组织设计比较。可固定气候及模拟预算，分开评价集成代理、NSGA-II搜索、多准则排序与最终方案复核，并按纬度及空间深度报告敏感性。</p>
+<ul>
+<li><strong>[2026-10-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115340">Multi-objective optimisation of building envelopes: A surrogate-assisted three-tier verification framework</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115340">Paper</a></p>
+<p>NSGA-III与Matérn高斯过程组织快速搜索，标准级计算和EnergyPlus/Radiance逐级复核全部789个Pareto方案；把解析目标搜索效率与高保真前沿质量分别量化。</p>
+<ul>
+<li><strong>[2026-09-30] <a href="https://doi.org/10.1016/j.energy.2026.141903">Comparative analysis of machine learning techniques for workplane illuminance estimation and photosensor placement assessment in DLCs</a></strong> · <em>Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.energy.2026.141903">Paper</a></p>
+<p>SolarLab八个月五分钟数据比较七类模型及两处顶棚传感器；XGBoost全范围回归较优，KNN在500lux调光阈值附近决策较优。</p>
+<p>SolarLab八个月、五分钟间隔的数据比较七类模型与两处顶棚传感器。可将全范围回归、300–1000 lux控制区间和500 lux阈值决策分别计分，联合报告误调光方向与传感位置。</p>
+<ul>
+<li><strong>[2026-09-22] <a href="https://link.springer.com/article/10.1007/s44163-026-02299-5">Multi-objective intelligent optimization and control of indoor thermal and light environment based on NNMPC</a></strong> · <em>Discover Artificial Intelligence</em></li>
+</ul>
+<p><a href="https://link.springer.com/article/10.1007/s44163-026-02299-5">Paper</a></p>
+<p>改进GA-BP作预测器，按时间滚动训练窗口更新，NSGA-II与MOPSO混合搜索多目标，再以传感反馈连接分区调光与空调执行。</p>
+<ul>
+<li><strong>[2026-09-20] <a href="https://solarlits.com/article/jd-2026-00188">Integrated Multi-Metric Evaluation of Fixed External Shading Strategies and Window-To-Wall Ratio in a Hot–Dry, Clear-Sky Climate</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00188">Paper</a></p>
+<p>三个窗墙比与六类固定遮阳构成受控模拟，以无遮阳方案为基准，共同计算年度采光、能耗和热舒适时数，再细化水平百叶几何。</p>
+<ul>
+<li><strong>[2026-09-15] <a href="https://doi.org/10.1016/j.enbuild.2026.117799">A calibrated white-box digital twin for predictive blind control: A passive strategy to balance solar-driven thermal loads mitigation and daylight availability</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117799">Paper</a></p>
+<p>校准白盒BEM、室内监测和天气预测结合，14个有效实施时段中逐时枚举每房间最多256种遮阳构型，并加入指示性采光筛选。</p>
+<ul>
+<li><strong>[2026-09-10] <a href="https://www.nature.com/articles/s41598-026-67633-4">An intelligent model for managing visual comfort and building energy consumption through facade control using reinforcement learning</a></strong> · <em>Scientific Reports</em></li>
+</ul>
+<p><a href="https://www.nature.com/articles/s41598-026-67633-4">Paper</a></p>
+<p>DQN选择关闭、半开和打开三种立面状态，奖励联合能源项与DGP惩罚，提供多城市气象条件下策略比较的简化接口。</p>
+<ul>
+<li><strong>[2026-09-10] <a href="https://solarlits.com/article/jd-2026-00187">Multi-Criteria Evaluation of South Classroom Windows Forms in BWh Climate: Daylight Performance, View Quality and Energy Efficiency</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00187">Paper</a></p>
+<p>固定窗墙比并改变十种窗洞形状及分割方式，联合sDA、ASE、UDI、照明能耗和窗外视野质量，以MCDM/TOPSIS比较排序。</p>
+<ul>
+<li><strong>[2026-09-09] <a href="https://doi.org/10.1177/17442591261483172">Machine-learning-based surrogate models for daylight–glare optimisation in adaptive-reuse heritage buildings</a></strong> · <em>Journal of Building Physics</em></li>
+</ul>
+<p><a href="https://doi.org/10.1177/17442591261483172">Paper</a></p>
+<p>将六个控制点各五档的15625种反射器形状组织为设计空间，以7500次ClimateStudio模拟训练树模型和MLP；使用Spearman与Recall@TopK评价筛选，再模拟确认入选与随机候选。</p>
+<ul>
+<li><strong>[2026-08-01] <a href="https://doi.org/10.1016/j.energy.2026.141159">Transfer learning-based multi-physics surrogate modeling and low-carbon optimization for complex public buildings</a></strong> · <em>Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.energy.2026.141159">Paper</a></p>
+<p>把源建筑多任务网络迁移到商场，减少目标域标注需求，并将代理接入低碳设计优化；采光属于联合性能任务。</p>
+<ul>
+<li><strong>[2026-07-27] <a href="https://doi.org/10.1016/j.buildenv.2026.115047">A human–shading interaction approach for deriving personal vertical illuminance setpoints for shading control in shared offices</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115047">Paper</a></p>
+<p>从共享办公室人—遮阳交互与HDR竖直照度推导个人阈值，按时间、工位及视向分析容忍度和调整时延。</p>
+<p>90百分位用于推导情境化行为阈值，工位、视向和时间共同定义样本。比较可分别标记遮阳操作者与受影响同事，记录动作延迟、竖直照度及主动偏好反馈。</p>
+<ul>
+<li><strong>[2026-07-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114718">Real-time optimization of a dynamic solar PV integrated shading design with data-driven reactive control and spatial daylighting prediction</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114718">Paper</a> · <a href="https://researchportal.hkust.edu.hk/en/publications/real-time-optimization-of-a-dynamic-solar-pv-integrated-shading-d/">Project</a></p>
+<p>以竖向平移与单轴旋转形成255种光伏遮阳构型，用数据驱动空间采光/眩光预测支持实时反应控制，同时权衡视野及发电。</p>
+<p>255种平移/旋转构型用于空间采光与眩光预测。比较可固定单窗几何、PV计量和基线控制，分别报告代理精度、视野、发电、照明及全年净能源，并接续现场闭环评价。</p>
+<ul>
+<li><strong>[2026-07-06] <a href="https://arxiv.org/abs/2607.04796">Glare Mitigation using a Differentiable Unified Glare Rating</a></strong> · <em>EGSR 2026 — Symposium Track</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2607.04796">Paper</a> · <a href="https://arxiv.org/pdf/2607.04796">PDF</a> · <a href="https://github.com/LinasBeres/differentiable-unified-glare-rating">Code</a></p>
+<p>用眼部PSF光学散射稳定蒙特卡洛亮度图，以sigmoid软边界替代眩光源二值分割；UGR梯度反传到粗糙度、折射率及光源遮罩，背景亮度参与对比度优化。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://solarlits.com/article/jd-2026-00119">Intelligent Control Strategies for Kinetic Façades Using Artificial Neural Networks and Multi-Criteria Decision-Making: Achieving Energy Efficiency and Visual Comfort</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00119">Paper</a> · <a href="https://solarlits.com/jd/pdf/13-347.pdf">PDF</a></p>
+<p>以3200组采光样本和25740组逐时能耗模拟训练两个ANN，再让模糊、穷举、加权评分及垂直照度策略共享同一预测接口。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://www.nature.com/articles/s41598-026-58858-4">Adaptive lighting control in intelligent buildings using artificial neural networks: design, implementation, and experimental validation</a></strong> · <em>Scientific Reports</em></li>
+</ul>
+<p><a href="https://www.nature.com/articles/s41598-026-58858-4">Paper</a> · <a href="https://www.nature.com/articles/s41598-026-58858-4.pdf">PDF</a></p>
+<p>离线训练前馈ANN，将权重及激活运算嵌入Loxone控制器，经DALI-2统一调光；60秒反馈循环把日光、人员状态与500lx最低工作面照度相连。</p>
+<ul>
+<li><strong>[2026-06-15] <a href="https://doi.org/10.1016/j.enbuild.2026.117501">An integrated framework for optimizing daylighting and thermal performance of subtropical secondary school buildings via measurement, simulation and machine learning</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117501">Paper</a></p>
+<p>现场环境与七级感觉票校准热舒适评价，规则化形态生成与多目标搜索构造方案，再以GBR代理和SHAP解释楼层、排数及教室组织的性能贡献。</p>
+<ul>
+<li><strong>[2026-06-10] <a href="https://solarlits.com/article/jd-2026-00117">Optimizing Horizontal Shading Devices for Daylight Performance and Energy Efficiency in Kathmandu's Office Buildings: A Multi-Objective Study Under Current and Future Climate Scenarios</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00117">Paper</a></p>
+<p>枚举遮阳片数、深度和角度，先求Pareto前沿，再施加最低采光条件并聚类设计策略；跨SSP2-4.5和SSP5-8.5情景比较。</p>
+<ul>
+<li><strong>[2026-05-01] <a href="https://doi.org/10.1016/j.buildenv.2026.114475">Surrogate model-based design optimization of modular façades under multifunctional scenarios</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114475">Paper</a></p>
+<p>将12×18立面板开口率编码为图像，以GAN预测DA、眩光自主率和热舒适年度场，再连接NSGA-II探索三种空间布局。</p>
+<p>12×18立面板网格与三种空间布局定义新加坡教学建筑案例。比较可固定搜索和高保真预算，分别计量单次代理求值、全流程时间、DA、眩光与热舒适，并复核所选方案。</p>
+<ul>
+<li><strong>[2026-04-27] <a href="https://doi.org/10.1145/3798095">Enhancing Building Energy Efficiency with a Modular AI-based Smart Lighting System</a></strong> · <em>ACM Transactions on Sensor Networks</em></li>
+</ul>
+<p><a href="https://doi.org/10.1145/3798095">Paper</a></p>
+<p>主灯具将SVR日光估计转为从灯具分区调光，外部传感器与固定几何、反射率及太阳位置共同输入；工作面测量用于模型训练和评价。</p>
+<ul>
+<li><strong>[2026-04-16] <a href="https://www.mdpi.com/2075-5309/16/8/1566">Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance</a></strong> · <em>Buildings</em><figure class="paper-figure"><p class="figure-image"><a href="assets/figures/classroom-pareto-mlp-2026-fig-01.png"><img alt="从现场原型连接多目标设计与分类评价" decoding="async" height="1217" loading="lazy" src="assets/figures/classroom-pareto-mlp-2026-fig-01.png" width="2954"/></a></p>
+<p class="figure-caption"><strong>从现场原型连接多目标设计与分类评价。</strong> 教室研究将现场资料与形态抽象、多目标优化、分类代理和SHAP解释串联。采光、眩光和热工目标分别进入评价，优化样本及分类标签保留各自生成阶段。</p>
+<p class="figure-credit">图1 · Jin Yan et al. · <a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<p><a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://www.mdpi.com/2075-5309/16/8/1566/pdf">PDF</a></p>
+<p>用NSGA-II历史方案生成Pareto分类标签，2500方案中312正例与2188其他方案；比较MLP和树模型，使设计筛选直接输出方案类别。</p>
+<ul>
+<li><strong>[2026-04-12] <a href="https://doi.org/10.1016/j.buildenv.2026.114614">Optimization -informed design of office buildings in Egypt’s new capital using supervised machine learning regression and genetic algorithms</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114614">Paper</a> · <a href="https://discovery.ucl.ac.uk/id/eprint/10224241/">Project</a></p>
+<p>参数化形态、窗墙比和遮阳与环境模拟连接，回归器按不同性能目标选择，再与遗传搜索构成设计反馈。EUI的最佳模型为Bayesian Ridge，其他目标采用梯度提升。</p>
+<ul>
+<li><strong>[2026-04] <a href="https://doi.org/10.1016/j.jobe.2026.115883">User-centered multi-objective optimization of photovoltaic blinds geometric design integrating daylighting, energy, and visual preference via XGBoost, NSGA-II, discrete choice experiments</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.115883">Paper</a></p>
+<p>连接XGBoost性能代理、NSGA-II与VR离散选择实验，在满足性能约束的百叶几何方案中纳入使用者视觉偏好。</p>
+<p>VR离散选择用于解释和筛选满足性能约束的Pareto方案。比较可固定几何集合、视觉呈现和选择预算，分别报告采光、能源、选择概率及长期实际使用反馈。</p>
+<ul>
+<li><strong>[2026-02-01] <a href="https://doi.org/10.1016/j.enbuild.2025.116801">Learning personalized visual comfort: A data-driven adaptive shading control framework using artificial intelligence</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2025.116801">Paper</a></p>
+<p>CNN从多日百叶人工干预行为学习个人照度及DGP范围；4860种模拟住户画像训练后，以一名真实住户做初步现场测试。</p>
+<p>4860种模拟画像与一名真实住户的初步测试分别列账。约70%行为不匹配下降和68%→83%接受率主要对应模拟；比较可联报主动覆盖、未操作区间和明确偏好反馈，并追踪跨人适应预算。</p>
+<ul>
+<li><strong>[2026-01] <a href="https://doi.org/10.1016/j.jobe.2025.114651">Daylight-thermal-energy integrated optimisation framework for gymnasium roofs: Generative adversarial network and random forest non-dominated sorting genetic algorithm</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.114651">Paper</a></p>
+<p>四项天窗参数驱动模拟样本，GAN增广性能数据，RF预测三目标，NSGA-III搜索天窗与BIPV折衷。</p>
+<ul>
+<li><strong>[2026] <a href="https://doi.org/10.1051/e3sconf/202675704003">Using computer-vision AI for occupant-centric control of solar shading</a></strong> · <em>BuildSim Nordic 2026 · E3S Web of Conferences</em></li>
+</ul>
+<p><a href="https://doi.org/10.1051/e3sconf/202675704003">Paper</a> · <a href="https://vbn.aau.dk/ws/portalfiles/portal/868770292/e3sconf_buildsim-nordic2026_04003.pdf">PDF</a></p>
+<p>人脸检测后以微调VGG-16识别眩光不适，外部照度与规则控制器共同决定百叶开合，并通过再次识别更新状态。</p>
+<ul>
+<li><strong>[2025-07] <a href="https://doi.org/10.1016/j.jobe.2025.112410">A simple yet powerful dimensionality reduction method for annual daylighting prediction and its inverse process via pix2pix</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.112410">Paper</a> · <a href="https://drive.google.com/drive/folders/1yek8wcMIn5UetRKCa71XmJXRkjJ7iHsF?usp=sharing">Dataset</a></p>
+<p>将房间三维尺寸与开窗信息编码为二维输入，以pix2pix预测年度采光，并从目标性能图反求开窗配置。</p>
+<ul>
+<li><strong>[2022-01] <a href="https://doi.org/10.1016/j.apenergy.2021.117828">PCA-ANN integrated NSGA-III framework for dormitory building design optimization: Energy efficiency, daylight, and thermal comfort</a></strong> · <em>Applied Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.apenergy.2021.117828">Paper</a></p>
+<p>以PCA-ANN整合两种宿舍类型代理，结合NSGA-III和建筑师条件决策探索多目标设计。</p>
+<ul>
+<li><strong>[2021-12] <a href="https://doi.org/10.1016/j.jobe.2021.102904">Multi-objective building design optimization considering the effects of long-term climate change</a></strong> · <em>Journal of Building Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.jobe.2021.102904">Paper</a></p>
+<p>未来TMY变形天气驱动ANN代理与多目标优化，对比湿热地区课堂的能耗、热舒适和采光；将建筑寿命期天气纳入设计比较。</p>
+<h3 id="城市阴影与环境光">城市阴影与环境光</h3>
+<ul>
+<li><strong>[2026-11-18] <a href="https://neurips.cc/virtual/2026/poster/139054">ShadowTransfer: A Geographic Transfer Benchmark for Overhead Shadow Detection</a></strong> · <em>NeurIPS 2026 — Evaluations and Datasets</em></li>
+</ul>
+<p><a href="https://neurips.cc/virtual/2026/poster/139054">Paper</a> · <a href="https://shagun8.github.io/shadowtransfer/">Project</a> · <a href="https://github.com/shagun8/shadowtransfer">Code</a> · <a href="https://huggingface.co/datasets/shagunmittal/ShadowTransfer">Dataset</a></p>
+<p>以4500个人工核验mask和留一城市协议测量阴影分割的地理迁移，比较适应方法并诊断特征/置信度变化。</p>
+<ul>
+<li><strong>[2026-10-14] <a href="https://solarlits.com/article/jd-2026-00193">Optimizing the Tree Allocation Problem for Sustainable Neighborhoods Using Surrogate Models for Daylight, Solar Radiation, Outdoor Comfort, and View Assessment</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00193">Paper</a> · <a href="https://solarlits.com/jd/pdf/13-646.pdf">PDF</a></p>
+<p>每种树木布局1000个模拟样本训练ANN预测UTCI与立面辐射，NSGA-II优化20个参数，UDI与绿视率进入约束，K-means组织五类代表方案。</p>
+<ul>
+<li><strong>[2026-10] <a href="https://doi.org/10.1016/j.buildenv.2026.115010">How do urban morphology and façade design parameters synergistically affect building energy use, daylight, and outdoor thermal comfort? Explainable machine learning-based approach</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115010">Paper</a></p>
+<p>Grasshopper中用LHS构造形态—立面参数组合，以物理模拟生成EUI、DF和UTCI，再训练解释性模型并分析SHAP交互及阈值。</p>
+<ul>
+<li><strong>[2026-09-10] <a href="https://arxiv.org/abs/2609.11135">Bidirectional Multimodal Fusion of Sky Images and Time-Series for Solar Forecasting with Large Language Models</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2609.11135">Paper</a> · <a href="https://arxiv.org/pdf/2609.11135">PDF</a></p>
+<p>对齐天空图像与时间序列patch后双向融合，再映射到LLM嵌入；按多云/晴天和少样本条件分层评价。</p>
+<ul>
+<li><strong>[2026-09-01] <a href="https://doi.org/10.1016/j.buildenv.2026.114971">Urban daylight model with open-source and GIS-based tools: A case study in Italy</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114971">Paper</a></p>
+<p>以QGIS、Blender和VI-Suite连接100个立面—房间原型与约29,000个立面平面，将Radiance结果映射到卡塔尼亚城市建筑。</p>
+<ul>
+<li><strong>[2026-08-06] <a href="https://arxiv.org/abs/2608.11254">FarSky: Task-Aware Latent-Space Coupling for Generative Intra-Hour Solar Forecasting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2608.11254">Paper</a> · <a href="https://arxiv.org/pdf/2608.11254">PDF</a></p>
+<p>多任务自编码器联合重建天空和估计辐照度，扩散模型预测未来潜变量，直接由潜空间解码数值预报与随机样本。</p>
+<ul>
+<li><strong>[2026-07] <a href="https://doi.org/10.1016/j.buildenv.2026.114680">Assessing daylight, window view, and visual privacy in high-density urban housing: A study of 10,420 rooms in New York City</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114680">Paper</a></p>
+<p>联合考察纽约10,420个居住空间的采光、窗景与视觉隐私，以RDS、Viewscore和PSAR分别计算三类指标。</p>
+<ul>
+<li><strong>[2026-05-19] <a href="https://doi.org/10.1145/3770855.3819044">ShadeBench: A Benchmark Dataset for Building Shade Simulation in Sustainable Society</a></strong> · <em>KDD 2026 — AI for Sciences</em></li>
+</ul>
+<p><a href="https://doi.org/10.1145/3770855.3819044">Paper</a> · <a href="https://darl-genai.github.io/shadebench/">Project</a> · <a href="https://github.com/LongchaoDa/DeepShade_repo">Code</a> · <a href="https://huggingface.co/datasets/DARL-ASU/ShadeBench">Dataset</a></p>
+<p>对齐卫星影像、模拟阴影、文本与三维建筑网格，形成城市遮阴多任务基准；正式来源确认AI for Sciences轨道。</p>
+<ul>
+<li><strong>[2026-04] <a href="https://doi.org/10.1016/j.enbuild.2026.117116">A Non-Invasive stacked ensemble framework with shadow correction for Cost-Effective daylight illuminance prediction in buildings</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117116">Paper</a></p>
+<p>将贝叶斯优化stacking基础预测与BIC引导分区阴影修正解耦，用修正模块处理遮挡比例变化。</p>
+<p>基础stacking与BIC分区阴影修正分别评价，训练数据来源和部署传感需求各自列账。比较可固定基础预测器，改变遮挡比例与修正信息量，联合记录分区误差、校准成本和新场景表现。</p>
+<ul>
+<li><strong>[2026-03-16] <a href="https://doi.org/10.1145/3770855.3818436">Integrating Weather Foundation Model and Satellite to Enable Fine-Grained Solar Irradiance Forecasting</a></strong> · <em>KDD 2026 Applied Data Science</em></li>
+</ul>
+<p><a href="https://doi.org/10.1145/3770855.3818436">Paper</a> · <a href="https://github.com/DAMO-DI-ML/Baguan-solar">Code</a></p>
+<p>Baguan-solar结合天气基础模型和高分辨率卫星，以连续昼夜中间状态预测支持公里级24小时太阳辐照度预报。</p>
+<ul>
+<li><strong>[2026-03-02] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html">Radiometrically Consistent Gaussian Surfels for Inverse Rendering</a></strong> · <em>ICLR 2026</em></li>
+</ul>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html">Paper</a> · <a href="https://qbhan.github.io/radiogs-page/">Project</a> · <a href="https://github.com/qbhan/RadioGS-public">Code</a></p>
+<p>约束高斯面元学习辐亮度与物理渲染结果的残差，在未观测视角上监督间接光，以二维高斯光线追踪支持逆渲染。</p>
+<ul>
+<li><strong>[2026-03] <a href="https://doi.org/10.1016/j.buildenv.2026.114276">Predicting pedestrian-level melanopic illuminance from multi-source urban data with explainable machine learning</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114276">Paper</a></p>
+<p>以14处场地652点光谱测量与卫星、植被、建筑和POI数据训练XGBoost，绘制南京夜间行人尺度melanopic EDI。</p>
+<ul>
+<li><strong>[2026-02-01] <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_LightCity_An_Urban_Dataset_for_Outdoor_Inverse_Rendering_and_Reconstruction_ICCV_2025_paper.html">LightCity: An Urban Dataset for Outdoor Inverse Rendering and Reconstruction under Multi-illumination Conditions</a></strong> · <em>ICCV 2025</em></li>
+</ul>
+<p><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_LightCity_An_Urban_Dataset_for_Outdoor_Inverse_Rendering_and_Reconstruction_ICCV_2025_paper.html">Paper</a> · <a href="https://23wjj.github.io/LightCity/">Project</a> · <a href="https://huggingface.co/datasets/whalejj/LightCity">Dataset</a></p>
+<p>合成城市数据结合300余天空图、街道/航拍视角及5万余图像，支持内在分解、逆渲染和多光照重建。</p>
+<ul>
+<li><strong>[2026-01-20] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Walker_VENI_Variational_Encoder_for_Natural_Illumination_CVPR_2026_paper.html">VENI: Variational Encoder for Natural Illumination</a></strong> · <em>CVPR 2026</em></li>
+</ul>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Walker_VENI_Variational_Encoder_for_Natural_Illumination_CVPR_2026_paper.html">Paper</a> · <a href="https://paul-pw.github.io/veni/">Project</a> · <a href="https://github.com/paul-pw/veni">Code</a> · <a href="https://github.com/paul-pw/veni#download-data-and-pretrained-models">Dataset</a></p>
+<p>以VN-ViT编码器和条件神经场构建SO(2)旋转等变VAE，学习自然环境光分布与平滑潜空间。</p>
+<ul>
+<li><strong>[2025-12-24] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wu_MVInverse_Feed-forward_Multiview_Inverse_Rendering_in_Seconds_CVPR_2026_paper.html">MVInverse: Feed-forward Multiview Inverse Rendering in Seconds</a></strong> · <em>CVPR 2026</em></li>
+</ul>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wu_MVInverse_Feed-forward_Multiview_Inverse_Rendering_in_Seconds_CVPR_2026_paper.html">Paper</a> · <a href="https://maddog241.github.io/mvinverse-page/">Project</a> · <a href="https://github.com/Maddog241/mvinverse">Code</a></p>
+<p>多视图前馈网络恢复一致的反照率、粗糙度、金属度、法线和阴影，另以未标注真实视频进行一致性微调。</p>
+<ul>
+<li><strong>[2025-11-28] <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Wu_GLOW_Global_Illumination-Aware_Inverse_Rendering_of_Indoor_Scenes_Captured_with_CVPRF_2026_paper.html">GLOW: Global Illumination-Aware Inverse Rendering of Indoor Scenes Captured with Dynamic Co-Located Light &amp; Camera</a></strong> · <em>CVPR 2026 Findings</em></li>
+</ul>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Wu_GLOW_Global_Illumination-Aware_Inverse_Rendering_of_Indoor_Scenes_Captured_with_CVPRF_2026_paper.html">Paper</a> · <a href="https://glow-inverse-rendering.github.io/">Project</a> · <a href="https://github.com/GLOW-Inverse-Rendering/glow-release">Code</a></p>
+<p>神经隐式表面与动态辐亮度缓存处理室内互反射、近场移动光及高光，联合优化几何与反射属性。</p>
+<h2 id="来源索引">来源索引</h2>
+<h3 id="sustainable-cities-and-society-3">Sustainable Cities and Society (3)</h3>
+<ul>
+<li>
+<p>[2026.11] <a href="https://doi.org/10.1016/j.scs.2026.108020">Urban form determines the paths that solar radiation reaches and distributes within cities: A systematic review</a> · <em>Sustainable Cities and Society</em> </p>
+</li>
+<li>
+<p>[2025.03] <a href="https://doi.org/10.1016/j.scs.2025.106194">The impact of urban morphology on sunlight availability at urban and neighborhood scales: A systematic review</a> · <em>Sustainable Cities and Society</em> </p>
+</li>
+<li>
+<p>[2024.11] <a href="https://doi.org/10.1016/j.scs.2024.105821">Daylighting performance prediction model for linear layouts of teaching building clusters utilizing deep learning</a> · <em>Sustainable Cities and Society</em></p>
+</li>
+</ul>
+<h3 id="kdd-2026--ai-for-sciences-1">KDD 2026 — AI for Sciences (1)</h3>
+<ul>
+<li>[2026.05] <strong>ShadeBench</strong> — <a href="https://doi.org/10.1145/3770855.3819044">ShadeBench: A Benchmark Dataset for Building Shade Simulation in Sustainable Society</a> · <em>KDD 2026 — AI for Sciences</em> <a href="https://darl-genai.github.io/shadebench/">Project</a> <a href="https://huggingface.co/datasets/DARL-ASU/ShadeBench">Dataset</a> <a href="https://github.com/LongchaoDa/DeepShade_repo">Code</a></li>
+</ul>
+<h3 id="journal-of-building-engineering-11">Journal of Building Engineering (11)</h3>
+<ul>
+<li>
+<p>[2026.05] <a href="https://doi.org/10.1016/j.jobe.2026.116224">High dynamic range imaging for visual comfort prediction in building entryways using luminance mapping and deep regression modeling</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2026.05] <a href="https://doi.org/10.1016/j.jobe.2026.116225">Quantifying visual comfort of daylight in offices: An experimental study linking illuminance to visual perception factors</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2026.05] <a href="https://doi.org/10.1016/j.jobe.2026.116166">Daylight-linked lighting control sensing: Real-time prediction of daylight illuminance distribution using non-intrusive image</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2026.04] <a href="https://doi.org/10.1016/j.jobe.2026.115883">User-centered multi-objective optimization of photovoltaic blinds geometric design integrating daylighting, energy, and visual preference via XGBoost, NSGA-II, discrete choice experiments</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2026.01] <a href="https://doi.org/10.1016/j.jobe.2025.114651">Daylight-thermal-energy integrated optimisation framework for gymnasium roofs: Generative adversarial network and random forest non-dominated sorting genetic algorithm</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2025.10] <a href="https://doi.org/10.1016/j.jobe.2025.113496">Daylighting performance prediction tool for early design stages using machine learning</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2025.07] <a href="https://doi.org/10.1016/j.jobe.2025.112410">A simple yet powerful dimensionality reduction method for annual daylighting prediction and its inverse process via pix2pix</a> · <em>Journal of Building Engineering</em> <a href="https://drive.google.com/drive/folders/1yek8wcMIn5UetRKCa71XmJXRkjJ7iHsF?usp=sharing">Dataset</a></p>
+</li>
+<li>
+<p>[2025.04] <a href="https://doi.org/10.1016/j.jobe.2024.111726">Utilizing physics-informed neural networks to advance daylighting simulations in buildings</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2023.04] <a href="https://doi.org/10.1016/j.jobe.2022.105704">How can a daylighting and user-oriented control system be configured? A state-of-the-art critical review</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2022.07] <a href="https://doi.org/10.1016/j.jobe.2022.104374">Machine learning-based real-time daylight analysis in buildings</a> · <em>Journal of Building Engineering</em> </p>
+</li>
+<li>
+<p>[2021.12] <a href="https://doi.org/10.1016/j.jobe.2021.102904">Multi-objective building design optimization considering the effects of long-term climate change</a> · <em>Journal of Building Engineering</em></p>
+</li>
+</ul>
+<h3 id="kdd-2026-applied-data-science-1">KDD 2026 Applied Data Science (1)</h3>
+<ul>
+<li>[2026.03] <a href="https://doi.org/10.1145/3770855.3818436">Integrating Weather Foundation Model and Satellite to Enable Fine-Grained Solar Irradiance Forecasting</a> · <em>KDD 2026 Applied Data Science</em> <a href="https://github.com/DAMO-DI-ML/Baguan-solar">Code</a></li>
+</ul>
+<h3 id="applied-sciences-1">Applied Sciences (1)</h3>
+<ul>
+<li>[2026.03] <a href="https://doi.org/10.3390/app16062757">Machine Learning for Daylight Performance Prediction</a> · <em>Applied Sciences</em></li>
+</ul>
+<h3 id="cvpr-2026-3">CVPR 2026 (3)</h3>
+<ul>
+<li>
+<p>[2026.01] <strong>VENI</strong> — <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Walker_VENI_Variational_Encoder_for_Natural_Illumination_CVPR_2026_paper.html">VENI: Variational Encoder for Natural Illumination</a> · <em>CVPR 2026</em> <a href="https://paul-pw.github.io/veni/">Project</a> <a href="https://github.com/paul-pw/veni#download-data-and-pretrained-models">Dataset</a> <a href="https://github.com/paul-pw/veni">Code</a></p>
+</li>
+<li>
+<p>[2025.12] <strong>MVInverse</strong> — <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wu_MVInverse_Feed-forward_Multiview_Inverse_Rendering_in_Seconds_CVPR_2026_paper.html">MVInverse: Feed-forward Multiview Inverse Rendering in Seconds</a> · <em>CVPR 2026</em> <a href="https://maddog241.github.io/mvinverse-page/">Project</a> <a href="https://github.com/Maddog241/mvinverse">Code</a></p>
+</li>
+<li>
+<p>[2025.12] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Bolduc_Lighting_in_Motion_Spatiotemporal_HDR_Lighting_Estimation_CVPR_2026_paper.html">Lighting in Motion: Spatiotemporal HDR Lighting Estimation</a> · <em>CVPR 2026</em> <a href="https://github.com/Eyeline-Labs/LiMo">Code</a></p>
+</li>
+</ul>
+<h3 id="neurips-2026--evaluations-and-datasets-1">NeurIPS 2026 — Evaluations and Datasets (1)</h3>
+<ul>
+<li>[2026] <strong>ShadowTransfer</strong> — <a href="https://neurips.cc/virtual/2026/poster/139054">ShadowTransfer: A Geographic Transfer Benchmark for Overhead Shadow Detection</a> · <em>NeurIPS 2026 — Evaluations and Datasets</em> <a href="https://shagun8.github.io/shadowtransfer/">Project</a> <a href="https://huggingface.co/datasets/shagunmittal/ShadowTransfer">Dataset</a> <a href="https://github.com/shagun8/shadowtransfer">Code</a></li>
+</ul>
+<h3 id="iclr-2026-1">ICLR 2026 (1)</h3>
+<ul>
+<li>[2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html">Radiometrically Consistent Gaussian Surfels for Inverse Rendering</a> · <em>ICLR 2026</em> <a href="https://qbhan.github.io/radiogs-page/">Project</a> <a href="https://github.com/qbhan/RadioGS-public">Code</a></li>
+</ul>
+<h3 id="cvpr-2026-findings-1">CVPR 2026 Findings (1)</h3>
+<ul>
+<li>[2025.11] <strong>GLOW</strong> — <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Wu_GLOW_Global_Illumination-Aware_Inverse_Rendering_of_Indoor_Scenes_Captured_with_CVPRF_2026_paper.html">GLOW: Global Illumination-Aware Inverse Rendering of Indoor Scenes Captured with Dynamic Co-Located Light &amp; Camera</a> · <em>CVPR 2026 Findings</em> <a href="https://glow-inverse-rendering.github.io/">Project</a> <a href="https://github.com/GLOW-Inverse-Rendering/glow-release">Code</a></li>
+</ul>
+<h3 id="automation-in-construction-1">Automation in Construction (1)</h3>
+<ul>
+<li>[2025.10] <a href="https://doi.org/10.1016/j.autcon.2025.106582">Automatic evaluation and analysis of indoor visual comfort for sustainable building design using interpretable ensemble learning</a> · <em>Automation in Construction · 2026卷期</em> <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Dataset</a> <a href="https://github.com/sggesf/IndoorVisualComfort-Stacking-SHAP">Code</a></li>
+</ul>
+<h3 id="iccv-2025-1">ICCV 2025 (1)</h3>
+<ul>
+<li>[2025] <strong>LightCity</strong> — <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_LightCity_An_Urban_Dataset_for_Outdoor_Inverse_Rendering_and_Reconstruction_ICCV_2025_paper.html">LightCity: An Urban Dataset for Outdoor Inverse Rendering and Reconstruction under Multi-illumination Conditions</a> · <em>ICCV 2025</em> <a href="https://23wjj.github.io/LightCity/">Project</a> <a href="https://huggingface.co/datasets/whalejj/LightCity">Dataset</a></li>
+</ul>
+<h3 id="ansiies-lm-83-23-1">ANSI/IES LM-83-23 (1)</h3>
+<ul>
+<li>[2023] <a href="https://ies.org/products/approved-method-ies-spatial-daylight-autonomy-sda-and-annual-sunlight-exposure-ase/">ANSI/IES LM-83-23: Approved Method: IES Spatial Daylight Autonomy (sDA) and Annual Sunlight Exposure (ASE)</a> · <em>ANSI/IES LM-83-23</em></li>
+</ul>
+<h3 id="applied-energy-2">Applied Energy (2)</h3>
+<ul>
+<li>
+<p>[2022.01] <a href="https://doi.org/10.1016/j.apenergy.2021.117828">PCA-ANN integrated NSGA-III framework for dormitory building design optimization: Energy efficiency, daylight, and thermal comfort</a> · <em>Applied Energy</em> </p>
+</li>
+<li>
+<p>[2010.07] <a href="https://doi.org/10.1016/j.apenergy.2010.03.004">A review of daylight illuminance determinations and energy implications</a> · <em>Applied Energy</em></p>
+</li>
+</ul>
+<h3 id="cie-s-026e2018-1">CIE S 026/E:2018 (1)</h3>
+<ul>
+<li>[2018] <a href="https://doi.org/10.25039/s026.2018">CIE S 026/E:2018 CIE System for Metrology of Optical Radiation for ipRGC-Influenced Responses to Light</a> · <em>CIE S 026/E:2018</em></li>
+</ul>
+<h3 id="trends-in-neurosciences-1">Trends in Neurosciences (1)</h3>
+<ul>
+<li>[2013.11] <a href="https://doi.org/10.1016/j.tins.2013.10.004">Measuring and using light in the melanopsin age</a> · <em>Trends in Neurosciences · 2014卷期</em></li>
+</ul>
+<h3 id="lbnl-technical-report-1">LBNL Technical Report (1)</h3>
+<ul>
+<li>[2013.09] <a href="https://bies.lbl.gov/publications/five-phase-method-simulating-complex">The Five-Phase Method for Simulating Complex Fenestration with Radiance</a> · <em>LBNL Technical Report</em></li>
+</ul>
+<h3 id="journal-of-building-performance-simulation-1">Journal of Building Performance Simulation (1)</h3>
+<ul>
+<li>[2013.01] <a href="https://doi.org/10.1080/19401493.2012.671852">A validation of the Radiance three-phase simulation method for modelling annual daylight performance of optically complex fenestration systems</a> · <em>Journal of Building Performance Simulation</em></li>
+</ul>
+<h3 id="lm-83-12-1">LM-83-12 (1)</h3>
+<ul>
+<li>[2012] <strong>LM-83-12</strong> — <a href="https://webstore.ansi.org/preview-pages/IESNA/preview_IES%2BLM-83-12.pdf">LM-83-12: Approved Method: IES Spatial Daylight Autonomy (sDA) and Annual Sunlight Exposure (ASE)</a> · <em>LM-83-12</em></li>
+</ul>
+<h3 id="lighting-research--technology-2">Lighting Research &amp; Technology (2)</h3>
+<ul>
+<li>
+<p>[2005.03] <a href="https://doi.org/10.1191/1365782805li128oa">Useful daylight illuminance: a new paradigm for assessing daylight in buildings</a> · <em>Lighting Research &amp; Technology</em> </p>
+</li>
+<li>
+<p>[1983.06] <a href="https://doi.org/10.1177/096032718301500201">Daylight coefficients</a> · <em>Lighting Research &amp; Technology</em></p>
+</li>
+</ul>
+<h3 id="siggraph-1994-1">SIGGRAPH 1994 (1)</h3>
+<ul>
+<li>[1994.07] <a href="https://doi.org/10.1145/192161.192286">The RADIANCE lighting simulation and rendering system</a> · <em>SIGGRAPH 1994</em> <a href="https://www.radiance-online.org/download-install/radiance-source-code">Dataset</a> <a href="https://github.com/LBNL-ETA/Radiance">Code</a></li>
+</ul>
+<h3 id="solar-energy-3">Solar Energy (3)</h3>
+<ul>
+<li><strong>[2026-11-01] <a href="https://doi.org/10.1016/j.solener.2026.115035">Non-intrusive prediction of daylight glare probability using CNN-based algorithm for indoor daylighting and solar control</a></strong> · <em>Solar Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.solener.2026.115035">Paper</a></p>
+<p>CNN提取非侵入式HDR图像特征并结合目标位置坐标，预测朝窗视向的DGP；采集阶段以各位置眼高HDR和Evalglare形成参考。</p>
+<ul>
+<li>
+<p>[2020.05] <a href="https://doi.org/10.1016/j.solener.2020.03.104">A review on machine learning algorithms to predict daylighting inside buildings</a> · <em>Solar Energy</em> </p>
+</li>
+<li>
+<p>[1993.03] <a href="https://doi.org/10.1016/0038-092x(93)90017-i">All-weather model for sky luminance distribution—Preliminary configuration and validation</a> · <em>Solar Energy</em></p>
+</li>
+</ul>
+<h3 id="acm-transactions-on-sensor-networks-1">ACM Transactions on Sensor Networks (1)</h3>
+<ul>
+<li><strong>[2026-04-27] <a href="https://doi.org/10.1145/3798095">Enhancing Building Energy Efficiency with a Modular AI-based Smart Lighting System</a></strong> · <em>ACM Transactions on Sensor Networks</em></li>
+</ul>
+<p><a href="https://doi.org/10.1145/3798095">Paper</a></p>
+<p>主灯具将SVR日光估计转为从灯具分区调光，外部传感器与固定几何、反射率及太阳位置共同输入；工作面测量用于模型训练和评价。</p>
+<h3 id="journal-of-architectural-engineering-1">Journal of Architectural Engineering (1)</h3>
+<ul>
+<li><strong>[2026-08-28] <a href="https://doi.org/10.1061/JAEIED.AEENG-2272">Overcoming Computational Limits in Classroom Lighting Design through Machine Learning–Based Prediction</a></strong> · <em>Journal of Architectural Engineering</em></li>
+</ul>
+<p><a href="https://doi.org/10.1061/JAEIED.AEENG-2272">Paper</a></p>
+<p>以机器学习代理课堂日光与能源表现，采用留一气候交叉验证评价向新气候迁移的能力，服务早期多目标设计。</p>
+<h3 id="indoor-and-built-environment-1">Indoor and Built Environment (1)</h3>
+<ul>
+<li><strong>[2026-10-08] <a href="https://doi.org/10.1177/1420326X261490703">Explainable artificial intelligence for multimodal visual comfort prediction: Integrating environmental, physiological, and perceptual data</a></strong> · <em>Indoor and Built Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1177/1420326X261490703">Paper</a></p>
+<p>HDR亮度分布、心率变异性、皮电和主观感知共同输入六种集成分类器，以SHAP组织变量贡献。</p>
+<h3 id="buildsim-nordic-2026--e3s-web-of-conferences-1">BuildSim Nordic 2026 · E3S Web of Conferences (1)</h3>
+<ul>
+<li><strong>[2026] <a href="https://doi.org/10.1051/e3sconf/202675704003">Using computer-vision AI for occupant-centric control of solar shading</a></strong> · <em>BuildSim Nordic 2026 · E3S Web of Conferences</em></li>
+</ul>
+<p><a href="https://doi.org/10.1051/e3sconf/202675704003">Paper</a> · <a href="https://vbn.aau.dk/ws/portalfiles/portal/868770292/e3sconf_buildsim-nordic2026_04003.pdf">PDF</a></p>
+<p>人脸检测后以微调VGG-16识别眩光不适，外部照度与规则控制器共同决定百叶开合，并通过再次识别更新状态。</p>
+<h3 id="frontiers-in-built-environment-1">Frontiers in Built Environment (1)</h3>
+<ul>
+<li><strong>[2026-12-03] <a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full">AI-based DSS framework for multi-objective daylighting optimization of a high-performance office in Nizwa, Oman</a></strong> · <em>Frontiers in Built Environment</em></li>
+</ul>
+<p><a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1991078/full">Paper</a> · <a href="https://publikationen.bibliothek.kit.edu/1000200089/197565108">PDF</a></p>
+<p>将UDI、cDA、DGP和GA放入Wallacei多目标搜索，以Pareto分析和Composite Performance Score筛选方案；所得性能标注连接后续DSS开发。</p>
+<h3 id="plos-one-1">PLOS One (1)</h3>
+<ul>
+<li><strong>[2026-09-25] <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774">Graph attention spatio-temporal graph neural network based human–light interaction modeling for indoor lighting environments</a></strong> · <em>PLOS One</em></li>
+</ul>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0358774">Paper</a></p>
+<p>异构图注意力与自适应时间注意力表示人员位置、行为和灯具状态，并预测由光照传感器观测的环境响应。</p>
+<h3 id="journal-of-building-physics-1">Journal of Building Physics (1)</h3>
+<ul>
+<li><strong>[2026-09-09] <a href="https://doi.org/10.1177/17442591261483172">Machine-learning-based surrogate models for daylight–glare optimisation in adaptive-reuse heritage buildings</a></strong> · <em>Journal of Building Physics</em></li>
+</ul>
+<p><a href="https://doi.org/10.1177/17442591261483172">Paper</a></p>
+<p>将六个控制点各五档的15625种反射器形状组织为设计空间，以7500次ClimateStudio模拟训练树模型和MLP；使用Spearman与Recall@TopK评价筛选，再模拟确认入选与随机候选。</p>
+<h3 id="buildings-1">Buildings (1)</h3>
+<ul>
+<li><strong>[2026-04-16] <a href="https://www.mdpi.com/2075-5309/16/8/1566">Rapid Evaluation of University Classrooms Using an MLP Classification Model Based on Daylight–Thermal Performance</a></strong> · <em>Buildings</em></li>
+</ul>
+<p><a href="https://www.mdpi.com/2075-5309/16/8/1566">Paper</a> · <a href="https://www.mdpi.com/2075-5309/16/8/1566/pdf">PDF</a></p>
+<p>用NSGA-II历史方案生成Pareto分类标签，2500方案中312正例与2188其他方案；比较MLP和树模型，使设计筛选直接输出方案类别。</p>
+<h3 id="energy-2">Energy (2)</h3>
+<ul>
+<li><strong>[2026-08-01] <a href="https://doi.org/10.1016/j.energy.2026.141159">Transfer learning-based multi-physics surrogate modeling and low-carbon optimization for complex public buildings</a></strong> · <em>Energy</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.energy.2026.141159">Paper</a></p>
+<p>把源建筑多任务网络迁移到商场，减少目标域标注需求，并将代理接入低碳设计优化；采光属于联合性能任务。</p>
+<ul>
+<li>[2026.09] <a href="https://doi.org/10.1016/j.energy.2026.141903">Comparative analysis of machine learning techniques for workplane illuminance estimation and photosensor placement assessment in DLCs</a> · <em>Energy</em></li>
+</ul>
+<h3 id="scientific-reports-2">Scientific Reports (2)</h3>
+<ul>
+<li><strong>[2026-09-10] <a href="https://www.nature.com/articles/s41598-026-67633-4">An intelligent model for managing visual comfort and building energy consumption through facade control using reinforcement learning</a></strong> · <em>Scientific Reports</em></li>
+</ul>
+<p><a href="https://www.nature.com/articles/s41598-026-67633-4">Paper</a></p>
+<p>DQN选择关闭、半开和打开三种立面状态，奖励联合能源项与DGP惩罚，提供多城市气象条件下策略比较的简化接口。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://www.nature.com/articles/s41598-026-58858-4">Adaptive lighting control in intelligent buildings using artificial neural networks: design, implementation, and experimental validation</a></strong> · <em>Scientific Reports</em></li>
+</ul>
+<p><a href="https://www.nature.com/articles/s41598-026-58858-4">Paper</a> · <a href="https://www.nature.com/articles/s41598-026-58858-4.pdf">PDF</a></p>
+<p>离线训练前馈ANN，将权重及激活运算嵌入Loxone控制器，经DALI-2统一调光；60秒反馈循环把日光、人员状态与500lx最低工作面照度相连。</p>
+<h3 id="discover-artificial-intelligence-1">Discover Artificial Intelligence (1)</h3>
+<ul>
+<li><strong>[2026-09-22] <a href="https://link.springer.com/article/10.1007/s44163-026-02299-5">Multi-objective intelligent optimization and control of indoor thermal and light environment based on NNMPC</a></strong> · <em>Discover Artificial Intelligence</em></li>
+</ul>
+<p><a href="https://link.springer.com/article/10.1007/s44163-026-02299-5">Paper</a></p>
+<p>改进GA-BP作预测器，按时间滚动训练窗口更新，NSGA-II与MOPSO混合搜索多目标，再以传感反馈连接分区调光与空调执行。</p>
+<h3 id="ecaade-2026-1">eCAADe 2026 (1)</h3>
+<ul>
+<li><strong>[2026] <a href="https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/">Graph Representation and Operator Sensitivity in GNN-based Daylight Prediction</a></strong> · <em>eCAADe 2026</em></li>
+</ul>
+<p><a href="https://research.tudelft.nl/en/publications/graph-representation-and-operator-sensitivity-in-gnn-based-daylig/">Paper</a></p>
+<p>比较同质传感网格图与显式区分窗—传感器的异质图；关系特征消融后，对五种消息传递算子分别调参，并测试旋转和统一缩放。</p>
+<h3 id="energy-and-buildings-19">Energy and Buildings (19)</h3>
+<ul>
+<li><strong>[2026-08-13] <a href="https://doi.org/10.1016/j.enbuild.2026.118099">When the sun is in occupants' field of view: assessing discomfort glare, thermal comfort, and overall comfort</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118099">Paper</a> · <a href="https://www.sciencedirect.com/science/article/pii/S037877882601159X/pdf">PDF</a></p>
+<p>Radiance辅助选择中性滤光条件，交叉两级眩光与两级热环境；同步收集环境、生理和问卷，以混合效应模型分析总体舒适。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.enbuild.2026.117249">A virtual reality investigation of dual-aspect classroom daylighting: balancing adolescent satisfaction and daylight provision</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117249">Paper</a></p>
+<p>以现场教室建立数字及VR场景，分验证和主实验阶段采集满意、认知与视觉行为，再与年度气候采光指标联合分析窗洞方向、尺寸及景观。</p>
+<ul>
+<li><strong>[2026-11-15] <a href="https://doi.org/10.1016/j.enbuild.2026.118222">EEG-based investigation of indoor occupant tolerance under “three elements of stimuli”: Taking glare perception as an example</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.118222">Paper</a></p>
+<p>年度采光模拟与K-means提取14种典型刺激，由可控光源重放；小波EEG特征与不耐受行为联合分析，并训练分类器识别行为前的不适相关窗口。</p>
+<ul>
+<li><strong>[2026-10-15] <a href="https://doi.org/10.1016/j.enbuild.2026.117928">Multi-objective optimization of daylighting performance and thermal comfort in elevated subway stations: Integrating field calibration and data-driven analysis</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117928">Paper</a></p>
+<p>以车站类型调查和五站现场测量校准SET*舒适范围，十个建筑参数进入NSGA-II与代理/SHAP分析，联合优化UDI100–2000和年度热舒适。</p>
+<ul>
+<li><strong>[2026-06-15] <a href="https://doi.org/10.1016/j.enbuild.2026.117501">An integrated framework for optimizing daylighting and thermal performance of subtropical secondary school buildings via measurement, simulation and machine learning</a></strong> · <em>Energy and Buildings</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117501">Paper</a></p>
+<p>现场环境与七级感觉票校准热舒适评价，规则化形态生成与多目标搜索构造方案，再以GBR代理和SHAP解释楼层、排数及教室组织的性能贡献。</p>
+<ul>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.enbuild.2026.118361">Modeling global vertical solar illuminance on building façades using adaptive neuro-fuzzy inference systems under all-sky conditions</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.10] <a href="https://doi.org/10.1016/j.enbuild.2026.117830">Prediction and multi-objective optimization of daylighting and energy performance in the university library atrium using explainable ensemble model and NSGA-II</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.09] <a href="https://doi.org/10.1016/j.enbuild.2026.117799">A calibrated white-box digital twin for predictive blind control: A passive strategy to balance solar-driven thermal loads mitigation and daylight availability</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.08] <a href="https://doi.org/10.1016/j.enbuild.2026.117687">Generalizable annual daylighting performance prediction: Algorithm model for combining DA from individual windows</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.07] <a href="https://doi.org/10.1016/j.enbuild.2026.117579">Multi-point indoor illuminance prediction using hybrid LSTM-XGBoost for daylight-responsive lighting control</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.07] <a href="https://doi.org/10.1016/j.enbuild.2026.117541">Generalizable annual daylighting performance prediction: Unified-field encoding for partitioned interiors</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.06] <a href="https://doi.org/10.1016/j.enbuild.2026.117470">The influence of daytime on discomfort glare: Results of an inter-laboratory comparative study</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.04] <a href="https://doi.org/10.1016/j.enbuild.2026.117116">A Non-Invasive stacked ensemble framework with shadow correction for Cost-Effective daylight illuminance prediction in buildings</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.02] <a href="https://doi.org/10.1016/j.enbuild.2025.116926">Technologies, conflicts, and advancements in multi-objective optimization of thermal – daylight coupling and building energy consumption for flat skylights: A review</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2026.02] <a href="https://doi.org/10.1016/j.enbuild.2025.116801">Learning personalized visual comfort: A data-driven adaptive shading control framework using artificial intelligence</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2024.03] <a href="https://doi.org/10.1016/j.enbuild.2024.113924">Influence of geometrical levels of detail and inaccurate material optical properties on daylight simulation</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2024.02] <a href="https://doi.org/10.1016/j.enbuild.2023.113876">A predictive model for daylight performance based on multimodal generative adversarial networks at the early design stage</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2006.07] <a href="https://doi.org/10.1016/j.enbuild.2006.03.017">Evaluation methods and development of a new glare prediction model for daylight environments with the use of CCD cameras</a> · <em>Energy and Buildings</em> </p>
+</li>
+<li>
+<p>[2001.09] <a href="https://doi.org/10.1016/s0378-7788(01)00058-5">Validation of dynamic RADIANCE-based daylight simulations for a test office with external blinds</a> · <em>Energy and Buildings</em></p>
+</li>
+</ul>
+<h3 id="building-and-environment-34">Building and Environment (34)</h3>
+<ul>
+<li><strong>[2026-11-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115154">Task-dependent effects of dynamic daylight on alertness and cognitive control in a university multimedia classroom</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115154">Paper</a></p>
+<p>重复测量设计交叉三类窗帘开口与三个时段，收集SART、Stroop、问卷、ECG和fNIRS，以混合模型分析任务、时间和光照波动的关联。</p>
+<ul>
+<li><strong>[2026-05] <a href="https://doi.org/10.1016/j.buildenv.2026.114469">Spectral power distributions regulate pupillary adaptive adjustment via Melanopic equivalent daylight illuminance: A basis for optimizing healthy luminous environments</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114469">Paper</a></p>
+<p>同亮度下改变CCT与SPD，联合眼动瞳孔、主观明亮及EEG响应；通过固定mel-EDI的条件分析光谱与色温作用。</p>
+<ul>
+<li><strong>[2026-07-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114708">Advancing spectrally selective window design: From energy–centric to energy–daylight–color coupling</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114708">Paper</a></p>
+<p>固定可见波段平均透射率，改变八种代表性窗谱，以实测360–830nm全年日光为边界，比较颜色、显色及melanopic/photopic比。</p>
+<ul>
+<li><strong>[2026-10-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115046">Spatiotemporal and occupant-centered assessment of circadian-effective daylight exposure in a single-sided window room in Sapporo</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115046">Paper</a></p>
+<p>ALFA模拟交叉窗朝向、视向、深度、季节和天气，以回归及概率方式评价眼部melanopic EDI及阈值覆盖。</p>
+<ul>
+<li><strong>[2026-06-25] <a href="https://doi.org/10.1016/j.buildenv.2026.114663">A machine learning approach for predicting thermal and visual comfort in naturally ventilated hospital buildings in rural regions</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114663">Paper</a></p>
+<p>六类机器学习模型结合网格搜索、RFECV和SHAP，对现场环境与人员特征分别建立视觉及热舒适预测。</p>
+<ul>
+<li><strong>[2026-10] <a href="https://doi.org/10.1016/j.buildenv.2026.115010">How do urban morphology and façade design parameters synergistically affect building energy use, daylight, and outdoor thermal comfort? Explainable machine learning-based approach</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115010">Paper</a></p>
+<p>Grasshopper中用LHS构造形态—立面参数组合，以物理模拟生成EUI、DF和UTCI，再训练解释性模型并分析SHAP交互及阈值。</p>
+<ul>
+<li><strong>[2026-04-12] <a href="https://doi.org/10.1016/j.buildenv.2026.114614">Optimization -informed design of office buildings in Egypt’s new capital using supervised machine learning regression and genetic algorithms</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114614">Paper</a> · <a href="https://discovery.ucl.ac.uk/id/eprint/10224241/">Project</a></p>
+<p>参数化形态、窗墙比和遮阳与环境模拟连接，回归器按不同性能目标选择，再与遗传搜索构成设计反馈。EUI的最佳模型为Bayesian Ridge，其他目标采用梯度提升。</p>
+<ul>
+<li><strong>[2026-10-01] <a href="https://doi.org/10.1016/j.buildenv.2026.115340">Multi-objective optimisation of building envelopes: A surrogate-assisted three-tier verification framework</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115340">Paper</a></p>
+<p>NSGA-III与Matérn高斯过程组织快速搜索，标准级计算和EnergyPlus/Radiance逐级复核全部789个Pareto方案；把解析目标搜索效率与高保真前沿质量分别量化。</p>
+<ul>
+<li><strong>[2026-04-15] <a href="https://doi.org/10.1016/j.buildenv.2026.114378">A spatiotemporal indoor thermal and visual quality prediction framework based on a structured multi-branch CNN–LSTM network</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114378">Paper</a></p>
+<p>空间聚类组织预测分区，多分支CNN–LSTM学习空间与时序特征，SHAP–NMI连接输入贡献与特征关联。</p>
+<ul>
+<li><strong>[2026-06-25] <a href="https://doi.org/10.1016/j.buildenv.2026.114603">Multi-indicator performance prediction in residential buildings: A multimodal fusion method based on cross-attention</a></strong> · <em>Building and Environment</em></li>
+</ul>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.114603">Paper</a></p>
+<p>图像、文字、数值和拓扑轮流作为Query读取其余模态，再以任务注意力联合预测UDI、PMV、EUI与运行碳排。</p>
+<ul>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.buildenv.2026.115367">Geometrical levels of detail for indoor daylight simulation: An aperture-aware definition</a> · <em>Building and Environment</em> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Dataset</a> <a href="https://doi.org/10.4121/aea693b6-6626-4862-a09c-2d4d0753d6f2">Code</a></p>
+</li>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.11] <a href="https://doi.org/10.1016/j.buildenv.2026.115203">Real-time dimming control of integrated daylight and electric lighting systems using a multimodal generative surrogate model</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.09] <a href="https://doi.org/10.1016/j.buildenv.2026.115291">Integrating obstruction effect into daylighting design for home-offices through an interpretable decision-tree model</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.09] <a href="https://doi.org/10.1016/j.buildenv.2026.114971">Urban daylight model with open-source and GIS-based tools: A case study in Italy</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.07] <a href="https://doi.org/10.1016/j.buildenv.2026.115047">A human–shading interaction approach for deriving personal vertical illuminance setpoints for shading control in shared offices</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.07] <a href="https://doi.org/10.1016/j.buildenv.2026.114718">Real-time optimization of a dynamic solar PV integrated shading design with data-driven reactive control and spatial daylighting prediction</a> · <em>Building and Environment</em> <a href="https://researchportal.hkust.edu.hk/en/publications/real-time-optimization-of-a-dynamic-solar-pv-integrated-shading-d/">Project</a></p>
+</li>
+<li>
+<p>[2026.07] <a href="https://doi.org/10.1016/j.buildenv.2026.114680">Assessing daylight, window view, and visual privacy in high-density urban housing: A study of 10,420 rooms in New York City</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.06] <a href="https://doi.org/10.1016/j.buildenv.2026.114621">Interpretable predictive model-based architectural design strategies for mitigating reflected daylight glare in urban residential buildings</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.05] <a href="https://doi.org/10.1016/j.buildenv.2026.114475">Surrogate model-based design optimization of modular façades under multifunctional scenarios</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.05] <a href="https://doi.org/10.1016/j.buildenv.2026.114465">A Kriging-Markov hybrid method for real-time spatiotemporal indoor daylight prediction under data-sparse and sensor-limited conditions toward adaptive daylight control applications</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.04] <a href="https://doi.org/10.1016/j.buildenv.2026.114364">Enabling scalable, human-centric daylight assessment: A validated open-source sensing system for spatial-spectral monitoring in buildings</a> · <em>Building and Environment</em> <a href="https://github.com/NMBU-BuildingPhysics/SpatialSpectralMonitoring">Code</a></p>
+</li>
+<li>
+<p>[2026.04] <a href="https://doi.org/10.1016/j.buildenv.2026.114376">Cloud-based application for indoor daylight performance analysis through BIM-GIS Integration</a> · <em>Building and Environment</em> <a href="https://github.com/ottertje/compute.rhino3d.appserver">Code</a></p>
+</li>
+<li>
+<p>[2026.03] <a href="https://doi.org/10.1016/j.buildenv.2026.114276">Predicting pedestrian-level melanopic illuminance from multi-source urban data with explainable machine learning</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.03] <a href="https://doi.org/10.1016/j.buildenv.2026.114239">Clustering-derived prototypical spectral profiles of glazing for energy, daylighting, and circadian performance</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.02] <a href="https://doi.org/10.1016/j.buildenv.2025.114045">Semi-automated indoor geometry reconstruction for daylight simulation</a> · <em>Building and Environment</em> <a href="https://repository.tudelft.nl/record/uuid%3A2270d2fe-e0f9-4c50-bf58-0f70ee874cc6">Project</a></p>
+</li>
+<li>
+<p>[2026.02] <a href="https://doi.org/10.1016/j.buildenv.2025.114141">Physical embedding on building surface spatial relationships shows better performance in graph-based daylight prediction</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.01] <a href="https://doi.org/10.1016/j.buildenv.2025.113921">Multi-objective optimization of daylighting systems for energy efficiency and thermal-visual comfort in buildings: a review</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.01] <a href="https://doi.org/10.1016/j.buildenv.2025.113761">Toward AI-assisted, human-centered daylighting operation: Non-invasive daylighting preference evaluation using deep learning</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2026.01] <a href="https://doi.org/10.1016/j.buildenv.2025.113902">Reflected solar glare from building facades: A critical review of assessment methodologies</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2024.10] <a href="https://doi.org/10.1016/j.buildenv.2024.112163">Fusing Transformer and diffusion for high-resolution prediction of daylight illuminance and glare based on sparse ceiling-mounted input</a> · <em>Building and Environment · 2025卷期</em> </p>
+</li>
+<li>
+<p>[2023.10] <a href="https://doi.org/10.1016/j.buildenv.2023.110822">A review and guide on selecting and optimizing machine learning algorithms for daylight prediction</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2021.12] <a href="https://doi.org/10.1016/j.buildenv.2021.108346">Predictive models for daylight performance of general floorplans based on CNN and GAN: A proof-of-concept study</a> · <em>Building and Environment</em> </p>
+</li>
+<li>
+<p>[2021.08] <a href="https://doi.org/10.1016/j.buildenv.2021.107932">Developing a parametric morphable annual daylight prediction model with improved generalization capability for the early stages of office building design</a> · <em>Building and Environment</em></p>
+</li>
+</ul>
+<h3 id="journal-of-daylighting-13">Journal of Daylighting (13)</h3>
+<ul>
+<li><strong>[2026-07-19] <a href="https://solarlits.com/article/jd-2026-00181">Assessing the Accuracy of Multispectral Simulation Tools for Predicting Non-Visual Lighting Metrics in Sports Hall Building</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00181">Paper</a></p>
+<p>测量垂直照度与光谱辐照度，对Lark的光谱通道边界和通道因子分别校准，比较CS与melanopic EDI相关预测。</p>
+<ul>
+<li><strong>[2026-10-10] <a href="https://solarlits.com/article/jd-2026-00192">Parametric Optimization of Shading Devices to Improve Classroom Daylighting Performance</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00192">Paper</a></p>
+<p>Revit/Insight中对四类遮阳形状、长度和角度进行迭代比较，将较优配置逐步组合，联合记录采光、视觉评价和照明能耗。</p>
+<ul>
+<li><strong>[2026-12-05] <a href="https://solarlits.com/article/jd-2026-00061">Performance Assessment of a Bio-inspired Adaptive Shading System for Improved Daylighting and Glare Control: An Office Building Case Study</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00061">Paper</a></p>
+<p>把色素细胞的径向伸缩转换为六边形膜片阵列，以每片太阳辐射驱动参数化开合；在原有与遮阳立面间比较垂直眼照度和DGP。</p>
+<ul>
+<li><strong>[2026-11-26] <a href="https://solarlits.com/article/jd-2026-00058">Daylight and Thermal Trade-offs of Glazing–Overhang Retrofits in a Hot-Coastal Educational Drawing Hall</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00058">Paper</a></p>
+<p>三种玻璃与三种挑檐深度构成九方案，统一年度天气及HVAC模型；将ASE合规面积换算为暴露面积，以冷负荷作为能耗评分项，并测试权重敏感性。</p>
+<ul>
+<li><strong>[2026-09-20] <a href="https://solarlits.com/article/jd-2026-00188">Integrated Multi-Metric Evaluation of Fixed External Shading Strategies and Window-To-Wall Ratio in a Hot–Dry, Clear-Sky Climate</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00188">Paper</a></p>
+<p>三个窗墙比与六类固定遮阳构成受控模拟，以无遮阳方案为基准，共同计算年度采光、能耗和热舒适时数，再细化水平百叶几何。</p>
+<ul>
+<li><strong>[2026-09-10] <a href="https://solarlits.com/article/jd-2026-00187">Multi-Criteria Evaluation of South Classroom Windows Forms in BWh Climate: Daylight Performance, View Quality and Energy Efficiency</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00187">Paper</a></p>
+<p>固定窗墙比并改变十种窗洞形状及分割方式，联合sDA、ASE、UDI、照明能耗和窗外视野质量，以MCDM/TOPSIS比较排序。</p>
+<ul>
+<li><strong>[2026-06-10] <a href="https://solarlits.com/article/jd-2026-00117">Optimizing Horizontal Shading Devices for Daylight Performance and Energy Efficiency in Kathmandu's Office Buildings: A Multi-Objective Study Under Current and Future Climate Scenarios</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00117">Paper</a></p>
+<p>枚举遮阳片数、深度和角度，先求Pareto前沿，再施加最低采光条件并聚类设计策略；跨SSP2-4.5和SSP5-8.5情景比较。</p>
+<ul>
+<li><strong>[2026-10-05] <a href="https://solarlits.com/article/jd-2026-00191">Optimizing Daylighting and Energy Performance through Lightwell Placement with Façade Modifications in a Tropical Public Library</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00191">Paper</a></p>
+<p>比较平面中光井的布置方向，再叠加高窗与光棚，以现场时点照度检查模型，分别计算年度采光和相对EUI。</p>
+<ul>
+<li><strong>[2026-10-25] <a href="https://solarlits.com/article/jd-2026-00213">Deterministic Daylight Optimization of Rectangular Window Geometry: Extended Sky Factor Screening and Honeybee–Radiance Evaluation</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00213">Paper</a></p>
+<p>将矩形窗的有限离散空间完整枚举，以扩展Sky Factor及四点TAD筛选，再把合规方案中排名前10%的295个状态送入Honeybee–Radiance。</p>
+<ul>
+<li><strong>[2026-10-25] <a href="https://solarlits.com/article/jd-2026-00212">A Multilevel Penalty Function-Based NSGA-II Framework for Vertical Shading Devices: Optimizing Daylight Performance</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00212">Paper</a></p>
+<p>先枚举等深遮阳确定片数范围，再以五个高度控制点表示弯曲轮廓，用分级惩罚引导NSGA-II联合搜索UDI、sDA和ASE。</p>
+<ul>
+<li><strong>[2026-10-14] <a href="https://solarlits.com/article/jd-2026-00193">Optimizing the Tree Allocation Problem for Sustainable Neighborhoods Using Surrogate Models for Daylight, Solar Radiation, Outdoor Comfort, and View Assessment</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00193">Paper</a> · <a href="https://solarlits.com/jd/pdf/13-646.pdf">PDF</a></p>
+<p>每种树木布局1000个模拟样本训练ANN预测UTCI与立面辐射，NSGA-II优化20个参数，UDI与绿视率进入约束，K-means组织五类代表方案。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://solarlits.com/article/jd-2026-00119">Intelligent Control Strategies for Kinetic Façades Using Artificial Neural Networks and Multi-Criteria Decision-Making: Achieving Energy Efficiency and Visual Comfort</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00119">Paper</a> · <a href="https://solarlits.com/jd/pdf/13-347.pdf">PDF</a></p>
+<p>以3200组采光样本和25740组逐时能耗模拟训练两个ANN，再让模糊、穷举、加权评分及垂直照度策略共享同一预测接口。</p>
+<ul>
+<li><strong>[2026-11-13] <a href="https://solarlits.com/article/jd-2026-00016">Diffuse Horizontal Illuminance Estimation and Predictive Uncertainty Quantification for Daylighting Applications</a></strong> · <em>Journal of Daylighting</em></li>
+</ul>
+<p><a href="https://solarlits.com/article/jd-2026-00016">Paper</a></p>
+<p>Type-1 Sugeno ANFIS估计散射水平照度，Interval Type-2扩展产生逐样本区间；DHI、太阳高度与天顶亮度构成完整输入，另比较减少传感变量。</p>
+<h3 id="egsr-2026--symposium-track-1">EGSR 2026 — Symposium Track (1)</h3>
+<ul>
+<li><strong>[2026-07-06] <a href="https://arxiv.org/abs/2607.04796">Glare Mitigation using a Differentiable Unified Glare Rating</a></strong> · <em>EGSR 2026 — Symposium Track</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2607.04796">Paper</a> · <a href="https://arxiv.org/pdf/2607.04796">PDF</a> · <a href="https://github.com/LinasBeres/differentiable-unified-glare-rating">Code</a></p>
+<p>用眼部PSF光学散射稳定蒙特卡洛亮度图，以sigmoid软边界替代眩光源二值分割；UGR梯度反传到粗糙度、折射率及光源遮罩，背景亮度参与对比度优化。</p>
+<h3 id="bmvc-2026-1">BMVC 2026 (1)</h3>
+<ul>
+<li><strong>[2026-07-23] <a href="https://arxiv.org/abs/2607.21562">Scene Parameter Saliency via Differentiable Light Transport</a></strong> · <em>BMVC 2026</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2607.21562">Paper</a> · <a href="https://arxiv.org/pdf/2607.21562">PDF</a></p>
+<p>对渲染图上的标量指标执行一次反向传播，得到场景参数的带符号导数，并按可见材质身份映射回视图；UGR、平均亮度与分类logit各自产生目标相关的参数排序。</p>
+<h3 id="arxiv-10">arXiv (10)</h3>
+<ul>
+<li><strong>[2026-11-29] <a href="https://arxiv.org/abs/2611.40149">UniHDR: Universal HDR Reconstruction from a Single Image</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2611.40149">Paper</a> · <a href="https://arxiv.org/pdf/2611.40149">PDF</a> · <a href="https://github.com/xpchu/UniHDR">Code</a></p>
+<p>未剪切像素在线性响应域锚定扩散过程，按传感噪声调整最后放松步数；从两次未锚定生成步骤估计相机逆响应曲线。</p>
+<ul>
+<li><strong>[2026-12-01] <a href="https://arxiv.org/abs/2612.02776">HoliLight: Holistic Lighting Understanding, Estimation, and Editing</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.02776">Paper</a> · <a href="https://arxiv.org/pdf/2612.02776">PDF</a> · <a href="https://lvsn.github.io/HoliLight/">Project</a></p>
+<p>普通照片作为全景中心裁剪，用可编辑ASG光源条件连接光照理解、HDR全景生成和重照明；九漫反射球的渲染损失约束下游光量。</p>
+<ul>
+<li><strong>[2026-09-10] <a href="https://arxiv.org/abs/2609.11135">Bidirectional Multimodal Fusion of Sky Images and Time-Series for Solar Forecasting with Large Language Models</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2609.11135">Paper</a> · <a href="https://arxiv.org/pdf/2609.11135">PDF</a></p>
+<p>对齐天空图像与时间序列patch后双向融合，再映射到LLM嵌入；按多云/晴天和少样本条件分层评价。</p>
+<ul>
+<li><strong>[2026-08-06] <a href="https://arxiv.org/abs/2608.11254">FarSky: Task-Aware Latent-Space Coupling for Generative Intra-Hour Solar Forecasting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2608.11254">Paper</a> · <a href="https://arxiv.org/pdf/2608.11254">PDF</a></p>
+<p>多任务自编码器联合重建天空和估计辐照度，扩散模型预测未来潜变量，直接由潜空间解码数值预报与随机样本。</p>
+<ul>
+<li><strong>[2026-12-09] <a href="https://arxiv.org/abs/2612.14445">Artisan3D: Reconstructing 3D Indoor Scenes with Agents that Disambiguate Geometry, Materials, and Lighting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.14445">Paper</a> · <a href="https://arxiv.org/pdf/2612.14445">PDF</a> · <a href="https://fyrichie.github.io/Artisan3D/">Project</a></p>
+<p>规划器按测量结果调度五类阶段代理，专用工具和技能处理几何、材质及光源；逐视图差图、指标与语义核验驱动下一步选择。</p>
+<ul>
+<li><strong>[2026-06-26] <a href="https://arxiv.org/abs/2606.28635">AEGIR: Modeling Area Emitters for Indoor Inverse Rendering using Gaussian Splatting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2606.28635">Paper</a> · <a href="https://arxiv.org/pdf/2606.28635">PDF</a> · <a href="https://darkgeekms.github.io/projects/aegir/">Project</a></p>
+<p>2D高斯表面结合可分裂/裁剪的各向异性面光源，以延迟渲染、多重重要性采样和分阶段正则联合拟合几何、材质及照明。</p>
+<ul>
+<li><strong>[2026-09-23] <a href="https://arxiv.org/abs/2609.28300">RoomLight: A 2.5D Illumination Prior for Indoor Environments</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2609.28300">Paper</a> · <a href="https://arxiv.org/pdf/2609.28300">PDF</a> · <a href="https://andreead-a.github.io/RoomLight/">Project</a> · <a href="https://github.com/andreead-a/RoomLight">Code</a></p>
+<p>VAE联合解码HDR辐亮度与深度，以2.5D面光源表达有限距离、遮挡及视差，接入可微渲染拟合。</p>
+<ul>
+<li><strong>[2026-12-05] <a href="https://arxiv.org/abs/2612.08726">AIR: Agentic Inverse Rendering of Indoor Lighting and Materials</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2612.08726">Paper</a> · <a href="https://arxiv.org/pdf/2612.08726">PDF</a> · <a href="https://ryu0523.github.io/AIR/">Project</a> · <a href="https://github.com/Ryu0523/AIR">Code</a></p>
+<p>视觉语言代理标注均匀材质区域、玻璃及金属等事实并定位光源；物理工具在均匀区域拟合光强，与材质拟合交替，输出参数不确定度并在新光照下检验分解。</p>
+<ul>
+<li><strong>[2026-10-15] <a href="https://arxiv.org/abs/2610.21795">Single-stage joint diffusion of sky images and clear-sky index for ultra-short-term irradiance forecasting: what the frame-to-irradiance stage discards</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2610.21795">Paper</a> · <a href="https://arxiv.org/pdf/2610.21795">PDF</a></p>
+<p>在一次扩散过程中联合去噪未来天空图像与晴空指数，辐照度头读取去噪后的天空预览；共享视觉—标量训练保留跨模态信息，同时输出预测分布。</p>
+<ul>
+<li><strong>[2026-03-05] <a href="https://arxiv.org/abs/2603.05758">Full Dynamic Range Sky-Modelling For Image Based Lighting</a></strong> · <em>arXiv</em></li>
+</ul>
+<p><a href="https://arxiv.org/abs/2603.05758">Paper</a> · <a href="https://arxiv.org/pdf/2603.05758">PDF</a> · <a href="https://ianmaquignaz.gitlab.io/projects/deep_sky/icarus/">Project</a></p>
+<p>将HDR天空拆为同步LDR曝光组，以逐曝光及跨曝光判别保持结构和连续性，再融合为FDR环境图；太阳位置与云层语义提供条件，天空生成与光照传输共同评价。</p>
+<span id="论文图景" hidden aria-hidden="true"></span></main></body></html>
